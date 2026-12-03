@@ -5,170 +5,537 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Thel LLC</title>
-<meta name="description" content="Thel LLC is an independent growth marketing consultancy: Google Ads, SEO, AI search visibility and analytics for small and mid-size brands.">
+<meta name="description" content="Thel LLC is an omnichannel growth studio: AI search visibility, SEO, digital ads, automation and email for real estate, travel, medical and consumer brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0a0a;
-    --ink:#f2f2f0;
-    --muted:#9a9a96;
-    --accent:#8fd4ae;
-    --accent-soft:#15211b;
-    --line:#262626;
-    --card:#141414;
+    --paper:#f3efe6;
+    --ink:#111;
+    --ink-soft:#4a4743;
+    --wash:#8a857c;
+    --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --brush:'Shippori Mincho', 'Cormorant Garamond', Georgia, serif;
   }
   *{box-sizing:border-box;margin:0}
+  html{background:var(--paper)}
   body{
-    background:var(--bg);
+    background-color:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     color:var(--ink);
-    font:17px/1.65 Georgia, 'Times New Roman', serif;
+    font-family:var(--serif);
+    font-size:21px;
+    line-height:1.6;
+    min-height:100vh;
   }
-  .banner{
-    background:#000;
-    border-bottom:1px solid var(--line);
-    padding:88px 16px 64px;
+  ::selection{background:var(--ink);color:var(--paper)}
+
+  /* ---------- Ink layer ---------- */
+  #ink{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
+  }
+  .glyph .ln{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+  .glyph .m,.glyph .d{stroke-dasharray:1;stroke-dashoffset:1}
+  .glyph.draw .m{transition:stroke-dashoffset 2.6s cubic-bezier(.45,.1,.3,1);stroke-dashoffset:0}
+  .glyph.draw .d{transition:stroke-dashoffset 1.8s ease-out;stroke-dashoffset:0}
+  .glyph .k,.glyph .n,.glyph text{opacity:0;transition:opacity 1.2s ease 2s}
+  .glyph.draw .k{opacity:.45}
+  .glyph.draw .n{opacity:.7}
+  .glyph.draw text{opacity:.75}
+  .glyph .caption{font-family:'SFMono-Regular',Menlo,Consolas,monospace;letter-spacing:.12em;fill:var(--ink)}
+  .glyph .dimtext{font-family:'SFMono-Regular',Menlo,Consolas,monospace;fill:var(--ink)}
+  .glyph{transition:opacity 2.2s ease}
+  .glyph.bleed{opacity:0 !important}
+
+  /* ---------- Page ---------- */
+  .page{
+    position:relative;
+    z-index:1;
+    max-width:600px;
+    margin:0 auto;
+    padding:clamp(56px, 14vh, 140px) 28px 120px;
+  }
+  .reveal{opacity:0;filter:blur(10px);transform:translateY(6px);transition:opacity 1.6s ease, filter 1.8s ease, transform 1.6s ease}
+  .reveal.in{opacity:1;filter:blur(0);transform:none}
+
+  .wordmark{
+    font-family:var(--brush);
+    font-weight:800;
+    font-size:clamp(96px, 22vw, 200px);
+    line-height:.95;
+    letter-spacing:-.02em;
     text-align:center;
   }
-  .banner .wordmark{
-    color:#fff;
-    font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-weight:700;
-    font-size:clamp(72px, 22vw, 180px);
-    line-height:1;
-    letter-spacing:.08em;
-    text-transform:uppercase;
+  .wordmark{cursor:pointer}
+  .ell{position:relative;display:inline-block;transition:color .35s ease}
+  .ell.gone{color:transparent}
+  .rocket{
+    position:absolute;
+    left:50%;
+    bottom:.04em;
+    height:.86em;
+    width:auto;
+    transform:translateX(-50%);
+    opacity:0;
+    overflow:visible;
+    pointer-events:none;
   }
-  .banner .sub{
-    margin-top:20px;
-    color:var(--muted);
-    font-family:'Helvetica Neue', Arial, sans-serif;
+  .rocket path,.rocket circle{fill:var(--ink)}
+  .rocket .port{fill:var(--paper)}
+  .rocket .seam{fill:none;stroke:var(--paper);stroke-width:1.2}
+  .rocket .flame-in{fill:var(--paper)}
+  #flame{opacity:0;transform-origin:20px 146px}
+  .pixel{position:fixed;z-index:5;pointer-events:none;background:var(--ink)}
+  .tagline{
+    margin-top:14px;
+    text-align:center;
+    font-family:var(--brush);
+    font-weight:500;
     font-size:14px;
+    letter-spacing:.42em;
     text-transform:uppercase;
-    letter-spacing:3px;
+    color:var(--ink-soft);
   }
-  .page{padding:0 16px}
-  .wrap{max-width:680px;margin:0 auto;padding:48px 0 72px}
-  header h1{
-    font-size:34px;
-    letter-spacing:.5px;
-    line-height:1.2;
+  .stroke{
+    display:block;
+    width:140px;
+    height:14px;
+    margin:44px auto;
   }
-  header p.lede{
-    margin-top:18px;
-    font-size:19px;
-    color:var(--muted);
-  }
-  section{margin-top:52px}
+  .stroke path{fill:var(--ink)}
+
+  section{margin-top:8px;text-align:center}
   h2{
-    font-family:'Helvetica Neue', Arial, sans-serif;
-    font-size:14px;
+    font-family:var(--brush);
+    font-weight:500;
+    font-size:13px;
+    letter-spacing:.4em;
     text-transform:uppercase;
-    letter-spacing:2px;
-    color:var(--accent);
-    border-bottom:1px solid var(--line);
-    padding-bottom:10px;
-    margin-bottom:22px;
+    color:var(--wash);
+    margin-bottom:14px;
   }
-  .svc{display:grid;gap:18px}
-  .svc div{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:18px 20px;
-  }
-  .svc strong{display:block;margin-bottom:4px}
-  .svc span{color:var(--muted);font-size:16px}
-  ul.results{list-style:none;display:grid;gap:14px}
-  ul.results li{
-    padding-left:22px;
-    position:relative;
-    color:var(--ink);
-  }
-  ul.results li::before{
-    content:"";
-    position:absolute;left:0;top:11px;
-    width:9px;height:9px;border-radius:50%;
-    background:var(--accent);
-  }
-  .how p{margin-bottom:14px}
-  .how em{color:var(--muted)}
-  .contact{
-    background:var(--accent-soft);
-    border-radius:12px;
-    padding:28px;
-  }
-  .contact p{margin-bottom:8px}
-  .contact a{color:var(--accent);font-weight:bold;text-decoration:none}
-  .contact a:hover{text-decoration:underline}
-  footer{
-    margin-top:64px;
-    padding-top:18px;
-    border-top:1px solid var(--line);
-    color:var(--muted);
+  ul{list-style:none;padding:0}
+  li{margin:4px 0}
+  li b{font-weight:500}
+  .roles li{font-size:26px;font-style:italic}
+  .muted{color:var(--ink-soft);font-style:italic}
+  .call{
+    display:inline-block;
+    margin-top:8px;
+    padding:12px 32px;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--brush);
     font-size:14px;
-    font-family:'Helvetica Neue', Arial, sans-serif;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    text-decoration:none;
+    border-radius:2px;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .call:hover,.call:focus-visible{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.18);outline:none}
+  footer{
+    margin-top:96px;
+    text-align:center;
+    font-size:15px;
+    color:var(--wash);
+    letter-spacing:.1em;
+  }
+  @media (max-width:520px){
+    body{font-size:19px}
+    .roles li{font-size:23px}
+    .wordmark{cursor:pointer}
+  .ell{position:relative;display:inline-block;transition:color .35s ease}
+  .ell.gone{color:transparent}
+  .rocket{
+    position:absolute;
+    left:50%;
+    bottom:.04em;
+    height:.86em;
+    width:auto;
+    transform:translateX(-50%);
+    opacity:0;
+    overflow:visible;
+    pointer-events:none;
+  }
+  .rocket path,.rocket circle{fill:var(--ink)}
+  .rocket .port{fill:var(--paper)}
+  .rocket .seam{fill:none;stroke:var(--paper);stroke-width:1.2}
+  .rocket .flame-in{fill:var(--paper)}
+  #flame{opacity:0;transform-origin:20px 146px}
+  .pixel{position:fixed;z-index:5;pointer-events:none;background:var(--ink)}
+  .tagline{letter-spacing:.28em;font-size:12px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;filter:none;transform:none;transition:none}
   }
 </style>
 </head>
 <body>
 
-<div class="banner">
-  <div class="wordmark">Thel</div>
-  <div class="sub">Growth Marketing</div>
-</div>
+<svg id="ink" aria-hidden="true">
+  <defs>
+  </defs>
+  <g id="glyphs"></g>
+</svg>
 
-<div class="page">
-<div class="wrap">
+<main class="page" id="page">
 
-  <header>
-    <h1>Growth marketing that pays for itself.</h1>
-    <p class="lede">Thel LLC is an independent growth marketing consultancy helping small and mid-size brands turn Google Ads, search and analytics into measurable revenue, without the agency overhead.</p>
-  </header>
+  <h1 class="wordmark reveal" id="wordmark" aria-label="Thel"><span aria-hidden="true">The</span><span class="ell" id="ell" aria-hidden="true">l<svg class="rocket" id="rocket" viewBox="0 0 40 190" aria-hidden="true"><g id="flame"><path d="M12 146 Q20 190 28 146 Z"/><path class="flame-in" d="M16 146 Q20 172 24 146 Z"/></g><path d="M20 0 C30 18 32 40 32 60 V118 L40 136 V146 L30 140 H10 L0 146 V136 L8 118 V60 C8 40 10 18 20 0 Z"/><circle class="port" cx="20" cy="58" r="5"/><path class="seam" d="M9 96 H31"/></svg></span></h1>
+  <p class="tagline reveal">Omnichannel Growth Studio</p>
 
-  <section>
-    <h2>Services</h2>
-    <div class="svc">
-      <div>
-        <strong>Google Ads management</strong>
-        <span>Campaign builds and rebuilds, search term and negative keyword discipline, bid strategy, and lead tracking that counts real inquiries, not page views.</span>
-      </div>
-      <div>
-        <strong>SEO and AI search visibility</strong>
-        <span>Tracking how brands get cited in ChatGPT, Google AI Overviews and Perplexity, alongside traditional technical SEO and structured data. The goal: showing up everywhere your customers actually research, including the Reddit threads where decisions get made.</span>
-      </div>
-      <div>
-        <strong>Analytics and CRM</strong>
-        <span>GA4, HubSpot and conversion tracking wired together so every lead traces back to the search and ad that produced it.</span>
-      </div>
-    </div>
-  </section>
+  <svg class="stroke reveal" viewBox="0 0 140 14" aria-hidden="true"><path d="M2 8 C30 3 70 4 138 6 C110 9 60 11 4 10 Z"/></svg>
 
-  <section>
-    <h2>Recent work</h2>
-    <ul class="results">
-      <li>Rebuilt Google Ads for a new-construction condo community: click-through rate up roughly 60% over the prior agency's campaigns, with the first tracked buyer leads arriving within two weeks of relaunch.</li>
-      <li>Local SEO and digital PR for a nonprofit electronics recycler, growing donation pipeline from local search.</li>
-      <li>Ran a head-to-head test of about 100 AI-written articles against human-written ones; human content kept winning in ChatGPT and AI Overviews, and the findings now shape every content plan.</li>
+  <section class="reveal">
+    <h2>Who we are</h2>
+    <ul class="roles">
+      <li>Your CMO.</li>
+      <li>Your growth advisor.</li>
+      <li>Your ad agency.</li>
     </ul>
   </section>
 
-  <section class="how">
-    <h2>How we work</h2>
-    <p>Most engagements start one of two ways: a <strong>60 to 90 day stopgap</strong> that keeps growth moving while you hire, so your new marketer inherits a working system instead of a blank page, or a <strong>monthly retainer</strong> for ongoing management.</p>
-    <p><em>Clear hours, plain-language weekly reporting, and no markup on ad spend. Your ad accounts stay yours.</em></p>
+  <svg class="stroke reveal" viewBox="0 0 140 14" aria-hidden="true"><path d="M4 6 C40 9 90 3 136 7 C96 11 50 12 2 9 Z"/></svg>
+
+  <section class="reveal">
+    <h2>What we do</h2>
+    <ul>
+      <li><b>AI search visibility</b>, so your brand is named and cited in ChatGPT, Gemini, Perplexity, Claude, Copilot and Google's AI Overviews.</li>
+      <li><b>AI-ready content</b>, written by people and structured so AI assistants can read it, trust it and quote it.</li>
+      <li><b>SEO</b> for Google and for the AI answers built on top of it.</li>
+      <li><b>Digital ads</b> across search and social, with automated bidding aimed at real leads, not page views.</li>
+      <li><b>AI agents and automation</b> that handle lead follow-up, reporting and CRM busywork.</li>
+      <li><b>Email campaigns</b>, personalized to bring past inquiries and customers back.</li>
+    </ul>
   </section>
 
-  <section>
-    <h2>Get in touch</h2>
-    <div class="contact">
-      <p><a href="https://calendly.com/thelagency">Book a quick call</a></p>
-    </div>
+  <svg class="stroke reveal" viewBox="0 0 140 14" aria-hidden="true"><path d="M2 7 C44 4 96 5 138 8 C100 10 44 12 3 10 Z"/></svg>
+
+  <section class="reveal">
+    <h2>Clients</h2>
+    <ul>
+      <li>Luxury real estate and penthouse condos.</li>
+      <li>Charter boat travel and vacations.</li>
+      <li>Medical practices and healthcare.</li>
+      <li>B2B SaaS, ecommerce and consumer brands.</li>
+    </ul>
   </section>
 
-  <footer>
-    Thel LLC &middot; North Carolina
-  </footer>
+  <svg class="stroke reveal" viewBox="0 0 140 14" aria-hidden="true"><path d="M4 8 C36 4 84 6 136 5 C104 10 56 11 2 10 Z"/></svg>
 
-</div>
-</div>
+  <section class="reveal">
+    <h2>Track record</h2>
+    <p>12+ years growing brands including Daimler, Boston Market, Kamado Joe, Trane Technologies, PetSafe and CarSaver.</p>
+  </section>
+
+  <svg class="stroke reveal" viewBox="0 0 140 14" aria-hidden="true"><path d="M2 6 C40 10 92 4 138 7 C98 11 46 12 4 9 Z"/></svg>
+
+  <section class="reveal">
+    <h2>Terms</h2>
+    <p class="muted">No markup on ad spend. Your accounts stay yours.</p>
+  </section>
+
+  <section class="reveal" style="margin-top:56px">
+    <a class="call" href="https://calendly.com/thelagency">Book a call</a>
+  </section>
+
+  <footer class="reveal">Thel LLC &middot; North Carolina</footer>
+
+</main>
+
+<script>
+(function(){
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- text appears like ink soaking into paper ---------- */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (reduce){ items.forEach(function(el){ el.classList.add('in'); }); }
+  else {
+    items.forEach(function(el, i){
+      setTimeout(function(){ el.classList.add('in'); }, 900 + i * 420);
+    });
+  }
+
+  /* ---------- technical drawings on a 120 x 110 grid ----------
+     kinds: m = main outline, d = detail, k = construction (dashed), n = dimension */
+  var G = {
+    yacht: { cap:'FIG. 01  CHARTER YACHT', dim:[114,40,"62'"], parts:[
+      ['m','M10 70 L110 70 L102 80 Q60 86 20 80 Z'],
+      ['d','M14 74 L106 74'],
+      ['m','M42 70 L46 63 L78 63 L82 70'],
+      ['c',52,66.5,1.3],['c',60,66.5,1.3],['c',68,66.5,1.3],
+      ['m','M60 63 L60 8'],
+      ['d','M60 58 L96 60'],
+      ['m','M61 10 Q80 32 95 59 L61 57 Z'],
+      ['m','M59 12 L22 66 L58 62'],
+      ['d','M60 8 L12 71 M60 8 L108 71'],
+      ['d','M62 24 L74 26 M62 36 L84 38 M62 47 L90 49'],
+      ['k','M2 82 H118'],
+      ['n','M114 8 V70 M111 8 H117 M111 70 H117']
+    ]},
+    truck: { cap:'FIG. 02  CLASS 8 TRACTOR', dim:[59,98,"72'"], parts:[
+      ['m','M4 26 H74 V70 H4 Z'],
+      ['d','M14 26 V66 M24 26 V66 M34 26 V66 M44 26 V66 M54 26 V66 M64 26 V66 M4 66 H74'],
+      ['m','M76 70 V36 Q76 32 80 32 H96 L106 48 Q112 50 114 56 V70 Z'],
+      ['d','M82 36 H95 L103 48 H82 Z'],
+      ['d','M80 50 H100 V68 H80 M95 54 H99 M112 60 V68'],
+      ['d','M79 32 V16 M81.5 32 V16'],
+      ['m','M72 70 H80'],
+      ['c',16,74,6],['c',30,74,6],['c',90,74,6],['c',106,74,6],
+      ['c',16,74,2],['c',30,74,2],['c',90,74,2],['c',106,74,2],
+      ['k','M0 80.5 H120'],
+      ['n','M4 90 H114 M4 87 V93 M114 87 V93']
+    ]},
+    grill: { cap:'FIG. 03  KAMADO GRILL', dim:[2,52,'24"'], parts:[
+      ['m','M36 56 Q36 22 60 20 Q84 22 84 56 Q84 78 60 80 Q36 78 36 56 Z'],
+      ['d','M36.5 50 H83.5 M37 54 H83'],
+      ['d','M84 46 L92 44 L92 58 L84 56'],
+      ['m','M24 44 H36 M24 44 V48 M24 48 H36'],
+      ['m','M52 20 V14 H68 V20 M50 14 H70 M54 14 V11 H66 V14'],
+      ['d','M54 66 H66 V72 H54 Z M57 66 V72 M60 66 V72 M63 66 V72'],
+      ['m','M30 80 H90 M34 80 L30 94 M86 80 L90 94 M60 80 V94'],
+      ['c',30,96,1.8],['c',90,96,1.8],['c',60,96,1.8],
+      ['d','M14 52 H36 M84 52 H106 M14 52 V55 M106 52 V55'],
+      ['k','M60 4 V100'],
+      ['n','M8 20 V80 M5 20 H11 M5 80 H11']
+    ]},
+    dog: { cap:'FIG. 04  RETRIEVER, SEATED', dim:[104,58,'23"'], parts:[
+      ['m','M40 92 C38 80 38 70 42 60 C44 52 46 46 50 42 L52 30 C53 24 58 20 64 20 L70 21 L76 26 C80 27 86 29 88 33 C89 36 86 38 82 38 L74 39 C72 44 72 50 74 56 C78 64 82 72 82 82 C82 88 80 92 76 92 Z'],
+      ['d','M60 22 C56 26 55 33 58 40 C61 38 63 32 62 24'],
+      ['c',73,28,.9],['c',87.5,33,1.2],
+      ['d','M70 60 C70 72 68 84 70 92 M66 92 H76'],
+      ['d','M42 72 C48 66 56 68 58 78 C58 86 54 92 48 92'],
+      ['m','M40 86 C30 86 22 80 20 70'],
+      ['d','M53 41 C60 43 68 43 74 40'],
+      ['c',64,45,1.6],
+      ['k','M10 92.5 H110'],
+      ['n','M100 20 V92 M97 20 H103 M97 92 H103']
+    ]},
+    penthouse: { cap:'FIG. 05  PENTHOUSE TOWER', dim:[112,52,'PH'], parts:[
+      ['m','M38 96 V34 H82 V96'],
+      ['d','M38 44 H82 M38 54 H82 M38 64 H82 M38 74 H82 M38 84 H82'],
+      ['d','M49 34 V88 M60 34 V88 M71 34 V88'],
+      ['m','M44 34 V22 H76 V34'],
+      ['d','M38 30 H44 M76 30 H82 M39 30 V34 M41 30 V34 M43 30 V34 M77 30 V34 M79 30 V34 M81 30 V34'],
+      ['d','M50 22 V34 M60 22 V34 M70 22 V34'],
+      ['m','M40 22 H80 M52 22 V16 H68 V22 M60 16 V7'],
+      ['m','M52 96 V88 H68 V96 M48 88 H72'],
+      ['c',26,85,6],['d','M26 91 V96'],['c',94,85,6],['d','M94 91 V96'],
+      ['m','M4 96 H116'],
+      ['n','M108 7 V96 M105 7 H111 M105 96 H111']
+    ]},
+    medical: { cap:'FIG. 06  CLINIC', dim:null, parts:[
+      ['k','M60 6 V86 M20 46 H100'],
+      ['m','M60 12 A34 34 0 1 1 59.9 12'],
+      ['d','M60 15 A31 31 0 1 1 59.9 15'],
+      ['m','M53 22 H67 V39 H84 V53 H67 V70 H53 V53 H36 V39 H53 Z'],
+      ['d','M55.5 24.5 H64.5 V41.5 H81.5 V50.5 H64.5 V67.5 H55.5 V50.5 H38.5 V41.5 H55.5 Z'],
+      ['m','M8 94 H40 L44 88 L48 100 L54 82 L58 96 L62 94 H112']
+    ]},
+    car: { cap:'FIG. 07  ELECTRIC SEDAN', dim:[60,90,"16'"], parts:[
+      ['m','M6 62 V56 Q6 52 14 50 L36 46 Q50 34 66 33 Q86 33 100 44 L110 48 Q115 50 115 56 V62 H101 M83 62 H37 M19 62 H6'],
+      ['d','M40 46 Q52 37.5 66 36.5 Q82 36.5 94 45 Z M64 36.8 V46'],
+      ['d','M64 46 V60 M38 47 V60 M52 50 H57 M76 50 H81'],
+      ['d','M106 48 L114 51.5 M7 53 H13 M14 55 H17 V57.5 H14 Z'],
+      ['c',28,62,8],['c',28,62,5.5],['c',92,62,8],['c',92,62,5.5],
+      ['d','M28 56.5 V67.5 M22.5 62 H33.5 M92 56.5 V67.5 M86.5 62 H97.5'],
+      ['k','M37 65 H83 M0 70.5 H120'],
+      ['n','M6 80 H115 M6 77 V83 M115 77 V83']
+    ]},
+    engine: { cap:'FIG. 08  V8 ENGINE', dim:[60,104,'5.7L'], parts:[
+      ['m','M28 44 H92 V78 H28 Z'],
+      ['m','M32 44 L26 30 H56 L58 44 M62 44 L64 30 H94 L88 44'],
+      ['d','M29 34 H55 M65 34 H91'],
+      ['m','M50 30 V22 H70 V30'],
+      ['c',60,17,4.5],['c',60,17,1.5],
+      ['d','M34 30 L32 26 M42 30 L41 26 M78 30 L79 26 M86 30 L88 26'],
+      ['c',18,62,9],['c',18,62,3],['c',40,88,6],['c',40,88,2],
+      ['d','M10 64 Q10 94 40 94 M26 58 L44 83'],
+      ['m','M34 78 V90 H86 V78'],
+      ['d','M92 50 H102 M92 58 H102 M92 66 H102 M102 48 V70 L110 76'],
+      ['c',33,49,1],['c',87,49,1],['c',33,73,1],['c',87,73,1],
+      ['n','M28 98 H92 M28 95 V101 M92 95 V101']
+    ]},
+    hvac: { cap:'FIG. 09  CONDENSER UNIT', dim:[60,98,'36"'], parts:[
+      ['m','M24 26 H96 V86 H24 Z'],
+      ['m','M24 26 L30 20 H90 L96 26'],
+      ['m','M60 32 A24 24 0 1 1 59.9 32'],
+      ['d','M60 38 A18 18 0 1 1 59.9 38 M60 44 A12 12 0 1 1 59.9 44'],
+      ['c',60,56,2.5],
+      ['d','M60 56 Q70 44 66 36 M60 56 Q72 66 80 60 M60 56 Q50 70 44 66 M60 56 Q46 48 42 54'],
+      ['d','M28 32 H34 M28 38 H34 M28 44 H34 M28 50 H34 M28 56 H34 M28 62 H34 M28 68 H34 M28 74 H34 M86 32 H92 M86 38 H92 M86 44 H92'],
+      ['d','M80 76 H92 V82 H80 Z'],
+      ['m','M30 86 V90 M90 86 V90 M96 70 H104 V96 M96 76 H100 V96'],
+      ['k','M60 26 V86 M24 56 H96'],
+      ['n','M24 94 H96 M24 91 V97 M96 91 V97']
+    ]}
+  };
+  var names = Object.keys(G);
+
+  var glyphLayer = document.getElementById('glyphs');
+  var live = [];
+
+  function el(tag, attrs, parent){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function freeSpot(w, h){
+    var W = window.innerWidth, H = window.innerHeight;
+    var col = document.getElementById('page').getBoundingClientRect();
+    var left = Math.max(0, col.left + 28), right = Math.min(W, col.right - 28);
+    var sideRoom = Math.min(left, W - right);
+    var useSides = sideRoom > w * 0.95;
+    for (var tries = 0; tries < 24; tries++){
+      var x, y = 20 + Math.random() * Math.max(1, H - h - 40);
+      if (useSides){
+        x = Math.random() < .5
+          ? Math.random() * Math.max(1, left - w)
+          : right + Math.random() * Math.max(1, W - right - w);
+      } else {
+        x = Math.random() * Math.max(1, W - w);
+      }
+      var ok = live.every(function(o){
+        return Math.abs(o.x - x) > w * 1.02 || Math.abs(o.y - y) > h * 1.02;
+      });
+      if (ok) return {x:x, y:y, faint:!useSides};
+    }
+    return null;
+  }
+
+  var last = '';
+  function spawnGlyph(){
+    if (document.hidden || live.length >= 4) return;
+    var name;
+    do { name = names[Math.floor(Math.random() * names.length)]; } while (name === last);
+    last = name;
+    var fig = G[name];
+    var px = window.innerWidth < 700 ? 150 : 190 + Math.random() * 40;   // width in px
+    var sc = px / 120;
+    var spot = freeSpot(px, 118 * sc);
+    if (!spot) return;
+
+    var g = el('g', {'class':'glyph',
+      transform:'translate(' + spot.x + ' ' + spot.y + ') scale(' + sc + ')'}, glyphLayer);
+    g.style.opacity = spot.faint ? .2 : 1;
+    var u = 1 / sc;   // one screen pixel in drawing units
+    var drawn = [];
+    fig.parts.forEach(function(part){
+      var kind = part[0], node;
+      if (kind === 'c'){
+        node = el('circle', {cx:part[1], cy:part[2], r:part[3], pathLength:1, 'class':'ln d', 'stroke-width':.8 * u}, g);
+        drawn.push(node);
+      } else if (kind === 'k'){
+        el('path', {d:part[1], 'class':'ln k', 'stroke-width':.6 * u, 'stroke-dasharray':(6*u)+' '+(4*u)}, g);
+      } else if (kind === 'n'){
+        el('path', {d:part[1], 'class':'ln n', 'stroke-width':.6 * u}, g);
+      } else {
+        node = el('path', {d:part[1], pathLength:1, 'class':'ln ' + kind, 'stroke-width':(kind === 'm' ? 1.15 : .75) * u}, g);
+        drawn.push(node);
+      }
+    });
+    if (fig.dim){
+      var t = el('text', {'class':'dimtext', x:fig.dim[0], y:fig.dim[1], 'font-size':7 * u * 1.15, 'text-anchor':'middle'}, g);
+      t.textContent = fig.dim[2];
+      if (fig.dim[0] > 100) t.setAttribute('transform', 'rotate(90 ' + fig.dim[0] + ' ' + fig.dim[1] + ')');
+      if (fig.dim[0] < 10) t.setAttribute('transform', 'rotate(-90 ' + fig.dim[0] + ' ' + fig.dim[1] + ')');
+    }
+    var cap = el('text', {'class':'caption', x:0, y:116, 'font-size':8.5 * u}, g);
+    cap.textContent = fig.cap;
+
+    var rec = {x:spot.x, y:spot.y, g:g};
+    live.push(rec);
+
+    drawn.forEach(function(n, i){ n.style.transitionDelay = (n.classList.contains('m') ? 0 : .5 + i * .04) + 's'; });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ g.classList.add('draw'); }); });
+    setTimeout(function(){ g.classList.add('bleed'); }, 6800);
+    setTimeout(function(){
+      g.remove();
+      live = live.filter(function(o){ return o !== rec; });
+    }, 9200);
+  }
+
+  /* ---------- the l becomes a rocket and lifts off ---------- */
+  var ell = document.getElementById('ell');
+  var rocket = document.getElementById('rocket');
+  var flame = document.getElementById('flame');
+  var flying = false;
+
+  function pixel(x, y){
+    var p = document.createElement('div');
+    p.className = 'pixel';
+    var sz = 3 + Math.floor(Math.random() * 7);
+    p.style.width = p.style.height = sz + 'px';
+    p.style.left = (x + (Math.random() - .5) * 14) + 'px';
+    p.style.top = y + 'px';
+    p.style.opacity = (.35 + Math.random() * .6).toFixed(2);
+    document.body.appendChild(p);
+    var dx = (Math.random() - .5) * 70, dy = 40 + Math.random() * 120;
+    p.animate([
+      {transform:'translate(0,0)', opacity:p.style.opacity},
+      {transform:'translate(' + dx + 'px,' + dy + 'px)', opacity:0}
+    ], {duration:900 + Math.random() * 900, easing:'cubic-bezier(.2,.6,.3,1)'}).onfinish = function(){ p.remove(); };
+  }
+
+  function launch(){
+    if (flying || reduce) return;
+    flying = true;
+    ell.classList.add('gone');
+    rocket.animate([{opacity:0},{opacity:1}], {duration:350, fill:'forwards'});
+
+    setTimeout(function(){
+      flame.animate([{opacity:0, transform:'scaleY(.3)'},{opacity:1, transform:'scaleY(1)'}], {duration:300, fill:'forwards'});
+      flame.animate([{transform:'scaleY(.85)'},{transform:'scaleY(1.15)'}], {duration:90, iterations:Infinity, direction:'alternate'});
+      rocket.animate([
+        {transform:'translateX(-50%)'},{transform:'translateX(calc(-50% - 2px))'},
+        {transform:'translateX(calc(-50% + 2px))'},{transform:'translateX(-50%)'}
+      ], {duration:110, iterations:6});
+    }, 450);
+
+    setTimeout(function(){
+      var r0 = rocket.getBoundingClientRect();
+      var dist = r0.bottom + 260;
+      var anim = rocket.animate([
+        {transform:'translateX(-50%) translateY(0)'},
+        {transform:'translateX(-50%) translateY(' + (-dist) + 'px)'}
+      ], {duration:1700, easing:'cubic-bezier(.55,0,.9,.4)', fill:'forwards'});
+      var trail = setInterval(function(){
+        var r = rocket.getBoundingClientRect();
+        if (r.bottom < -40) return;
+        for (var k = 0; k < 3; k++) pixel(r.left + r.width / 2 - 4, r.bottom - 2);
+      }, 28);
+      anim.onfinish = function(){
+        clearInterval(trail);
+        flame.getAnimations().forEach(function(a){ a.cancel(); });
+        anim.cancel();
+        rocket.getAnimations().forEach(function(a){ a.cancel(); });
+        rocket.style.opacity = 0;
+        setTimeout(function(){
+          ell.classList.remove('gone');
+          rocket.style.opacity = '';
+          flying = false;
+        }, 500);
+      };
+    }, 1150);
+  }
+
+  document.getElementById('wordmark').addEventListener('click', launch);
+
+  if (!reduce){
+    setTimeout(launch, 3400);
+    setTimeout(spawnGlyph, 1800);
+    setInterval(spawnGlyph, 2600);
+  }
+})();
+</script>
 </body>
 </html>
