@@ -266,7 +266,7 @@
   /* ---------- technical drawings on a 120 x 110 grid ----------
      kinds: m = main outline, d = detail, k = construction (dashed), n = dimension */
   var G = {
-    yacht: { cap:'FIG. 01  CHARTER YACHT', dim:[114,40,"62'"], parts:[
+    yacht: { cap:'FIG. 01  CHARTER TRAVEL', dim:[114,40,"62'"], parts:[
       ['m','M10 70 L110 70 L102 80 Q60 86 20 80 Z'],
       ['d','M14 74 L106 74'],
       ['m','M42 70 L46 63 L78 63 L82 70'],
@@ -280,7 +280,7 @@
       ['k','M2 82 H118'],
       ['n','M114 8 V70 M111 8 H117 M111 70 H117']
     ]},
-    truck: { cap:'FIG. 02  CLASS 8 TRACTOR', dim:[59,98,"72'"], parts:[
+    truck: { cap:'FIG. 02  TRUCKING', dim:[59,98,"72'"], parts:[
       ['m','M4 26 H74 V70 H4 Z'],
       ['d','M14 26 V66 M24 26 V66 M34 26 V66 M44 26 V66 M54 26 V66 M64 26 V66 M4 66 H74'],
       ['m','M76 70 V36 Q76 32 80 32 H96 L106 48 Q112 50 114 56 V70 Z'],
@@ -293,7 +293,7 @@
       ['k','M0 80.5 H120'],
       ['n','M4 90 H114 M4 87 V93 M114 87 V93']
     ]},
-    grill: { cap:'',dim:[2,52,'24"'], parts:[
+    grill: { cap:'FIG. 03  OUTDOOR LIVING',dim:[2,52,'24"'], parts:[
       ['m','M36 56 Q36 22 60 20 Q84 22 84 56 Q84 78 60 80 Q36 78 36 56 Z'],
       ['d','M36.5 50 H83.5 M37 54 H83'],
       ['d','M84 46 L92 44 L92 58 L84 56'],
@@ -306,7 +306,7 @@
       ['k','M60 4 V100'],
       ['n','M8 20 V80 M5 20 H11 M5 80 H11']
     ]},
-    dog: { cap:'FIG. 04  RETRIEVER, SEATED', dim:[104,58,'23"'], parts:[
+    dog: { cap:'FIG. 04  PET', dim:[104,58,'23"'], parts:[
       ['m','M40 92 C38 80 38 70 42 60 C44 52 46 46 50 42 L52 30 C53 24 58 20 64 20 L70 21 L76 26 C80 27 86 29 88 33 C89 36 86 38 82 38 L74 39 C72 44 72 50 74 56 C78 64 82 72 82 82 C82 88 80 92 76 92 Z'],
       ['d','M60 22 C56 26 55 33 58 40 C61 38 63 32 62 24'],
       ['c',73,28,.9],['c',87.5,33,1.2],
@@ -318,7 +318,7 @@
       ['k','M10 92.5 H110'],
       ['n','M100 20 V92 M97 20 H103 M97 92 H103']
     ]},
-    penthouse: { cap:'FIG. 05  PENTHOUSE TOWER', dim:[112,52,'PH'], parts:[
+    penthouse: { cap:'FIG. 05  REAL ESTATE', dim:[112,52,'PH'], parts:[
       ['m','M38 96 V34 H82 V96'],
       ['d','M38 44 H82 M38 54 H82 M38 64 H82 M38 74 H82 M38 84 H82'],
       ['d','M49 34 V88 M60 34 V88 M71 34 V88'],
@@ -331,7 +331,7 @@
       ['m','M4 96 H116'],
       ['n','M108 7 V96 M105 7 H111 M105 96 H111']
     ]},
-    medical: { cap:'FIG. 06  CLINIC', dim:null, parts:[
+    medical: { cap:'FIG. 06  HEALTHCARE', dim:null, parts:[
       ['k','M60 6 V86 M20 46 H100'],
       ['m','M60 12 A34 34 0 1 1 59.9 12'],
       ['d','M60 15 A31 31 0 1 1 59.9 15'],
@@ -339,7 +339,7 @@
       ['d','M55.5 24.5 H64.5 V41.5 H81.5 V50.5 H64.5 V67.5 H55.5 V50.5 H38.5 V41.5 H55.5 Z'],
       ['m','M8 94 H40 L44 88 L48 100 L54 82 L58 96 L62 94 H112']
     ]},
-    car: { cap:'FIG. 07  ELECTRIC SEDAN', dim:[60,90,"16'"], parts:[
+    car: { cap:'FIG. 07  AUTOMOTIVE', dim:[60,90,"16'"], parts:[
       ['m','M6 62 V56 Q6 52 14 50 L36 46 Q50 34 66 33 Q86 33 100 44 L110 48 Q115 50 115 56 V62 H101 M83 62 H37 M19 62 H6'],
       ['d','M40 46 Q52 37.5 66 36.5 Q82 36.5 94 45 Z M64 36.8 V46'],
       ['d','M64 46 V60 M38 47 V60 M52 50 H57 M76 50 H81'],
@@ -349,7 +349,7 @@
       ['k','M37 65 H83 M0 70.5 H120'],
       ['n','M6 80 H115 M6 77 V83 M115 77 V83']
     ]},
-    engine: { cap:'FIG. 08  V8 ENGINE', dim:[60,104,'5.7L'], parts:[
+    engine: { cap:'FIG. 08  MANUFACTURING', dim:[60,104,'5.7L'], parts:[
       ['m','M28 44 H92 V78 H28 Z'],
       ['m','M32 44 L26 30 H56 L58 44 M62 44 L64 30 H94 L88 44'],
       ['d','M29 34 H55 M65 34 H91'],
@@ -363,7 +363,7 @@
       ['c',33,49,1],['c',87,49,1],['c',33,73,1],['c',87,73,1],
       ['n','M28 98 H92 M28 95 V101 M92 95 V101']
     ]},
-    hvac: { cap:'FIG. 09  CONDENSER UNIT', dim:[60,98,'36"'], parts:[
+    hvac: { cap:'FIG. 09  HVAC', dim:[60,98,'36"'], parts:[
       ['m','M24 26 H96 V86 H24 Z'],
       ['m','M24 26 L30 20 H90 L96 26'],
       ['m','M60 32 A24 24 0 1 1 59.9 32'],
