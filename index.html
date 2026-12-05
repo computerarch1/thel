@@ -293,7 +293,7 @@
       ['k','M0 80.5 H120'],
       ['n','M4 90 H114 M4 87 V93 M114 87 V93']
     ]},
-    grill: { cap:'FIG. 03  KAMADO GRILL', dim:[2,52,'24"'], parts:[
+    grill: { cap:'',dim:[2,52,'24"'], parts:[
       ['m','M36 56 Q36 22 60 20 Q84 22 84 56 Q84 78 60 80 Q36 78 36 56 Z'],
       ['d','M36.5 50 H83.5 M37 54 H83'],
       ['d','M84 46 L92 44 L92 58 L84 56'],
@@ -449,8 +449,10 @@
       if (fig.dim[0] > 100) t.setAttribute('transform', 'rotate(90 ' + fig.dim[0] + ' ' + fig.dim[1] + ')');
       if (fig.dim[0] < 10) t.setAttribute('transform', 'rotate(-90 ' + fig.dim[0] + ' ' + fig.dim[1] + ')');
     }
-    var cap = el('text', {'class':'caption', x:0, y:116, 'font-size':8.5 * u}, g);
-    cap.textContent = fig.cap;
+    if (fig.cap){
+      var cap = el('text', {'class':'caption', x:0, y:116, 'font-size':8.5 * u}, g);
+      cap.textContent = fig.cap;
+    }
 
     var rec = {x:spot.x, y:spot.y, g:g};
     live.push(rec);
