@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pangram vs. StoryScope vs. IdeaLens: Which AI Detector Is Most Accurate? | Thel</title>
+<link rel="canonical" href="https://www.thelgrowth.com/guides/ai-content-detectors/">
+<meta name="description" content="Pangram, StoryScope and IdeaLens look for AI in different ways. Here is how accurate each one is, why it matters, and how AI-written content performs on Google, ChatGPT and Perplexity.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pangram vs. StoryScope vs. IdeaLens: Which AI Detector Is Most Accurate?">
+<meta property="og:description" content="Pangram, StoryScope and IdeaLens look for AI in different ways. Here is how accurate each one is, why it matters, and how AI-written content performs on Google, ChatGPT and Perplexity.">
+<meta property="og:url" content="https://www.thelgrowth.com/guides/ai-content-detectors/">
+<meta property="og:image" content="https://www.thelgrowth.com/logo-square.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3efe6;--ink:#111;--ink-soft:#4a4743;--wash:#8a857c;--rule:#d9d3c7;
+--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--brush:'Shippori Mincho','Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:21px;line-height:1.65}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:var(--ink);text-underline-offset:3px}
+.top{max-width:720px;margin:0 auto;padding:28px 24px 0;display:flex;justify-content:space-between;align-items:baseline}
+.mark{font-family:var(--brush);font-weight:800;font-size:34px;text-decoration:none;letter-spacing:-.02em}
+.nav a{font-family:var(--brush);font-size:12px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);margin-left:18px}
+main{max-width:720px;margin:0 auto;padding:40px 24px 100px}
+.kicker{font-family:var(--brush);font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--wash)}
+h1{font-family:var(--brush);font-weight:800;font-size:clamp(34px,6vw,50px);line-height:1.12;margin:14px 0 12px;letter-spacing:-.01em}
+.meta{color:var(--wash);font-size:16px;margin-bottom:34px}
+h2{font-family:var(--brush);font-weight:800;font-size:27px;line-height:1.25;margin:46px 0 14px}
+p{margin:0 0 18px}
+.lede{font-size:24px;line-height:1.5}
+b{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45;margin:8px 0 24px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--brush);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:500}
+td:first-child{font-weight:600;white-space:nowrap}
+.steps{padding-left:22px;margin-bottom:20px}
+.steps li{margin:6px 0}
+details.faq{border-bottom:1px solid var(--rule);padding:12px 0}
+details.faq summary{cursor:pointer;font-weight:600;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:'+';display:inline-block;width:22px;color:var(--wash)}
+details.faq[open] summary::before{content:'\2212'}
+details.faq p{margin:10px 0 4px 22px;color:var(--ink-soft)}
+.sources{padding-left:20px;font-size:16px;line-height:1.5;color:var(--ink-soft)}
+.sources li{margin:4px 0}
+.call{display:inline-block;margin-top:10px;padding:12px 30px;background:var(--ink);color:var(--paper);font-family:var(--brush);font-size:13px;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.cta{margin-top:54px;text-align:center}
+footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;padding:0 0 60px}
+.card{display:block;text-decoration:none;border-top:1px solid var(--rule);padding:22px 0}
+.card h2{margin:6px 0 8px;font-size:26px}
+.card p{color:var(--ink-soft);margin:0}
+@media (max-width:560px){body{font-size:19px}.lede{font-size:21px}thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border-bottom:1px solid var(--rule);padding:10px 0}td{border:0;padding:3px 0}td:first-child{font-size:20px;white-space:normal}td:not(:first-child)::before{content:attr(data-label);display:block;font-family:var(--brush);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--wash)}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.thelgrowth.com/#org",
+   "name": "Thel LLC",
+   "url": "https://www.thelgrowth.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.thelgrowth.com/logo-square.png"
+   }
+  },
+  {
+   "@type": "Article",
+   "@id": "https://www.thelgrowth.com/guides/ai-content-detectors/#article",
+   "headline": "Pangram vs. StoryScope vs. IdeaLens: Which AI Detector Is Most Accurate?",
+   "description": "Pangram, StoryScope and IdeaLens look for AI in different ways. Here is how accurate each one is, why it matters, and how AI-written content performs on Google, ChatGPT and Perplexity.",
+   "datePublished": "2026-12-11",
+   "dateModified": "2026-12-11",
+   "mainEntityOfPage": "https://www.thelgrowth.com/guides/ai-content-detectors/",
+   "author": {
+    "@type": "Person",
+    "name": "Jonathan",
+    "worksFor": {
+     "@id": "https://www.thelgrowth.com/#org"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.thelgrowth.com/#org"
+   },
+   "image": "https://www.thelgrowth.com/logo-square.png",
+   "about": [
+    "AI content detection",
+    "Pangram",
+    "IdeaLens",
+    "StoryScope",
+    "AI-generated content and SEO"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.thelgrowth.com/guides/ai-content-detectors/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Pangram?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pangram is a commercial AI detector. It reads the words and sentence patterns in a piece of writing and estimates how much of it was generated by a chatbot. It is the tool most often used in recent AI-writing disputes, from literary prizes to Amazon ebook studies."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How accurate is Pangram?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Very accurate on medium and long text. An independent University of Chicago study found Pangram had close to zero false positives and false negatives on passages of 200 words or more, and it beat GPTZero and Originality.ai. Pangram says its false positive rate is about 1 in 10,000. Like every detector, it gets less reliable on very short passages, under about 50 words."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is IdeaLens?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "IdeaLens is a free research tool from the University of Maryland, Google DeepMind and Simon Fraser University, released in October 2026. Instead of judging the wording, it has an AI model outline a document's main points and checks whether that outline looks more like human or AI work. In other words, it tries to tell whether the ideas came from AI, even if a person wrote every word."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is StoryScope?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "StoryScope is a research project from the University of Maryland and Google DeepMind that studies how AI-written fiction differs from human fiction. It looks at narrative choices like plot structure, timeline jumps and whether the theme is spelled out, not word choice. It was built for short stories, not for business writing or poetry."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which AI detector is most accurate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For the question \"did a chatbot write these words,\" Pangram is the most accurate tool with independent testing behind it. IdeaLens answers a different question, whether the ideas came from AI, and is less accurate overall: about 95% on fully human or fully AI documents and about 81% when ideas and words come from different sources. StoryScope is a research lens for fiction, not a general checker."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can AI detectors be wrong?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Even the best ones have a small false positive rate, and accuracy drops on short text, heavy editing and mixed human and AI writing. IdeaLens itself tells users to weigh a result alongside other information rather than treat it as proof. A detector score is a reason to look closer, not a verdict."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is all content AI-generated now?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Graphite's analysis of Common Crawl found AI-generated articles briefly passed human-written ones in late 2024, and the share has hovered near half of new articles since. Most pages that rank on Google are a mix: Ahrefs found 13.5% of top-ranking pages were fully human, 4.6% were fully AI and the rest combined both."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What year should I watch for AI content in books?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anything published before 2023 is very unlikely to be AI-written, since ChatGPT launched on November 30, 2022. Researchers using Pangram found about 23% of new Amazon ebooks in 2023 contained AI text, rising to about 53% of 2025 releases. AI use is highest in nonfiction categories like travel and outdoor sports, and lower in fiction."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can I tell if a book was written by AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Check the publish date first: 2023 and later is where AI shows up. Look at the author's catalog, since an author releasing many titles a month is a warning sign. Read for the patterns StoryScope found: tidy single-track plots, themes stated outright and endings where everything resolves. For a firmer read, run a sample through a detector like Pangram, and treat the result as one signal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Amazon label AI-written books?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Since September 2023, Amazon's Kindle Direct Publishing has required authors to disclose AI-generated text, images and translations, and it limits new titles to three per day. That disclosure is for Amazon's internal use and is not shown to readers. AI-assisted content, where a person wrote it and used AI to edit or brainstorm, does not need to be disclosed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Google penalize AI-generated content?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not for being AI. Google says using AI doesn't give content any special gains or losses, and that helpful, original content can do well however it was made. What Google does penalize is using AI or any automation to churn out many pages that add little value, which it calls scaled content abuse."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does AI content rank as well as human content?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can rank, but human writing still wins most top spots. Ahrefs found almost no correlation between AI use and ranking position across 600,000 pages. Graphite found 86% of articles in Google Search were human-written and only about 7% of number-one results were AI-generated. A later Ahrefs study found pages with low or moderate AI content got two to three times the impressions of heavily AI pages."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do ChatGPT and Perplexity cite AI-written content?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rarely. Graphite found 82% of the articles cited by ChatGPT with web search and by Perplexity were written by people. AI assistants seem to favor sources with original facts, data and experience, which generic AI text usually lacks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Google detect AI-written content?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Google hasn't said it runs an AI detector on every page, and it doesn't need to. Its quality rater guidelines now define generative AI and tell raters to mark low-effort, unoriginal pages as low quality however they were made. The practical test is value: does the page add something the other results don't?"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it OK to use AI to write blog posts for my business?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Using AI for research, outlines and editing is fine and common. Publishing AI drafts with no real input is where businesses get stuck: the posts sound like everyone else's, rarely rank near the top and almost never get cited by AI assistants. Put your own data, examples and opinions in every post, and have a person who knows the subject write or rewrite it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does AI writing all sound the same?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Chatbots are trained to be helpful and clear, so they reach for safe, familiar ideas and explain their own metaphors. StoryScope found AI stories state their theme outright 77% of the time, compared with 52% for human stories. The IdeaLens researchers point out that AI writing is far less varied than human writing in its opinions, arguments and plots, which is exactly what makes it detectable."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Thel",
+     "item": "https://www.thelgrowth.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://www.thelgrowth.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI content detectors",
+     "item": "https://www.thelgrowth.com/guides/ai-content-detectors/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top"><a class="mark" href="/">Thel</a><nav class="nav"><a href="/guides/">Guides</a><a href="https://calendly.com/thelagency">Book a call</a></nav></header>
+<main>
+<p class="kicker">Guide &middot; AI search</p>
+<h1>Pangram vs. StoryScope vs. IdeaLens: Which AI Detector Is Most Accurate?</h1>
+<p class="meta">By Jonathan, Thel &middot; <time datetime="2026-12-11">December 11, 2026</time></p>
+
+<p class="lede">Two winners of Canada's CBC Literary Prizes were flagged this fall as 100% AI-written by Pangram, the best-known AI detector. Both writers deny it. As <a href="https://www.theatlantic.com/technology/">The Atlantic's Will Oremus</a> reported, two newer research tools that ignore the wording and look at ideas and structure instead, IdeaLens and StoryScope, also pointed to AI.</p>
+
+<p>That raises a fair question for anyone who publishes content: which of these tools is right, and does it matter for your business? Short answer: Pangram is the most accurate at spotting AI wording, IdeaLens is the only one checking whether the ideas came from AI, and the bigger lesson is about why AI content tends to blend in.</p>
+
+<h2>Three tools, three different questions</h2>
+
+<p><b>Pangram</b> asks: did a chatbot write these words? It scans for the statistical fingerprints of AI text, like word choice and sentence patterns. It is a paid product used by schools, publishers and researchers.</p>
+
+<p><b>StoryScope</b> asks: is this story built the way AI builds stories? Researchers at the University of Maryland and Google DeepMind compared about 10,000 human short stories with 51,000 AI versions written from the same prompts. Using only narrative features, things like plot structure and timeline, it told human from AI with a 93.2% F1 score. It only works on fiction.</p>
+
+<p><b>IdeaLens</b> asks: whose ideas are these? Released in October 2026 by Maryland, DeepMind and Simon Fraser University, it has an AI model outline a document's main points, then checks whether that outline looks more like human or AI work. It is free and works on any kind of writing.</p>
+
+<h2>How accurate is each one?</h2>
+
+<table>
+  <thead><tr><th>Tool</th><th>What it checks</th><th>Accuracy</th><th>Weak spots</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Tool">Pangram</td><td data-label="What it checks">Wording and style</td><td data-label="Accuracy">Near-zero false positives and misses on 200+ word passages in an independent University of Chicago study. Pangram reports about 1 false positive per 10,000 documents.</td><td data-label="Weak spots">Very short text (under ~50 words). Can't tell who came up with the ideas.</td></tr>
+    <tr><td data-label="Tool">IdeaLens</td><td data-label="What it checks">The ideas behind the text</td><td data-label="Accuracy">About 95% on fully human or fully AI documents. About 81% when ideas and wording come from different sources. Flags 91.1% of AI documents at a 0.6% false positive rate.</td><td data-label="Weak spots">Less accurate under 500 words. The tool says not to treat a result as proof.</td></tr>
+    <tr><td data-label="Tool">StoryScope</td><td data-label="What it checks">Narrative structure in fiction</td><td data-label="Accuracy">93.2% F1 on ~5,000-word stories using narrative features alone.</td><td data-label="Weak spots">Fiction only. A research project, not a checker you run on a blog post.</td></tr>
+  </tbody>
+</table>
+
+<p>On raw accuracy, Pangram wins. In the IdeaLens paper's own tests, Pangram 4 caught 97.3% of fully AI documents at a 0.3% false positive rate, better than IdeaLens on that task.</p>
+
+<p>Where IdeaLens earns its place is mixed writing. When an AI wrote the text from a human outline, IdeaLens correctly called 94.7% of those documents human-originated. When a person wrote the text from an AI outline, it caught the AI ideas 68% of the time, while word-level detectors missed almost all of them. Pangram can't see that case, because the words really are human.</p>
+
+<p>One caveat worth knowing: these tools aren't fully independent of each other. IdeaLens was trained using Pangram's labels, and StoryScope's lead researcher has interned at Pangram. When they agree, that's partly by design.</p>
+
+<h2>Our take: which one to trust</h2>
+
+<p>If you need to know whether a chatbot wrote a piece of text, use Pangram and look at medium or long samples. If you want to know whether someone handed their thinking to AI, IdeaLens is the only tool asking that, and its answer should be read as a lean, not a ruling. None of them should be the only evidence for accusing a writer of anything.</p>
+
+<h2>Why this matters for your website</h2>
+
+<p>The CBC story is about prizes, but the same pattern shows up in search. AI writing gravitates to safe, familiar ideas, and so does a lot of business content. That is a ranking problem, not just a style problem.</p>
+
+<p><b>Google doesn't penalize AI content for being AI.</b> Google's own guidance says AI doesn't give content any special gains, and helpful, original content can do well however it was made. What it does penalize is using AI to mass-produce pages with little value, which it calls scaled content abuse.</p>
+
+<p><b>But human content still takes most of the top spots.</b> Ahrefs looked at 600,000 ranking pages and found a correlation of just 0.011 between AI use and position, effectively none. Most top pages, 86.5%, had some AI in them. Graphite's study found a different side of it: 86% of articles in Google Search were human-written, and only about 7% of number-one results were AI-generated. A later Ahrefs study found pages with low or moderate AI content got two to three times the impressions of heavily AI pages.</p>
+
+<p><b>AI assistants cite people.</b> Graphite found 82% of articles cited by ChatGPT and Perplexity were written by humans. If you want your business named in AI answers, generic AI copy is the slowest way to get there.</p>
+
+<p><b>There's a lot of AI content to stand out from.</b> Graphite estimates AI-generated articles have been close to half of new articles online since late 2024. When half the web says the same thing the same way, a page with your own numbers, cases and opinions is the one that gets ranked and quoted.</p>
+
+<h2>What to do with this</h2>
+
+<ul class="steps">
+  <li>Use AI for research, outlines and editing. That's normal and Google doesn't mind.</li>
+  <li>Start every piece from something only you have: your data, a client result, a strong opinion, a real example.</li>
+  <li>Don't publish pages at scale just to cover keywords. That's the pattern Google's spam policies target.</li>
+  <li>Answer the questions your buyers ask in plain language, and mark them up with FAQ schema so search engines and AI tools can read them.</li>
+  <li>Check your important pages with a detector before publishing. If it reads as AI to Pangram, it probably reads that way to your customers too.</li>
+</ul>
+
+<p>That is how we approach content for clients at Thel: AI helps with the legwork, and the ideas come from the business. If you want help getting your brand cited in ChatGPT, Gemini and Google's AI Overviews, <a href="https://calendly.com/thelagency">book a call</a>.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<details class="faq"><summary>What is Pangram?</summary><p>Pangram is a commercial AI detector. It reads the words and sentence patterns in a piece of writing and estimates how much of it was generated by a chatbot. It is the tool most often used in recent AI-writing disputes, from literary prizes to Amazon ebook studies.</p></details>
+<details class="faq"><summary>How accurate is Pangram?</summary><p>Very accurate on medium and long text. An independent University of Chicago study found Pangram had close to zero false positives and false negatives on passages of 200 words or more, and it beat GPTZero and Originality.ai. Pangram says its false positive rate is about 1 in 10,000. Like every detector, it gets less reliable on very short passages, under about 50 words.</p></details>
+<details class="faq"><summary>What is IdeaLens?</summary><p>IdeaLens is a free research tool from the University of Maryland, Google DeepMind and Simon Fraser University, released in October 2026. Instead of judging the wording, it has an AI model outline a document&#x27;s main points and checks whether that outline looks more like human or AI work. In other words, it tries to tell whether the ideas came from AI, even if a person wrote every word.</p></details>
+<details class="faq"><summary>What is StoryScope?</summary><p>StoryScope is a research project from the University of Maryland and Google DeepMind that studies how AI-written fiction differs from human fiction. It looks at narrative choices like plot structure, timeline jumps and whether the theme is spelled out, not word choice. It was built for short stories, not for business writing or poetry.</p></details>
+<details class="faq"><summary>Which AI detector is most accurate?</summary><p>For the question &quot;did a chatbot write these words,&quot; Pangram is the most accurate tool with independent testing behind it. IdeaLens answers a different question, whether the ideas came from AI, and is less accurate overall: about 95% on fully human or fully AI documents and about 81% when ideas and words come from different sources. StoryScope is a research lens for fiction, not a general checker.</p></details>
+<details class="faq"><summary>Can AI detectors be wrong?</summary><p>Yes. Even the best ones have a small false positive rate, and accuracy drops on short text, heavy editing and mixed human and AI writing. IdeaLens itself tells users to weigh a result alongside other information rather than treat it as proof. A detector score is a reason to look closer, not a verdict.</p></details>
+<details class="faq"><summary>Is all content AI-generated now?</summary><p>No. Graphite&#x27;s analysis of Common Crawl found AI-generated articles briefly passed human-written ones in late 2024, and the share has hovered near half of new articles since. Most pages that rank on Google are a mix: Ahrefs found 13.5% of top-ranking pages were fully human, 4.6% were fully AI and the rest combined both.</p></details>
+<details class="faq"><summary>What year should I watch for AI content in books?</summary><p>Anything published before 2023 is very unlikely to be AI-written, since ChatGPT launched on November 30, 2022. Researchers using Pangram found about 23% of new Amazon ebooks in 2023 contained AI text, rising to about 53% of 2025 releases. AI use is highest in nonfiction categories like travel and outdoor sports, and lower in fiction.</p></details>
+<details class="faq"><summary>How can I tell if a book was written by AI?</summary><p>Check the publish date first: 2023 and later is where AI shows up. Look at the author&#x27;s catalog, since an author releasing many titles a month is a warning sign. Read for the patterns StoryScope found: tidy single-track plots, themes stated outright and endings where everything resolves. For a firmer read, run a sample through a detector like Pangram, and treat the result as one signal.</p></details>
+<details class="faq"><summary>Does Amazon label AI-written books?</summary><p>No. Since September 2023, Amazon&#x27;s Kindle Direct Publishing has required authors to disclose AI-generated text, images and translations, and it limits new titles to three per day. That disclosure is for Amazon&#x27;s internal use and is not shown to readers. AI-assisted content, where a person wrote it and used AI to edit or brainstorm, does not need to be disclosed.</p></details>
+<details class="faq"><summary>Does Google penalize AI-generated content?</summary><p>Not for being AI. Google says using AI doesn&#x27;t give content any special gains or losses, and that helpful, original content can do well however it was made. What Google does penalize is using AI or any automation to churn out many pages that add little value, which it calls scaled content abuse.</p></details>
+<details class="faq"><summary>Does AI content rank as well as human content?</summary><p>It can rank, but human writing still wins most top spots. Ahrefs found almost no correlation between AI use and ranking position across 600,000 pages. Graphite found 86% of articles in Google Search were human-written and only about 7% of number-one results were AI-generated. A later Ahrefs study found pages with low or moderate AI content got two to three times the impressions of heavily AI pages.</p></details>
+<details class="faq"><summary>Do ChatGPT and Perplexity cite AI-written content?</summary><p>Rarely. Graphite found 82% of the articles cited by ChatGPT with web search and by Perplexity were written by people. AI assistants seem to favor sources with original facts, data and experience, which generic AI text usually lacks.</p></details>
+<details class="faq"><summary>Can Google detect AI-written content?</summary><p>Google hasn&#x27;t said it runs an AI detector on every page, and it doesn&#x27;t need to. Its quality rater guidelines now define generative AI and tell raters to mark low-effort, unoriginal pages as low quality however they were made. The practical test is value: does the page add something the other results don&#x27;t?</p></details>
+<details class="faq"><summary>Is it OK to use AI to write blog posts for my business?</summary><p>Using AI for research, outlines and editing is fine and common. Publishing AI drafts with no real input is where businesses get stuck: the posts sound like everyone else&#x27;s, rarely rank near the top and almost never get cited by AI assistants. Put your own data, examples and opinions in every post, and have a person who knows the subject write or rewrite it.</p></details>
+<details class="faq"><summary>Why does AI writing all sound the same?</summary><p>Chatbots are trained to be helpful and clear, so they reach for safe, familiar ideas and explain their own metaphors. StoryScope found AI stories state their theme outright 77% of the time, compared with 52% for human stories. The IdeaLens researchers point out that AI writing is far less varied than human writing in its opinions, arguments and plots, which is exactly what makes it detectable.</p></details>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.theatlantic.com/technology/" rel="nofollow">The Atlantic, &quot;How to Spot an AI Idea&quot; (Dec 10, 2026)</a></li>
+<li><a href="https://arxiv.org/pdf/2610.06778" rel="nofollow">IdeaLens: Detecting AI Ideas in Long-form Writing (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2604.03136v1" rel="nofollow">StoryScope: Investigating idiosyncrasies in AI fiction (arXiv)</a></li>
+<li><a href="https://bfi.uchicago.edu/insights/artificial-writing-and-automated-detection/" rel="nofollow">University of Chicago BFI, Artificial Writing and Automated Detection</a></li>
+<li><a href="https://www.pangram.com/blog/is-pangram-accurate" rel="nofollow">Pangram, Is Pangram accurate?</a></li>
+<li><a href="https://developers.google.com/search/blog/2023/02/google-search-and-ai-content" rel="nofollow">Google Search Central, Guidance about AI-generated content</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" rel="nofollow">Google Search Central, Using generative AI content</a></li>
+<li><a href="https://www.ahrefs.com/blog/ai-generated-content-does-not-hurt-your-google-rankings" rel="nofollow">Ahrefs, AI-Generated Content Does Not Hurt Your Google Rankings</a></li>
+<li><a href="https://ahrefs.com/blog/ai-content-study/" rel="nofollow">Ahrefs, AI content study</a></li>
+<li><a href="https://graphite.io/five-percent/ai-content-in-search-and-llms" rel="nofollow">Graphite, How Does AI-Generated Content Perform in Search and Answer Engines?</a></li>
+<li><a href="https://axios.com/2026/05/15/human-vs-ai-written-articles" rel="nofollow">Axios, AI hasn&#x27;t overtaken human writers online (May 2026)</a></li>
+<li><a href="https://www.bostonglobe.com/2026/07/28/arts/artificial-intelligence-books-increase/" rel="nofollow">Boston Globe, AI books study (Jul 2026)</a></li>
+<li><a href="https://kdp.amazon.com/help?topicId=G200672390" rel="nofollow">Amazon KDP content guidelines</a></li>
+</ul>
+<div class="cta"><a class="call" href="https://calendly.com/thelagency">Book a call</a></div>
+</main>
+<footer>Thel LLC &middot; North Carolina</footer>
+</body>
+</html>
