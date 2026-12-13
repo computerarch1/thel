@@ -62,6 +62,7 @@ footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;pa
 .card h2{margin:6px 0 8px;font-size:26px}
 .card p{color:var(--ink-soft);margin:0}
 @media (max-width:560px){body{font-size:19px}.lede{font-size:21px}thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border-bottom:1px solid var(--rule);padding:10px 0}td{border:0;padding:3px 0}td:first-child{font-size:20px;white-space:normal}td:not(:first-child)::before{content:attr(data-label);display:block;font-family:var(--brush);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--wash)}}
+h3{font-family:var(--brush);font-weight:800;font-size:21px;line-height:1.3;margin:30px 0 10px}
 </style>
 <script type="application/ld+json">
 {
@@ -83,7 +84,7 @@ footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;pa
    "headline": "Pangram vs. StoryScope vs. IdeaLens: Which AI Detector Is Most Accurate?",
    "description": "Pangram, StoryScope and IdeaLens look for AI in different ways. Here is how accurate each one is, why it matters, and how AI-written content performs on Google, ChatGPT and Perplexity.",
    "datePublished": "2026-12-11",
-   "dateModified": "2026-12-11",
+   "dateModified": "2026-12-13",
    "mainEntityOfPage": "https://www.thelgrowth.com/guides/ai-content-detectors/",
    "author": {
     "@type": "Person",
@@ -101,7 +102,10 @@ footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;pa
     "Pangram",
     "IdeaLens",
     "StoryScope",
-    "AI-generated content and SEO"
+    "AI-generated content and SEO",
+    "How Pangram works",
+    "AI humanizers",
+    "AI phrases to avoid"
    ]
   },
   {
@@ -122,6 +126,62 @@ footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;pa
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Very accurate on medium and long text. An independent University of Chicago study found Pangram had close to zero false positives and false negatives on passages of 200 words or more, and it beat GPTZero and Originality.ai. Pangram says its false positive rate is about 1 in 10,000. Like every detector, it gets less reliable on very short passages, under about 50 words."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does Pangram detect AI writing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pangram is a transformer-based classifier. It breaks text into tokens, turns them into numeric vectors, and a classifier at the end labels each segment as human, AI-assisted or AI-generated. It weighs many small signals at once, such as word choice, sentence rhythm and structure, rather than checking a list of words."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How was Pangram trained?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pangram started with about 1 million human and AI documents, then used two techniques: mirror examples, where every human document gets an AI version on the same topic and in a similar style, and hard negative mining, where human texts the model wrongly flags are added back into training over several rounds. Pangram says its model learned from about 28 million human documents from 2021 or earlier."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Pangram just look for AI phrases like \"delve\"?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Pangram says the AI tells it extracts are not inputs to its model. Its phrase highlighting is a separate step that runs only after a document is flagged, to explain the result. Removing common AI words from a chatbot draft won't by itself change how it scores."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a list of AI phrases to avoid?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Pangram publishes a sample of its most common AI phrases, GPTZero publishes an AI vocabulary list, and Wikipedia's Signs of AI writing guide from WikiProject AI Cleanup is the most thorough free option. Use them to cut clichés, not as a way to beat a detector. Wikipedia notes the list is not a ban, since people use these habits too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can AI humanizers beat Pangram?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rarely, based on current testing. Pangram's August 2025 benchmark caught more than 90% of text from every major humanizer it tested, including 95.6% for StealthGPT and 90.3% for Undetectable AI, and an independent University of Chicago study found Pangram stayed accurate on StealthGPT output. Pangram admits it is not 100% accurate on humanized text, and competitors have published cases where a bypass tool fooled it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I prompt ChatGPT or Claude to write like a human and pass Pangram?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not. Prompting a chatbot to sound casual or avoid certain words changes the surface, but Pangram was trained on AI text written to closely mirror human documents. What reliably changes the result is a person rewriting the piece in their own words with their own ideas, which makes it human writing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will Pangram flag human writing that I edited with AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pangram 4 labels text as human, AI-assisted or AI-generated, and Pangram says it rarely mistakes light AI polish for full AI generation, flagging AI-polished human writing as fully AI 0.009% of the time in its own tests. Heavier AI rewriting is more likely to show up as AI-assisted or AI-generated."
      }
     },
     {
@@ -270,7 +330,8 @@ footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;pa
 <main>
 <p class="kicker">Guide &middot; AI search</p>
 <h1>Pangram vs. StoryScope vs. IdeaLens: Which AI Detector Is Most Accurate?</h1>
-<p class="meta">By Jonathan, Thel &middot; <time datetime="2026-12-11">December 11, 2026</time></p>
+<p class="meta">By Jonathan, Thel &middot; <time datetime="2026-12-11">December 11, 2026</time> &middot; Updated <time datetime="2026-12-13">December 13, 2026</time></p>
+<p class="meta disclosure">Researched and drafted with Claude, Anthropic's AI assistant, with sources linked throughout. Reviewed by Jonathan.</p>
 
 <p class="lede">Two winners of Canada's CBC Literary Prizes were flagged this fall as 100% AI-written by Pangram, the best-known AI detector. Both writers deny it. As <a href="https://www.theatlantic.com/technology/">The Atlantic's Will Oremus</a> reported, two newer research tools that ignore the wording and look at ideas and structure instead, IdeaLens and StoryScope, also pointed to AI.</p>
 
@@ -300,6 +361,55 @@ footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;pa
 <p>Where IdeaLens earns its place is mixed writing. When an AI wrote the text from a human outline, IdeaLens correctly called 94.7% of those documents human-originated. When a person wrote the text from an AI outline, it caught the AI ideas 68% of the time, while word-level detectors missed almost all of them. Pangram can't see that case, because the words really are human.</p>
 
 <p>One caveat worth knowing: these tools aren't fully independent of each other. IdeaLens was trained using Pangram's labels, and StoryScope's lead researcher has interned at Pangram. When they agree, that's partly by design.</p>
+
+<h2 id="how-pangram-works">How Pangram works, and whether it can be beaten</h2>
+
+<p>People who find this page in search are asking how Pangram decides. Here is what the company and independent researchers have published.</p>
+
+<h3>How Pangram was built</h3>
+
+<p>Pangram Labs was founded by Max Spero and Bradley Emi, and its first <a href="https://arxiv.org/abs/2402.14873" rel="nofollow">technical report</a> came out in 2024. The detector is a transformer, the same family of model that powers chatbots, but trained for a different job. It breaks text into tokens, turns each token into a vector of numbers that represents its meaning, runs those through the network and uses a classifier at the end to label the writing. Today it labels each segment of a document as human, AI-assisted or AI-generated, which is how it handles writing that mixes the two (<a href="https://www.pangram.com/our-model/how-it-works" rel="nofollow">Pangram</a>).</p>
+
+<p>Two training choices set it apart from earlier detectors:</p>
+
+<ul class="steps">
+  <li><b>Mirror examples.</b> For every human document in training, Pangram generates an AI document that closely matches it in style, tone and subject. Because the topic is the same on both sides, the model has to learn how a chatbot writes, not what it writes about.</li>
+  <li><b>Hard negative mining.</b> The first model was trained on about 1 million human and AI documents. Pangram then ran it over very large collections of human writing, pulled out the human texts it wrongly flagged as AI, added those to training and retrained, over several rounds. The company says simply adding more easy examples stops helping at some point, and this is how it pushes false positives toward zero.</li>
+</ul>
+
+<p>Pangram has said its model learned from about 28 million human documents from 2021 or earlier, before chatbot text spread across the web (<a href="https://ca.news.yahoo.com/ai-detection-tools-pangram-blowing-090000538.html" rel="nofollow">Yahoo News Canada</a>). Its current model, <a href="https://www.pangram.com/blog/pangram-4-technical" rel="nofollow">Pangram 4</a> (July 2026), reports catching 99.66% of AI-generated documents while flagging human writing as AI 0.0041% of the time, about one false positive per 24,000 documents. The company also says it now rarely mistakes light AI polish on human writing for full AI generation. Those are Pangram's own benchmarks. The independent <a href="https://bfi.uchicago.edu/working-papers/artificial-writing-and-automated-detection/" rel="nofollow">University of Chicago study</a> found it near the top as well, with near-zero errors on medium and long passages.</p>
+
+<h3>Does it just look for phrases like "delve"?</h3>
+
+<p>No. This is the most common misunderstanding. Pangram says the AI tells it has extracted are not inputs to its model, and that no single tell gives writing away. The classifier weighs a huge number of small signals at once: word choice, but also sentence rhythm, structure, how ideas are ordered and how a paragraph opens and closes. Most of those signals aren't things a person could write down as a rule (<a href="https://www.pangram.com/resources/most-common-ai-phrases" rel="nofollow">Pangram</a>).</p>
+
+<p>The phrase highlighting you may have seen in Pangram's dashboard is a separate layer. It runs only after a document has already been flagged, and uses N-gram analysis (counting short word sequences) across tens of millions of human and AI documents to show which phrases in that text are statistically overused by AI. It is there to explain a result, not to produce it (<a href="https://www.pangram.com/blog/pangram-ai-phrases" rel="nofollow">Pangram</a>). So deleting &quot;delve&quot; and &quot;tapestry&quot; from a chatbot draft won't, on its own, change how it scores.</p>
+
+<h3>Is there a list of AI phrases writers can download?</h3>
+
+<p>There are several good public lists. None is the detector's &quot;answer key,&quot; but they're useful editing checklists:</p>
+
+<ul class="steps">
+  <li><b><a href="https://www.pangram.com/resources/most-common-ai-phrases" rel="nofollow">Pangram's Most Common AI Phrases</a>:</b> a sample of about 40 phrases, measured per 10,000 words against human writing. &quot;Delve into,&quot; for example, shows up about 45 times as often in AI text. Pangram keeps fuller lists by model family but doesn't publish them.</li>
+  <li><b><a href="https://gptzero.me/news/most-common-ai-vocabulary/" rel="nofollow">GPTZero's AI vocabulary list</a>:</b> a top 10 in public and a top 50 with a free account, ranked from a study of 3.3 million texts.</li>
+  <li><b><a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing" rel="nofollow">Wikipedia's Signs of AI writing</a>:</b> probably the most thorough free guide, built by the volunteers of WikiProject AI Cleanup from thousands of real cases. It goes beyond words to habits like puffed-up importance (&quot;stands as a testament,&quot; &quot;plays a vital role&quot;), lists of three, section-ending summaries and formulaic punctuation.</li>
+</ul>
+
+<p>Two cautions for real writers. First, these are descriptive lists, not bans. Wikipedia says plainly that the list is not a ban on words or punctuation and that people use these habits too, since the models learned from human writing. Second, scrubbing the words fixes the surface, not the substance. Wikipedia's editors warn that treating the signs themselves as the problem can just make AI text harder to spot. For a person writing their own work, the better use of a list is cutting clichés that make good writing sound generic, not chasing a score.</p>
+
+<h3>Can it be beaten?</h3>
+
+<p>Sometimes, and less often than the tools that promise it suggest.</p>
+
+<p><b>Paraphrasers broke the first generation.</b> In a 2023 NeurIPS paper, researchers built a paraphrasing model called DIPPER that rewrote AI text without changing its meaning. It dropped one leading detector, DetectGPT, from catching 70.3% of AI passages to 4.6% (<a href="https://arxiv.org/abs/2303.13408" rel="nofollow">Krishna et al.</a>). That finding fueled a wave of &quot;AI humanizer&quot; tools sold to students and SEO marketers.</p>
+
+<p><b>Pangram trains on humanized text.</b> In its <a href="https://arxiv.org/abs/2501.03437" rel="nofollow">DAMAGE paper</a>, Pangram studied 19 humanizer and paraphrasing tools, treated resistance to them as something the model has to learn, and even trained its own model to attack its detector to test that. In its <a href="https://www.pangram.com/blog/humanizers-aug-25" rel="nofollow">August 2025 benchmark</a>, it caught more than 90% of text from every major humanizer it tested: 100% for Grammarly, Quillbot and Surfer SEO, 95.6% for StealthGPT, 92.7% for TwainGPT and 90.3% for Undetectable AI, the hardest one. A counterintuitive finding: the more fluent a humanizer's output, the easier it was to catch. Most of what slips through is text mangled badly enough that it barely reads as English. The University of Chicago study backs up the main point independently: Pangram's miss rate stayed low on StealthGPT output, while GPTZero largely lost the ability to detect it.</p>
+
+<p><b>Not unbeatable, though.</b> Pangram says it is not 100% accurate on humanized text and deliberately accepts some misses rather than raise its false positive rate. Competitors publish their own counter-tests: Originality.ai reports that its detector beat Pangram on two humanizer benchmarks, and GPTZero has published an example of a bypass tool fooling Pangram. Each vendor's tests favor its own product, so read them that way.</p>
+
+<p><b>What about telling the AI to &quot;write like a human&quot;?</b> Prompting a chatbot to be casual, vary its sentences or skip certain words changes the surface but not where the text came from. Pangram's mirror training is built on AI imitating human documents closely, so that kind of imitation is what the model sees all day. The one method that reliably changes the result is a person rewriting the piece in their own words with their own ideas, at which point it is human writing. Newer tools like Pangram 4 and IdeaLens are aimed at exactly that middle ground, labeling text AI-assisted or checking whether the ideas came from AI.</p>
+
+<p><b>The practical takeaway:</b> it's an arms race, and both sides keep updating. For a business, the time spent trying to sneak AI copy past a detector is better spent adding what a detector, a search engine and a reader all reward: your own data, cases and opinions.</p>
 
 <h2>Our take: which one to trust</h2>
 
@@ -332,6 +442,13 @@ footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;pa
 <h2 id="faq">Frequently asked questions</h2>
 <details class="faq"><summary>What is Pangram?</summary><p>Pangram is a commercial AI detector. It reads the words and sentence patterns in a piece of writing and estimates how much of it was generated by a chatbot. It is the tool most often used in recent AI-writing disputes, from literary prizes to Amazon ebook studies.</p></details>
 <details class="faq"><summary>How accurate is Pangram?</summary><p>Very accurate on medium and long text. An independent University of Chicago study found Pangram had close to zero false positives and false negatives on passages of 200 words or more, and it beat GPTZero and Originality.ai. Pangram says its false positive rate is about 1 in 10,000. Like every detector, it gets less reliable on very short passages, under about 50 words.</p></details>
+<details class="faq"><summary>How does Pangram detect AI writing?</summary><p>Pangram is a transformer-based classifier. It breaks text into tokens, turns them into numeric vectors, and a classifier at the end labels each segment as human, AI-assisted or AI-generated. It weighs many small signals at once, such as word choice, sentence rhythm and structure, rather than checking a list of words.</p></details>
+<details class="faq"><summary>How was Pangram trained?</summary><p>Pangram started with about 1 million human and AI documents, then used two techniques: mirror examples, where every human document gets an AI version on the same topic and in a similar style, and hard negative mining, where human texts the model wrongly flags are added back into training over several rounds. Pangram says its model learned from about 28 million human documents from 2021 or earlier.</p></details>
+<details class="faq"><summary>Does Pangram just look for AI phrases like &quot;delve&quot;?</summary><p>No. Pangram says the AI tells it extracts are not inputs to its model. Its phrase highlighting is a separate step that runs only after a document is flagged, to explain the result. Removing common AI words from a chatbot draft won&#x27;t by itself change how it scores.</p></details>
+<details class="faq"><summary>Is there a list of AI phrases to avoid?</summary><p>Yes. Pangram publishes a sample of its most common AI phrases, GPTZero publishes an AI vocabulary list, and Wikipedia&#x27;s Signs of AI writing guide from WikiProject AI Cleanup is the most thorough free option. Use them to cut clichés, not as a way to beat a detector. Wikipedia notes the list is not a ban, since people use these habits too.</p></details>
+<details class="faq"><summary>Can AI humanizers beat Pangram?</summary><p>Rarely, based on current testing. Pangram&#x27;s August 2025 benchmark caught more than 90% of text from every major humanizer it tested, including 95.6% for StealthGPT and 90.3% for Undetectable AI, and an independent University of Chicago study found Pangram stayed accurate on StealthGPT output. Pangram admits it is not 100% accurate on humanized text, and competitors have published cases where a bypass tool fooled it.</p></details>
+<details class="faq"><summary>Can I prompt ChatGPT or Claude to write like a human and pass Pangram?</summary><p>Usually not. Prompting a chatbot to sound casual or avoid certain words changes the surface, but Pangram was trained on AI text written to closely mirror human documents. What reliably changes the result is a person rewriting the piece in their own words with their own ideas, which makes it human writing.</p></details>
+<details class="faq"><summary>Will Pangram flag human writing that I edited with AI?</summary><p>Pangram 4 labels text as human, AI-assisted or AI-generated, and Pangram says it rarely mistakes light AI polish for full AI generation, flagging AI-polished human writing as fully AI 0.009% of the time in its own tests. Heavier AI rewriting is more likely to show up as AI-assisted or AI-generated.</p></details>
 <details class="faq"><summary>What is IdeaLens?</summary><p>IdeaLens is a free research tool from the University of Maryland, Google DeepMind and Simon Fraser University, released in October 2026. Instead of judging the wording, it has an AI model outline a document&#x27;s main points and checks whether that outline looks more like human or AI work. In other words, it tries to tell whether the ideas came from AI, even if a person wrote every word.</p></details>
 <details class="faq"><summary>What is StoryScope?</summary><p>StoryScope is a research project from the University of Maryland and Google DeepMind that studies how AI-written fiction differs from human fiction. It looks at narrative choices like plot structure, timeline jumps and whether the theme is spelled out, not word choice. It was built for short stories, not for business writing or poetry.</p></details>
 <details class="faq"><summary>Which AI detector is most accurate?</summary><p>For the question &quot;did a chatbot write these words,&quot; Pangram is the most accurate tool with independent testing behind it. IdeaLens answers a different question, whether the ideas came from AI, and is less accurate overall: about 95% on fully human or fully AI documents and about 81% when ideas and words come from different sources. StoryScope is a research lens for fiction, not a general checker.</p></details>
@@ -361,6 +478,18 @@ footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;pa
 <li><a href="https://axios.com/2026/05/15/human-vs-ai-written-articles" rel="nofollow">Axios, AI hasn&#x27;t overtaken human writers online (May 2026)</a></li>
 <li><a href="https://www.bostonglobe.com/2026/07/28/arts/artificial-intelligence-books-increase/" rel="nofollow">Boston Globe, AI books study (Jul 2026)</a></li>
 <li><a href="https://kdp.amazon.com/help?topicId=G200672390" rel="nofollow">Amazon KDP content guidelines</a></li>
+<li><a href="https://www.pangram.com/our-model/how-it-works" rel="nofollow">Pangram, How Pangram detects AI-generated content</a></li>
+<li><a href="https://arxiv.org/abs/2402.14873" rel="nofollow">Emi and Spero, Technical Report on the Pangram AI-Generated Text Classifier (arXiv)</a></li>
+<li><a href="https://www.pangram.com/blog/pangram-4-technical" rel="nofollow">Pangram, Pangram 4 Technical Report (Jul 2026)</a></li>
+<li><a href="https://www.pangram.com/resources/most-common-ai-phrases" rel="nofollow">Pangram, Most common AI phrases</a></li>
+<li><a href="https://www.pangram.com/blog/pangram-ai-phrases" rel="nofollow">Pangram, Introducing Pangram&#x27;s AI Phrases</a></li>
+<li><a href="https://www.pangram.com/blog/humanizers-aug-25" rel="nofollow">Pangram, How well does Pangram perform on humanizers? (Aug 2025)</a></li>
+<li><a href="https://arxiv.org/abs/2501.03437" rel="nofollow">Masrour, Emi and Spero, DAMAGE: Detecting Adversarially Modified AI Generated Text (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2303.13408" rel="nofollow">Krishna et al., Paraphrasing evades detectors of AI-generated text (NeurIPS 2023)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing" rel="nofollow">Wikipedia, Signs of AI writing (WikiProject AI Cleanup)</a></li>
+<li><a href="https://gptzero.me/news/most-common-ai-vocabulary/" rel="nofollow">GPTZero, Phrases most overused by AI</a></li>
+<li><a href="https://originality.ai/blog/originality-leads-detecting-humanized-text" rel="nofollow">Originality.ai, Ranked most accurate on humanized AI text</a></li>
+<li><a href="https://ca.news.yahoo.com/ai-detection-tools-pangram-blowing-090000538.html" rel="nofollow">Yahoo News Canada, AI detection tools like Pangram are blowing up the publishing world</a></li>
 </ul>
 <div class="cta"><a class="call" href="https://calendly.com/thelagency">Book a call</a></div>
 </main>
