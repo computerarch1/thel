@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDTGTNX2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Uses AI Detectors, Why Good Writing Gets Flagged, and the Trust Problem It Creates | Thel</title>
+<link rel="canonical" href="https://www.thelgrowth.com/guides/ai-detectors-trust/">
+<meta name="description" content="Who uses AI detectors and why, how accurate they are, why polished human writing gets flagged as AI, what writers can do about it, and the conundrum of trust detectors create.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Who Uses AI Detectors, Why Good Writing Gets Flagged, and the Trust Problem It Creates">
+<meta property="og:description" content="Who uses AI detectors and why, how accurate they are, why polished human writing gets flagged as AI, what writers can do about it, and the conundrum of trust detectors create.">
+<meta property="og:url" content="https://www.thelgrowth.com/guides/ai-detectors-trust/">
+<meta property="og:image" content="https://www.thelgrowth.com/logo-square.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3efe6;--ink:#111;--ink-soft:#4a4743;--wash:#8a857c;--rule:#d9d3c7;
+--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--brush:'Shippori Mincho','Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:21px;line-height:1.65}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:var(--ink);text-underline-offset:3px}
+.top{max-width:720px;margin:0 auto;padding:28px 24px 0;display:flex;justify-content:space-between;align-items:baseline}
+.mark{font-family:var(--brush);font-weight:800;font-size:34px;text-decoration:none;letter-spacing:-.02em}
+.nav a{font-family:var(--brush);font-size:12px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);margin-left:18px}
+main{max-width:720px;margin:0 auto;padding:40px 24px 100px}
+.kicker{font-family:var(--brush);font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--wash)}
+h1{font-family:var(--brush);font-weight:800;font-size:clamp(34px,6vw,50px);line-height:1.12;margin:14px 0 12px;letter-spacing:-.01em}
+.meta{color:var(--wash);font-size:16px;margin-bottom:34px}
+h2{font-family:var(--brush);font-weight:800;font-size:27px;line-height:1.25;margin:46px 0 14px}
+p{margin:0 0 18px}
+.lede{font-size:24px;line-height:1.5}
+b{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45;margin:8px 0 24px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--brush);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:500}
+td:first-child{font-weight:600;white-space:nowrap}
+.steps{padding-left:22px;margin-bottom:20px}
+.steps li{margin:6px 0}
+details.faq{border-bottom:1px solid var(--rule);padding:12px 0}
+details.faq summary{cursor:pointer;font-weight:600;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:'+';display:inline-block;width:22px;color:var(--wash)}
+details.faq[open] summary::before{content:'\2212'}
+details.faq p{margin:10px 0 4px 22px;color:var(--ink-soft)}
+.sources{padding-left:20px;font-size:16px;line-height:1.5;color:var(--ink-soft)}
+.sources li{margin:4px 0}
+.call{display:inline-block;margin-top:10px;padding:12px 30px;background:var(--ink);color:var(--paper);font-family:var(--brush);font-size:13px;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.cta{margin-top:54px;text-align:center}
+footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;padding:0 0 60px}
+.card{display:block;text-decoration:none;border-top:1px solid var(--rule);padding:22px 0}
+.card h2{margin:6px 0 8px;font-size:26px}
+.card p{color:var(--ink-soft);margin:0}
+@media (max-width:560px){body{font-size:19px}.lede{font-size:21px}thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border-bottom:1px solid var(--rule);padding:10px 0}td{border:0;padding:3px 0}td:first-child{font-size:20px;white-space:normal}td:not(:first-child)::before{content:attr(data-label);display:block;font-family:var(--brush);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--wash)}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.thelgrowth.com/#org",
+   "name": "Thel LLC",
+   "url": "https://www.thelgrowth.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.thelgrowth.com/logo-square.png"
+   }
+  },
+  {
+   "@type": "Article",
+   "@id": "https://www.thelgrowth.com/guides/ai-detectors-trust/#article",
+   "headline": "Who Uses AI Detectors, Why Good Writing Gets Flagged, and the Trust Problem It Creates",
+   "description": "Who uses AI detectors and why, how accurate they are, why polished human writing gets flagged as AI, what writers can do about it, and the conundrum of trust detectors create.",
+   "datePublished": "2026-12-13",
+   "dateModified": "2026-12-13",
+   "mainEntityOfPage": "https://www.thelgrowth.com/guides/ai-detectors-trust/",
+   "author": {
+    "@type": "Person",
+    "name": "Jonathan",
+    "worksFor": {
+     "@id": "https://www.thelgrowth.com/#org"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.thelgrowth.com/#org"
+   },
+   "image": "https://www.thelgrowth.com/logo-square.png",
+   "about": [
+    "AI content detection",
+    "Pangram",
+    "IdeaLens",
+    "CBC Literary Prizes",
+    "False positives in AI detection",
+    "AI-generated content and SEO"
+   ],
+   "citation": [
+    "https://www.discordiareview.com/p/cbc-prize-winning-poem-story-ai-pangram",
+    "https://originality.ai/blog/winning-cbc-pen-entries-study",
+    "https://lethbridgeherald.com/entertainment/entertainment-news/2026/12/04/cbc-literary-prize-dispute-sparks-another-debate-over-ai-allegations/",
+    "https://ca.news.yahoo.com/ai-detection-tools-pangram-blowing-090000538.html",
+    "https://www.theatlantic.com/technology/",
+    "https://x.com/MohitIyyer/status/2128258007360274605",
+    "https://podcasts.apple.com/ca/podcast/was-the-winner-of-a-cbc-literary-prize-ai-generated/id151487761?i=1000805518032",
+    "https://youtu.be/RaDAoaHBmos",
+    "https://longreads.com/2026/05/27/commonwealth-prize-ai-scandal/",
+    "https://aiweekly.co/alerts/granta-ends-commonwealth-prize-tie-after-ai-allegations",
+    "https://kvia.com/news/us-world/cnn-world/2026/11/29/an-impossible-argument-to-win-what-its-like-to-be-told-ai-wrote-your-story/",
+    "https://www.ctvnews.ca/entertainment/article/canadas-literary-awards-say-publishers-are-in-best-position-to-sniff-out-ai/",
+    "https://www.ctvnews.ca/sci-tech/article/the-anti-ai-writing-police-are-everywhere-what-are-they-looking-for/",
+    "https://www.insidehook.com/tech/case-against-pangram-ai-detection-software-works",
+    "https://theweek.com/culture-life/books/ai-commonwealth-prize-jamir-nazir",
+    "https://www.fastcompany.com/91651662/w_32",
+    "https://www.npr.org/2023/02/23/1159118948/sci-fi-magazine-stops-submissions-after-flood-of-ai-generated-stories",
+    "https://gizmodo.com/ai-detectors-inaccurate-freelance-writers-fired-1851529820",
+    "https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers",
+    "https://bfi.uchicago.edu/working-papers/artificial-writing-and-automated-detection/",
+    "https://www.chicagobooth.edu/review/do-ai-detectors-work-well-enough-trust",
+    "https://www.vanderbilt.edu/brightspace/2023/08/16/guidance-on-ai-detection-and-why-were-disabling-turnitins-ai-detector/",
+    "https://www.theregister.com/2023/07/26/openai_ai_classifier/",
+    "https://decrypt.co/286121/ai-detectors-fail-reliability-risks",
+    "https://pangram.com/blog/why-perplexity-and-burstiness-fail-to-detect-ai",
+    "https://digitaltrends.com/computing/a-new-ai-detector-looks-beyond-words-to-check-whether-the-ideas-came-from-ai/",
+    "https://arxiv.org/abs/2410.16107",
+    "https://languagelog.ldc.upenn.edu/nll/?p=64877",
+    "https://arxiv.org/abs/2412.11385",
+    "https://arxiv.org/abs/2502.09606",
+    "https://developers.google.com/search/blog/2023/02/google-search-and-ai-content",
+    "https://keyt.com/news/money-and-business/stacker-money/2025/10/27/how-does-ai-generated-content-perform-in-search-and-answer-engines/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.thelgrowth.com/guides/ai-detectors-trust/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is an AI detector?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Software that estimates how likely a piece of text was written by an AI model rather than a person. Older tools measure how predictable the text is. Newer ones are classifiers trained on paired human and AI writing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How accurate are AI detectors?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the tool and the text. OpenAI withdrew its own early classifier after it caught only 26% of AI text. Newer tools like Pangram test much better, with near-zero error rates on medium and long passages in a University of Chicago study. All of them are weaker on short passages, poetry, heavily edited text and writing by non-native English speakers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my own writing get flagged as AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually because it's polished, formal or formulaic. AI was trained on edited, published human writing and tuned to sound clear and correct, so careful writers, people taught formal English and non-native speakers with a narrower vocabulary can all look AI-like. Editing tools that rewrite sentences can also add machine text."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can an AI detector prove someone used AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A detector gives a probability, not proof. Even researchers who rate the best tools highly recommend treating a result as a first flag for investigation. Drafts, version history and notes are much stronger evidence either way."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who uses AI detectors?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Literary prizes and contests, magazines, agents and publishers, schools and universities, businesses that hire writers, journalists and researchers, skeptical readers, and more and more, writers checking their own work before they submit it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I run my own writing through an AI detector?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can help if your work will be judged by people who use them, especially for contests or client work. Treat a high score as a prompt to revise generic passages, keep your drafts, and check the tool's privacy policy before uploading unpublished work."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Google penalize AI-generated content?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not for being AI. Google says it rewards helpful, high-quality content however it's produced, and treats AI content made mainly to game rankings as spam. Graphite's research found only about 7% of number-one Google results were AI-generated, so generic AI text rarely wins."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is IdeaLens?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A research detector from the University of Maryland, Google DeepMind and Simon Fraser University that judges whether a document's ideas came from a person or AI, rather than who wrote the words. It's still being tested."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What should I do if I'm falsely accused of using AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ask which tool was used, what the score was and on how much text. Share your drafts, outlines and version history. Point to published research on false positives, especially for short, formal or non-native writing, and ask for a human review."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Thel",
+     "item": "https://www.thelgrowth.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://www.thelgrowth.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI detectors and trust",
+     "item": "https://www.thelgrowth.com/guides/ai-detectors-trust/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top"><a class="mark" href="/">Thel</a><nav class="nav"><a href="/guides/">Guides</a><a href="https://calendly.com/thelagency">Book a call</a></nav></header>
+<main>
+<p class="kicker">Guide &middot; AI search</p>
+<h1>Who Uses AI Detectors, Why Good Writing Gets Flagged, and the Trust Problem It Creates</h1>
+<p class="meta">By Jonathan, Thel &middot; <time datetime="2026-12-13">December 13, 2026</time></p>
+
+<p class="lede">Two of the three 2026 CBC Literary Prizes went to writers from Vancouver. Larah Luna won the short story prize in May for &quot;A Season of Crows,&quot; and Adam Keith Johnston won the poetry prize on November 26 for &quot;The Hydrangea.&quot; Within days, the Montreal literary site <a href="https://www.discordiareview.com/p/cbc-prize-winning-poem-story-ai-pangram" rel="nofollow">Discordia Review</a> reported that the AI detector Pangram scored both pieces as 100% AI-generated.</p>
+
+<p><a href="https://originality.ai/blog/winning-cbc-pen-entries-study" rel="nofollow">Originality.ai</a>, another detector, followed with its own scores: 97% likely AI for the story and 88% for the poem. Both writers deny it. Luna told The Canadian Press she wrote the story herself, without AI, and that it grew out of grief over losing her mother. Johnston said his poem came from grief he shared with his father after his mother's death. CBC says its rules bar AI-generated text, each shortlisted work is read by at least five established Canadian writers, and finalists sign a waiver confirming they used no AI tools (<a href="https://lethbridgeherald.com/entertainment/entertainment-news/2026/12/04/cbc-literary-prize-dispute-sparks-another-debate-over-ai-allegations/" rel="nofollow">The Canadian Press</a>, <a href="https://ca.news.yahoo.com/ai-detection-tools-pangram-blowing-090000538.html" rel="nofollow">Yahoo News Canada</a>).</p>
+
+<p>So who's right? Nobody outside the writers' own drafts can say for sure, and that uncertainty is what this guide is about.</p>
+
+<p>A short LinkedIn post on this case reached nearly 16,000 people in a day, and the comments split three ways: writers whose own work scores high on detectors, skeptics who think detection is a losing battle, and people asking why anyone would check their own writing at all. This guide tries to answer all three. It covers who uses AI detectors and why, how accurate they are, why careful human writing so often reads like AI, what writers can do about it, and the trust problem detectors create even when they work. For a side-by-side look at the tools themselves, see our guide <a href="/guides/ai-content-detectors/">Pangram vs. StoryScope vs. IdeaLens</a>.</p>
+
+<h2>Who uses AI detectors, and why</h2>
+
+<p>AI detectors started as a classroom tool. Today they sit at almost every gate a piece of writing passes through.</p>
+
+<p><b>Contests and literary prizes.</b> Prizes need to verify that the winner wrote the winning work, and most now ban AI outright. Canada's Writers' Trust and Giller Foundation both have policies barring AI-written works (<a href="https://www.ctvnews.ca/entertainment/article/canadas-literary-awards-say-publishers-are-in-best-position-to-sniff-out-ai/" rel="nofollow">CTV News</a>). CBC isn't the only prize dealing with this. In May, three of the five regional winners of the Commonwealth Short Story Prize were accused of using AI after Pangram flagged their stories (<a href="https://longreads.com/2026/05/27/commonwealth-prize-ai-scandal/" rel="nofollow">Longreads</a>). The Commonwealth Foundation declined to rely on detectors, reviewed the winners' drafts, timestamped files, notes and outlines, and cleared them. Granta, which had published the regional winners since 2012, ended the partnership anyway (<a href="https://aiweekly.co/alerts/granta-ends-commonwealth-prize-tie-after-ai-allegations" rel="nofollow">AI Weekly</a>). The Caine Prize went through a similar review this fall and cleared its winner, Simbarashe Kundizeza, largely on his draft history (<a href="https://kvia.com/news/us-world/cnn-world/2026/11/29/an-impossible-argument-to-win-what-its-like-to-be-told-ai-wrote-your-story/" rel="nofollow">CNN</a>).</p>
+
+<p><b>Magazines, agents and publishers.</b> Editors are buried in submissions. In February 2023, the science fiction magazine Clarkesworld closed submissions after receiving more than 500 machine-generated stories in a single month (<a href="https://www.npr.org/2023/02/23/1159118948/sci-fi-magazine-stops-submissions-after-flood-of-ai-generated-stories" rel="nofollow">NPR</a>). Since then detectors have moved from the slush pile to contracts. Hachette pulled a novel from bookshops after Pangram scored it 78% AI (<a href="https://theweek.com/culture-life/books/ai-commonwealth-prize-jamir-nazir" rel="nofollow">The Week</a>), and in November an agent rejected author C.G. Frances's manuscript, citing its &quot;unusually polished nature,&quot; after running excerpts through Pangram without her permission (<a href="https://www.fastcompany.com/91651662/w_32" rel="nofollow">Fast Company</a>). Not everyone in publishing agrees with that approach. Literary agent Carly Watters told CBC she will never run manuscripts through a detector, and Helm Literary said publicly it won't either.</p>
+
+<p><b>Schools and universities.</b> Teachers want a way to spot an essay a student didn't write. Turnitin added AI detection in 2023 and claimed a false positive rate around 1%. Vanderbilt did the math: it ran about 75,000 papers through Turnitin in 2022, so even 1% could have meant roughly 750 students wrongly flagged. It turned the feature off (<a href="https://www.vanderbilt.edu/brightspace/2023/08/16/guidance-on-ai-detection-and-why-were-disabling-turnitins-ai-detector/" rel="nofollow">Vanderbilt</a>), and other universities made similar moves.</p>
+
+<p><b>Clients and employers.</b> Businesses that pay for content run detectors on what they buy, often out of fear that Google will penalize AI text. Freelancers have lost clients and jobs over scores they say were wrong (<a href="https://gizmodo.com/ai-detectors-inaccurate-freelance-writers-fired-1851529820" rel="nofollow">Gizmodo</a>).</p>
+
+<p><b>Journalists, researchers and online sleuths.</b> The CBC and Commonwealth stories both started the same way: a reader with a hunch, a detector screenshot and a viral post. Wharton professor Ethan Mollick ran a Commonwealth winner through Pangram on a hunch and got a 100% result, and CTV noted people posting the scores like trophies (<a href="https://www.ctvnews.ca/sci-tech/article/the-anti-ai-writing-police-are-everywhere-what-are-they-looking-for/" rel="nofollow">CTV News</a>). Researchers also use detectors at scale, for example to estimate how much of the web is now AI-written.</p>
+
+<p><b>Skeptics who think any AI degrades writing.</b> Some readers see AI-written text as a loss of something human no matter how good it reads, and use detectors to filter it out of what they read, publish or reward.</p>
+
+<p><b>Writers checking their own work.</b> This is the newest group, and the one that puzzled a few commenters. If you know you wrote it, why check? Because everyone above is checking. A writer who enters a contest, pitches an agent or delivers to a client wants to know before a stranger does whether their own prose is going to set off an alarm.</p>
+
+<h2>How detectors work, and how accurate they are</h2>
+
+<p>There are roughly three kinds of detector, and most of the horror stories come from the first.</p>
+
+<p><b>&quot;Is this text predictable?&quot;</b> Early tools measured perplexity (how surprising each next word is to a language model) and burstiness (how much sentence length and structure vary). Low surprise and even rhythm read as machine-made. The flaw is that a lot of good human writing is predictable too. One of these tools scored the Declaration of Independence as roughly 98% AI (<a href="https://decrypt.co/286121/ai-detectors-fail-reliability-risks" rel="nofollow">Decrypt</a>). Pangram's own explanation is that famous documents show up so often in training data that models effectively memorize them, so they look low-perplexity (<a href="https://pangram.com/blog/why-perplexity-and-burstiness-fail-to-detect-ai" rel="nofollow">Pangram</a>).</p>
+
+<p>The early results were rough enough that OpenAI shut down its own classifier in July 2023. It caught only 26% of AI-written text and wrongly flagged human text 9% of the time (<a href="https://www.theregister.com/2023/07/26/openai_ai_classifier/" rel="nofollow">The Register</a>). A Stanford study the same year found seven detectors were near-perfect on essays by U.S. eighth-graders but labeled 61% of TOEFL essays by non-native English speakers as AI, and 97% of those essays were flagged by at least one detector (<a href="https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers" rel="nofollow">Stanford HAI</a>).</p>
+
+<p><b>Trained classifiers.</b> Newer tools like Pangram are trained on large sets of human writing paired with AI versions of the same texts, and they do much better in testing. A University of Chicago study by Brian Jabarian and Alex Imas compared Pangram, Originality.ai, GPTZero and an open-source model across genres, lengths and AI models. The commercial tools did well on medium and long passages, and Pangram had near-zero false positives and false negatives. It was the only one that met a strict cap of 0.5% false positives without missing AI text. All of them got worse on passages under 50 words (<a href="https://www.chicagobooth.edu/review/do-ai-detectors-work-well-enough-trust" rel="nofollow">Chicago Booth Review</a>, <a href="https://bfi.uchicago.edu/working-papers/artificial-writing-and-automated-detection/" rel="nofollow">BFI working paper</a>).</p>
+
+<p>Pangram says its current false positive rate is under 1 in 10,000. It also says its model was trained on about 28 million human documents from 2021 or earlier, and that short texts, poetry, recipes, machine translations and heavily formatted documents can trigger false positives. An independent study in the International Journal for Educational Integrity found Pangram beat three popular competitors but still recommended treating its result as a first flag for investigation, not a final answer (<a href="https://ca.news.yahoo.com/ai-detection-tools-pangram-blowing-090000538.html" rel="nofollow">Yahoo News Canada</a>). In early December, Pangram's CEO also wrote that the tool shouldn't be considered infallible, especially on documents that mix human and AI sentences.</p>
+
+<p>Two details matter for the CBC case. A prize-winning poem is short, which is where every detector is weakest. Journalist Vauhini Vara, who has reported on several of these prize disputes, made that point about the CBC poem on <a href="https://podcasts.apple.com/ca/podcast/was-the-winner-of-a-cbc-literary-prize-ai-generated/id151487761?i=1000805518032" rel="nofollow">CBC's The Current</a>. And a low error rate still adds up across a lot of documents, as Vanderbilt's math showed.</p>
+
+<p><b>Detecting ideas, not words.</b> A new research tool called IdeaLens, built by researchers at the University of Maryland, Google DeepMind and Simon Fraser University, strips a document down to an outline of its core arguments and asks whether the ideas look human or AI. When a person wrote the prose from an AI-generated outline, IdeaLens caught the AI influence 68% of the time, while Pangram caught 8%. When AI wrote the prose from a detailed human outline, the results flipped: Pangram caught 92%, IdeaLens 7% (<a href="https://digitaltrends.com/computing/a-new-ai-detector-looks-beyond-words-to-check-whether-the-ideas-came-from-ai/" rel="nofollow">Digital Trends</a>). Word-level detectors answer &quot;who wrote the sentences.&quot; Idea-level tools try to answer &quot;who came up with them.&quot; Most AI policies care more about the second one, which is also why rewording a chatbot draft doesn't make it yours.</p>
+
+<p>IdeaLens has already been pointed at the CBC case. In &quot;How to Spot an AI Idea&quot; (December 10), <a href="https://www.theatlantic.com/technology/" rel="nofollow">The Atlantic's Will Oremus</a> reported that the newer idea- and structure-based tools, IdeaLens and StoryScope, also pointed to AI in the CBC entries, while noting they are less accurate than Pangram at the word level. The underlying checks were shared on December 3 by Pangram research scientist Jenna Russell, an IdeaLens co-author, and posted on X by co-author <a href="https://x.com/MohitIyyer/status/2128258007360274605" rel="nofollow">Mohit Iyyer</a>: IdeaLens and a companion prose detector scored &quot;A Season of Crows&quot; and the Caine Prize winner &quot;The Blue Fighter&quot; above 99% for AI ideas and AI prose, and among the 19 stories compared, only those two landed in the high-AI corner. One caveat is worth keeping in mind: the people running the checks are connected to the tools doing the flagging. That doesn't make the results wrong, but it's the kind of thing a fair reader should know.</p>
+
+<h2>Why polished human writing gets flagged</h2>
+
+<p>The short version: AI learned to write from us, and it learned mostly from our best-behaved writing.</p>
+
+<p><b>AI was trained on edited, published prose.</b> Language models learn from huge amounts of human text, much of it edited, proofread and published: books, journalism, textbooks, academic papers. Then they're tuned with human feedback to sound clear, helpful and correct. A 2024 study comparing human and AI text found that this tuning pushes models toward one dense, noun-heavy, informational style instead of the range of voices people use (<a href="https://arxiv.org/abs/2410.16107" rel="nofollow">arXiv</a>). The result reads like a strong student essay or a clean corporate memo, almost every time.</p>
+
+<p><b>Good writers learned the same rules.</b> Writers who follow the rules of grammar and genre end up close to that target. One commenter on that LinkedIn post said her own writing scores 94-96% AI on detectors and called it a known failure mode: the more precise your grammar and the closer you match a genre, the closer you get to the model's ideal output. What models don't do as well is break the rules on purpose, wander off, or let a sentence dangle the way experienced writers learn to.</p>
+
+<p><b>Some English was taught to sound like this.</b> Another commenter shared a New York Times Opinion video, <a href="https://youtu.be/RaDAoaHBmos" rel="nofollow">&quot;I Don't Write Like ChatGPT. ChatGPT Writes Like Me.&quot;</a> Kenyan writer Marcus Olang' was told a proposal he spent days on sounded like ChatGPT. His argument is that the formal English taught in Kenyan schools, which he traces to colonial-era education, is the same register AI produces, and that millions of people learned to write that way long before chatbots existed. The Stanford study points the same direction: non-native speakers who use a narrower range of words look low-surprise to perplexity-based tools.</p>
+
+<p><b>AI vocabulary is leaking back into human writing.</b> A study of 14 million PubMed abstracts found &quot;delves&quot; in 25 times as many 2024 papers as the earlier trend predicted, with &quot;showcasing&quot; and &quot;underscores&quot; up about nine times (<a href="https://languagelog.ldc.upenn.edu/nll/?p=64877" rel="nofollow">Language Log</a>). Researchers at Florida State found evidence that the human feedback stage of training plays a role in why models overuse these words (<a href="https://arxiv.org/abs/2412.11385" rel="nofollow">Juzek and Ward</a>). Then the loop closes. After &quot;delve&quot; got called out as an AI tell in early 2024, its use in arXiv abstracts dropped, which suggests authors started editing AI output to hide it (<a href="https://arxiv.org/abs/2502.09606" rel="nofollow">Geng and Trotta</a>). People read AI text all day and pick up its habits, and AI keeps learning from people.</p>
+
+<p><b>Editing tools leave fingerprints.</b> Writers, experts and even detection companies told Gizmodo that running work through Grammarly can get it flagged. If a tool rewrites your sentences, some of the result is machine text.</p>
+
+<p><b>Famous or formulaic text looks memorized.</b> The Declaration of Independence problem applies to anything templated or widely copied: legal language, boilerplate, standard openings and closings.</p>
+
+<p>None of this means a high score is always a false alarm. It means a high score on polished, formal or short writing is weaker evidence than it looks.</p>
+
+<h2>What writers and creators can do</h2>
+
+<p>Some writers would rather not vet their own work at all and just keep writing in their own voice. That's a fair position. But if your work will be judged by people who run detectors, here's how to protect it without writing worse.</p>
+
+<ul class="steps">
+  <li><b>Keep your process evidence.</b> The Commonwealth winners were cleared on drafts, timestamps, notes and outlines, and Kundizeza said his draft history did most of the heavy lifting with the Caine Prize. Write in a tool with version history, save outlines and notes, and avoid pasting a finished piece into a fresh file.</li>
+  <li><b>Put yourself in it.</b> The best defense against detectors and against readers who think something &quot;sounds like AI&quot; is the same: specifics a model couldn't know. Your own data, a real customer conversation, a place, a name, a number you counted, an opinion you'd defend.</li>
+  <li><b>Cut the tells you may have picked up.</b> Watch for delve, tapestry, underscore, &quot;it's not X, it's Y,&quot; lists of three abstract nouns, a tidy summary line at the end of every paragraph, and the same sentence length over and over. Vary the rhythm.</li>
+  <li><b>Watch your editing tools.</b> Spellcheck is fine. Letting a tool rewrite whole sentences or &quot;improve tone&quot; puts machine text into human work. Accept fixes, not rewrites.</li>
+  <li><b>Use AI where the rules allow, and know the rules.</b> Many contests ban any AI tool. AI is useful for research, outlines and checking facts, but if the ideas come from a chatbot, rewording them doesn't make them yours.</li>
+  <li><b>Don't add mistakes on purpose.</b> Some freelancers have started slipping in errors to seem more human. That trades one problem for another.</li>
+  <li><b>Be careful where you upload unpublished work.</b> Read a checker's data policy before you paste anything in, and treat a high score as a prompt to reread a passage, not a verdict on your honesty.</li>
+  <li><b>If you're accused,</b> ask which tool was used, what the score was and on how much text. Offer your drafts and version history, point to the research on false positives, and ask for a human review.</li>
+</ul>
+
+<p><b>For business and SEO writing,</b> the worry is often that Google will bury anything AI-written. Google's guidance says it rewards helpful, high-quality content however it's produced, and treats automation used mainly to manipulate rankings as spam (<a href="https://developers.google.com/search/blog/2023/02/google-search-and-ai-content" rel="nofollow">Google Search Central</a>). The data still favors human work. In Graphite's research, 86% of articles ranking in Google Search were human-written, 82% of articles cited by ChatGPT and Perplexity were human-written, and only about 7% of number-one Google results were AI-generated (<a href="https://keyt.com/news/money-and-business/stacker-money/2025/10/27/how-does-ai-generated-content-perform-in-search-and-answer-engines/" rel="nofollow">Graphite via Stacker</a>). Google doesn't penalize AI content for being AI. It just rarely rewards the generic.</p>
+
+<h2>The conundrum of trust</h2>
+
+<p>Detectors exist because readers, judges and clients can no longer tell by reading alone. They were supposed to restore trust. Instead they've moved it somewhere else, and in some ways made it harder to place.</p>
+
+<p><b>Trust shifts from the person to the software.</b> When a writer says &quot;I wrote this&quot; and a tool says &quot;100% AI,&quot; many people now believe the tool. One commenter put the irony well: if people have to adjust writing they know is human to satisfy an AI tool, that raises big questions about the tool. The burden of proof has flipped, and writers are left trying to prove a negative.</p>
+
+<p><b>But the software has to be trusted too.</b> Is the score reliable on this kind of text, at this length, from this writer? Who decided which works to scan, and why? Critics of the recent prize controversies point out that writers of color and writers from outside the U.S. and U.K. have drawn a large share of the scrutiny (<a href="https://www.insidehook.com/tech/case-against-pangram-ai-detection-software-works" rel="nofollow">InsideHook</a>). Even Discordia, which broke the CBC story, told CBC the only certain thing was that Pangram assessed both works as 100% AI.</p>
+
+<p><b>Both mistakes are costly.</b> If an institution ignores detectors, AI-written work can win prizes, grades and contracts meant for people. If it trusts them blindly, it can strip honest writers of awards, grades and income. CBC calls its process rigorous. The Commonwealth Foundation cleared its winners and lost a publishing partner anyway. There's no option without risk, only a choice about which errors to tolerate. The University of Chicago researchers frame it the same way: a policy decision about false accusations versus missed AI.</p>
+
+<p><b>Writers start writing for the machine.</b> When the fear of being flagged shapes the prose, people drop the em dash, rough up their sentences or stop submitting. That's its own loss of the human voice detectors were meant to protect.</p>
+
+<p><b>Even &quot;original ideas&quot; are hard to pin down.</b> Another commenter argued idea detection is a dead end, since every writer draws on the same shared body of human knowledge the models were trained on. She has a point. All writing recombines what came before. The useful question is narrower: did a person do the thinking this piece claims, or did they hand it off?</p>
+
+<p><b>What rebuilding trust could look like:</b></p>
+<ul class="steps">
+  <li>Treat a detector score as a reason to look closer, never as proof on its own.</li>
+  <li>Judge process, not just output: drafts, notes, version history and a conversation with the writer.</li>
+  <li>Publish clear AI policies up front, so writers know what's allowed before they submit.</li>
+  <li>Test detectors on your own archive of known human work before relying on them.</li>
+  <li>Make honest disclosure easy where AI use is allowed, so &quot;used AI to check grammar&quot; stops getting lumped in with &quot;AI wrote this.&quot;</li>
+  <li>Protect writers' unpublished work, and ask permission before uploading it to a third-party tool.</li>
+</ul>
+
+<p>Detectors will keep getting better. Trust won't come from a score, though. It comes from people being able to show their work, and from institutions being fair about how they ask for it.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<details class="faq"><summary>What is an AI detector?</summary><p>Software that estimates how likely a piece of text was written by an AI model rather than a person. Older tools measure how predictable the text is. Newer ones are classifiers trained on paired human and AI writing.</p></details>
+<details class="faq"><summary>How accurate are AI detectors?</summary><p>It depends on the tool and the text. OpenAI withdrew its own early classifier after it caught only 26% of AI text. Newer tools like Pangram test much better, with near-zero error rates on medium and long passages in a University of Chicago study. All of them are weaker on short passages, poetry, heavily edited text and writing by non-native English speakers.</p></details>
+<details class="faq"><summary>Why does my own writing get flagged as AI?</summary><p>Usually because it&#x27;s polished, formal or formulaic. AI was trained on edited, published human writing and tuned to sound clear and correct, so careful writers, people taught formal English and non-native speakers with a narrower vocabulary can all look AI-like. Editing tools that rewrite sentences can also add machine text.</p></details>
+<details class="faq"><summary>Can an AI detector prove someone used AI?</summary><p>No. A detector gives a probability, not proof. Even researchers who rate the best tools highly recommend treating a result as a first flag for investigation. Drafts, version history and notes are much stronger evidence either way.</p></details>
+<details class="faq"><summary>Who uses AI detectors?</summary><p>Literary prizes and contests, magazines, agents and publishers, schools and universities, businesses that hire writers, journalists and researchers, skeptical readers, and more and more, writers checking their own work before they submit it.</p></details>
+<details class="faq"><summary>Should I run my own writing through an AI detector?</summary><p>It can help if your work will be judged by people who use them, especially for contests or client work. Treat a high score as a prompt to revise generic passages, keep your drafts, and check the tool&#x27;s privacy policy before uploading unpublished work.</p></details>
+<details class="faq"><summary>Does Google penalize AI-generated content?</summary><p>Not for being AI. Google says it rewards helpful, high-quality content however it&#x27;s produced, and treats AI content made mainly to game rankings as spam. Graphite&#x27;s research found only about 7% of number-one Google results were AI-generated, so generic AI text rarely wins.</p></details>
+<details class="faq"><summary>What is IdeaLens?</summary><p>A research detector from the University of Maryland, Google DeepMind and Simon Fraser University that judges whether a document&#x27;s ideas came from a person or AI, rather than who wrote the words. It&#x27;s still being tested.</p></details>
+<details class="faq"><summary>What should I do if I&#x27;m falsely accused of using AI?</summary><p>Ask which tool was used, what the score was and on how much text. Share your drafts, outlines and version history. Point to published research on false positives, especially for short, formal or non-native writing, and ask for a human review.</p></details>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.discordiareview.com/p/cbc-prize-winning-poem-story-ai-pangram" rel="nofollow">Discordia Review: CBC prize-winning poem and short story flag as 100% AI</a></li>
+<li><a href="https://originality.ai/blog/winning-cbc-pen-entries-study" rel="nofollow">Originality.ai: likely AI writing in 2026 CBC and PEN Canada winners</a></li>
+<li><a href="https://lethbridgeherald.com/entertainment/entertainment-news/2026/12/04/cbc-literary-prize-dispute-sparks-another-debate-over-ai-allegations/" rel="nofollow">The Canadian Press: CBC literary prize dispute sparks another debate over AI allegations</a></li>
+<li><a href="https://ca.news.yahoo.com/ai-detection-tools-pangram-blowing-090000538.html" rel="nofollow">Yahoo News Canada: AI detection tools like Pangram are blowing up the publishing world</a></li>
+<li><a href="https://www.theatlantic.com/technology/" rel="nofollow">The Atlantic, &quot;How to Spot an AI Idea&quot; (Dec 10, 2026)</a></li>
+<li><a href="https://x.com/MohitIyyer/status/2128258007360274605" rel="nofollow">Mohit Iyyer on X: IdeaLens and StoryScope cross-checks (Dec 3, 2026)</a></li>
+<li><a href="https://podcasts.apple.com/ca/podcast/was-the-winner-of-a-cbc-literary-prize-ai-generated/id151487761?i=1000805518032" rel="nofollow">CBC The Current: Was the winner of a CBC literary prize AI-generated?</a></li>
+<li><a href="https://youtu.be/RaDAoaHBmos" rel="nofollow">New York Times Opinion video: &quot;I Don&#x27;t Write Like ChatGPT. ChatGPT Writes Like Me.&quot;</a></li>
+<li><a href="https://longreads.com/2026/05/27/commonwealth-prize-ai-scandal/" rel="nofollow">Longreads: the Commonwealth Prize AI scandal</a></li>
+<li><a href="https://aiweekly.co/alerts/granta-ends-commonwealth-prize-tie-after-ai-allegations" rel="nofollow">AI Weekly: Granta ends Commonwealth Prize tie after AI allegations</a></li>
+<li><a href="https://kvia.com/news/us-world/cnn-world/2026/11/29/an-impossible-argument-to-win-what-its-like-to-be-told-ai-wrote-your-story/" rel="nofollow">CNN via KVIA: what it&#x27;s like to be told AI wrote your story</a></li>
+<li><a href="https://www.ctvnews.ca/entertainment/article/canadas-literary-awards-say-publishers-are-in-best-position-to-sniff-out-ai/" rel="nofollow">CTV News: Canada&#x27;s literary awards say publishers are best placed to spot AI</a></li>
+<li><a href="https://www.ctvnews.ca/sci-tech/article/the-anti-ai-writing-police-are-everywhere-what-are-they-looking-for/" rel="nofollow">CTV News: the anti-AI writing police are everywhere</a></li>
+<li><a href="https://www.insidehook.com/tech/case-against-pangram-ai-detection-software-works" rel="nofollow">InsideHook: a case against Pangram</a></li>
+<li><a href="https://theweek.com/culture-life/books/ai-commonwealth-prize-jamir-nazir" rel="nofollow">The Week: AI row casts a shadow over literary prize</a></li>
+<li><a href="https://www.fastcompany.com/91651662/w_32" rel="nofollow">Fast Company: what to do if you&#x27;re falsely accused of using AI</a></li>
+<li><a href="https://www.npr.org/2023/02/23/1159118948/sci-fi-magazine-stops-submissions-after-flood-of-ai-generated-stories" rel="nofollow">NPR: Clarkesworld stops submissions after flood of AI stories</a></li>
+<li><a href="https://gizmodo.com/ai-detectors-inaccurate-freelance-writers-fired-1851529820" rel="nofollow">Gizmodo: AI detectors get it wrong, writers are being fired anyway</a></li>
+<li><a href="https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers" rel="nofollow">Stanford HAI: AI detectors biased against non-native English writers</a></li>
+<li><a href="https://bfi.uchicago.edu/working-papers/artificial-writing-and-automated-detection/" rel="nofollow">University of Chicago BFI: Artificial Writing and Automated Detection</a></li>
+<li><a href="https://www.chicagobooth.edu/review/do-ai-detectors-work-well-enough-trust" rel="nofollow">Chicago Booth Review: Do AI detectors work well enough to trust?</a></li>
+<li><a href="https://www.vanderbilt.edu/brightspace/2023/08/16/guidance-on-ai-detection-and-why-were-disabling-turnitins-ai-detector/" rel="nofollow">Vanderbilt: why we&#x27;re disabling Turnitin&#x27;s AI detector</a></li>
+<li><a href="https://www.theregister.com/2023/07/26/openai_ai_classifier/" rel="nofollow">The Register: OpenAI takes down its AI classifier</a></li>
+<li><a href="https://decrypt.co/286121/ai-detectors-fail-reliability-risks" rel="nofollow">Decrypt: AI detectors claim the Declaration of Independence was AI-generated</a></li>
+<li><a href="https://pangram.com/blog/why-perplexity-and-burstiness-fail-to-detect-ai" rel="nofollow">Pangram: why perplexity and burstiness fail to detect AI</a></li>
+<li><a href="https://digitaltrends.com/computing/a-new-ai-detector-looks-beyond-words-to-check-whether-the-ideas-came-from-ai/" rel="nofollow">Digital Trends: IdeaLens checks whether the ideas came from AI</a></li>
+<li><a href="https://arxiv.org/abs/2410.16107" rel="nofollow">Do LLMs write like humans? Variation in grammatical and rhetorical styles (arXiv)</a></li>
+<li><a href="https://languagelog.ldc.upenn.edu/nll/?p=64877" rel="nofollow">Language Log on Kobak et al.: excess vocabulary in PubMed abstracts</a></li>
+<li><a href="https://arxiv.org/abs/2412.11385" rel="nofollow">Juzek and Ward: Why does ChatGPT &quot;delve&quot; so much? (arXiv)</a></li>
+<li><a href="https://arxiv.org/abs/2502.09606" rel="nofollow">Geng and Trotta: Human-LLM coevolution in academic writing (arXiv)</a></li>
+<li><a href="https://developers.google.com/search/blog/2023/02/google-search-and-ai-content" rel="nofollow">Google Search Central: guidance on AI-generated content</a></li>
+<li><a href="https://keyt.com/news/money-and-business/stacker-money/2025/10/27/how-does-ai-generated-content-perform-in-search-and-answer-engines/" rel="nofollow">Graphite via Stacker: how AI-generated content performs in search and answer engines</a></li>
+</ul>
+<div class="cta"><a class="call" href="https://calendly.com/thelagency">Book a call</a></div>
+</main>
+<footer>Thel LLC &middot; North Carolina</footer>
+</body>
+</html>
