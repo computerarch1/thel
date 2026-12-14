@@ -1,0 +1,504 @@
+"""Static site generator for adasecho.com. Run: python3 build.py [GA_ID]"""
+import json, os, shutil, sys, html
+from content import *
+from shops import SHOPS, AS_OF
+from news import NEWS
+from email.utils import format_datetime
+import datetime as _dt
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(ROOT, "site")
+GA_ID = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GA_ID", "")
+U = SITE["url"]
+TODAY = "2026-12-14"
+PAGES = []  # (path, priority)
+
+LOGO = """<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="8" cy="20" r="4" fill="currentColor"/><path d="M15 11a13 13 0 0 1 0 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M22 5a21 21 0 0 1 0 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".65"/><path d="M29 1a28 28 0 0 1 0 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg>"""
+
+CSS = """
+:root{--ink:#0f1b2d;--muted:#55627a;--line:#dfe5ee;--bg:#ffffff;--soft:#f3f6fa;--accent:#0b6bcb;--accent-d:#08508f;--ok:#0f7a4f}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}a:hover{color:var(--accent-d)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:20px;letter-spacing:-.3px}
+.logo-mark{width:30px;height:30px;color:var(--accent)}
+nav.main{display:flex;gap:20px;align-items:center;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none}nav.main a:hover{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:600;border:0;font-size:16px;cursor:pointer}
+.btn:hover{background:var(--accent-d)}.btn.sm{padding:8px 14px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent)!important;border:2px solid var(--accent)}
+.menu-toggle{display:none;background:none;border:0;font-size:26px;color:var(--ink)}
+@media(max-width:820px){nav.main{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line);align-items:flex-start}nav.main.open{display:flex}.menu-toggle{display:block}}
+.hero{background:linear-gradient(180deg,var(--soft),#fff);padding:64px 0 40px}
+.hero h1{font-size:44px;line-height:1.1;margin:0 0 16px;letter-spacing:-1px;max-width:760px}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:680px;margin:0 0 24px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){.hero h1{font-size:32px}.hero p.lead{font-size:18px}}
+main section{padding:36px 0}
+h1{font-size:38px;line-height:1.15;letter-spacing:-.6px;margin:8px 0 14px}
+h2{font-size:26px;line-height:1.25;margin:32px 0 10px;letter-spacing:-.3px}
+h3{font-size:19px;margin:20px 0 6px}
+.page-head{padding-top:36px;padding-bottom:8px}.page-head p.lead{font-size:19px;color:var(--muted);max-width:720px}
+.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+.content{max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;text-decoration:none;color:var(--ink);display:block}
+a.card:hover{border-color:var(--accent);box-shadow:0 4px 18px rgba(11,107,203,.08)}
+.card h3{margin:0 0 6px}.card p{margin:0;color:var(--muted);font-size:15px}
+ul.checks{list-style:none;padding:0}ul.checks li{padding-left:28px;position:relative;margin:8px 0}
+ul.checks li:before{content:"";position:absolute;left:4px;top:9px;width:12px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.cta{background:var(--ink);color:#fff;border-radius:14px;padding:32px;margin:40px 0}
+.cta h2{margin-top:0;color:#fff}.cta p{color:#cfd8e6;max-width:640px}
+.figure{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;margin:20px 0}
+.figure img{width:100%;height:auto;display:block}
+.figure figcaption{font-size:14px;color:var(--muted);padding:6px 4px 0}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding-left:44px;margin:14px 0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{font-weight:600;cursor:pointer}
+table.shops{width:100%;border-collapse:collapse;font-size:15px}
+table.shops th,table.shops td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.shops th{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+@media(max-width:700px){table.shops thead{display:none}table.shops tr{display:block;border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:6px}table.shops td{display:block;border:0;padding:4px 8px}table.shops td[data-label]:before{content:attr(data-label)": ";font-weight:600;color:var(--muted)}}
+.note{font-size:14px;color:var(--muted)}
+form.book{display:grid;gap:14px;max-width:640px}
+form.book label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
+form.book input,form.book select,form.book textarea{width:100%;padding:11px 12px;border:1px solid #c7d0dc;border-radius:8px;font:inherit}
+form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){form.book .row{grid-template-columns:1fr}}
+.pill{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;margin:2px 4px 2px 0;color:var(--muted)}
+.meta{font-size:14px;color:var(--muted);margin:-4px 0 18px}.tag{display:inline-block;background:#e8f1fb;color:var(--accent-d);border-radius:4px;padding:1px 8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-right:8px}ol.sources{font-size:14px;color:var(--muted);padding-left:20px}ol.sources li{margin:6px 0}ol.sources a{word-break:break-word}.newslist .card .meta{margin:0 0 6px}footer.site{border-top:1px solid var(--line);margin-top:56px;padding:36px 0;font-size:15px;color:var(--muted);background:var(--soft)}
+footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+footer.site h4{margin:0 0 8px;color:var(--ink);font-size:15px}footer.site a{color:var(--muted);text-decoration:none;display:block;margin:4px 0}footer.site a:hover{color:var(--accent)}
+"""
+
+NAV = [("/body-shops/", "For body shops"), ("/services/", "Services"), ("/locations/", "Areas"), ("/guides/", "Guides"), ("/news/", "News"), ("/pricing/", "Pricing")]
+
+
+def ga_tag():
+    if not GA_ID:
+        return ""
+    return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>"""
+
+
+def org_schema():
+    return {
+        "@type": "AutomotiveBusiness",
+        "@id": U + "/#business",
+        "name": SITE["name"],
+        "url": U + "/",
+        "email": SITE["email"],
+        "logo": U + "/icon-512.png",
+        "description": "Mobile ADAS calibration for body shops, glass shops and alignment shops in the Triangle and Western North Carolina: windshield cameras, front radar, blind spot radar and 360 cameras, done to the automaker's procedure.",
+        "areaServed": [{"@type": "City", "name": f"{c}, NC"} for c in SITE["area"] + SITE["area_wnc"]],
+    }
+
+
+def crumbs_schema(trail):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": U + p} for i, (n, p) in enumerate(trail)]}
+
+
+def page(path, title, desc, body, trail=None, extra_schema=None, priority="0.6", h1_in_body=False):
+    """Write one page. path like '/services/radar-calibration/'."""
+    graph = [org_schema(), {"@type": "WebPage", "@id": U + path, "url": U + path, "name": title, "description": desc,
+                             "isPartOf": {"@type": "WebSite", "url": U + "/", "name": SITE["name"]}}]
+    if trail:
+        graph.append(crumbs_schema([("Home", "/")] + trail))
+    if extra_schema:
+        graph.extend(extra_schema)
+    schema = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    crumbs = ""
+    if trail:
+        parts = ['<a href="/">Home</a>'] + [f'<a href="{p}">{html.escape(n)}</a>' for n, p in trail[:-1]] + [html.escape(trail[-1][0])]
+        crumbs = '<div class="crumbs">' + " / ".join(parts) + "</div>"
+    nav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
+    full_title = title if SITE["name"] in title else f"{title} | {SITE['name']}"
+    doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(full_title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{U}{path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{SITE['name']}">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{U}{path}">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" type="application/rss+xml" title="ADAS Echo News" href="/news/feed.xml">
+{ga_tag()}
+<script type="application/ld+json">{schema}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">{LOGO}<span>ADAS Echo</span></a>
+<button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('nav.main').classList.toggle('open')">&#9776;</button>
+<nav class="main">{nav}<a class="btn sm" href="/book/">Request a calibration</a></nav>
+</div></header>
+<main>
+{('<div class="wrap page-head">' + crumbs + '</div>') if crumbs and not h1_in_body else ''}
+{body}
+</main>
+<footer class="site"><div class="wrap cols">
+<div><a class="brand" href="/" style="margin-bottom:8px">{LOGO}<span>ADAS Echo</span></a><p>Mobile ADAS calibration for body shops in the Triangle and Western NC.</p><a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
+<div><h4>Services</h4>{''.join(f'<a href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</div>
+<div><h4>Areas</h4>{''.join(f'<a href="/{c["slug"]}/">ADAS calibration {c["name"]}</a>' for c in CITIES)}<a href="/western-nc/">Asheville and Western NC</a></div>
+<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/privacy/">Privacy</a></div>
+</div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. Vehicle and system names belong to their respective owners and are used only to describe compatibility.</div></footer>
+</body></html>"""
+    d = os.path.join(OUT, path.strip("/"))
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w") as f:
+        f.write(doc)
+    PAGES.append((path, priority))
+
+
+def wrap(inner):
+    return f'<div class="wrap">{inner}</div>'
+
+
+def faq_block(faqs):
+    items = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faqs)
+    schema = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+    return f"<h2>Frequently asked questions</h2>{items}", schema
+
+
+def cards(items):
+    return '<div class="grid">' + "".join(f'<a class="card" href="{h}"><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></a>' for h, t, d in items) + "</div>"
+
+
+def figure(svg, alt):
+    return f'<figure class="figure"><img src="/img/{svg}" alt="{html.escape(alt)}" width="800" height="640" loading="lazy"><figcaption>{html.escape(alt)}</figcaption></figure>'
+
+
+# ============================================================== build
+def build():
+    if os.path.exists(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(os.path.join(OUT, "img"))
+    for f in os.listdir(os.path.join(ROOT, "src")):
+        if f.endswith(".svg") and f != "icon.svg":
+            shutil.copy(os.path.join(ROOT, "src", f), os.path.join(OUT, "img", f))
+    with open(os.path.join(OUT, "styles.css"), "w") as f:
+        f.write(CSS.strip())
+    logo_file = LOGO.replace('class="logo-mark" ', 'xmlns="http://www.w3.org/2000/svg" width="40" height="40" ').replace("currentColor", "#0b6bcb")
+    with open(os.path.join(OUT, "logo.svg"), "w") as f:
+        f.write(logo_file)
+    shutil.copy(os.path.join(ROOT, "src", "icon.svg"), os.path.join(OUT, "favicon.svg"))
+    for src, dst in (("favicon.ico", "favicon.ico"), ("apple-touch-icon.png", "apple-touch-icon.png"), ("icon-512.png", "icon-512.png")):
+        shutil.copy(os.path.join(ROOT, "src", src), os.path.join(OUT, dst))
+
+    # ---------- home
+    svc_cards = cards([(f"/services/{s['slug']}/", s["title"], s["desc"]) for s in SERVICES])
+    faq_html, faq_schema = faq_block(FAQ_HOME)
+    home = f"""
+<section class="hero"><div class="wrap">
+<h1>Mobile ADAS calibration for Triangle body shops</h1>
+<p class="lead">Cameras, radar, blind spot and 360 systems calibrated at your shop to the automaker's procedure, with the OEM procedure, scans and report ready to attach to the invoice.</p>
+<div class="actions"><a class="btn" href="/book/">Request a calibration</a><a class="btn ghost" href="/body-shops/">How it works for shops</a></div>
+<p class="note" style="margin-top:18px">Serving the Triangle (Chapel Hill, Durham, Raleigh, Cary and nearby) and <a href="/western-nc/">Asheville and Western NC</a>.</p>
+</div></section>
+{wrap(f'''
+<section><h2>Why shops sublet calibration to us</h2>
+<div class="grid">
+<div class="card"><h3>The car stays in your bay</h3><p>No towing or driving it to the dealer and waiting days to get it back. We come to you.</p></div>
+<div class="card"><h3>Done to the OEM procedure</h3><p>We follow the automaker's steps for that exact VIN, static, dynamic or both.</p></div>
+<div class="card"><h3>Paperwork the insurer accepts</h3><p>OEM procedure, pre and post scans, calibration report and setup photos on every job.</p></div>
+<div class="card"><h3>Beyond the windshield camera</h3><p>Front radar, blind spot radar, 360 cameras and parking sensors, not just the front camera.</p></div>
+</div></section>
+<section><h2>What we calibrate</h2>{svc_cards}</section>
+<section><h2>How it works</h2>
+<ol class="steps"><li><strong>Send the VIN and what was repaired.</strong> We check the automaker's procedures and tell you which calibrations are required.</li>
+<li><strong>Add it to the estimate.</strong> List it as a sublet line with the OEM procedure attached.</li>
+<li><strong>We calibrate at your shop</strong> when the repair is ready, with pre and post scans.</li>
+<li><strong>You get the reports</strong> to attach to the final invoice.</li></ol></section>
+<section class="content">{faq_html}</section>
+{BOOK_CTA}''')}"""
+    page("/", "ADAS Echo | Mobile ADAS Calibration in Chapel Hill, Durham and Raleigh", "Mobile ADAS calibration for body shops in Chapel Hill, Durham, Raleigh and Cary: windshield cameras, radar, blind spot and 360 cameras, done to OEM procedure with full documentation.", home, extra_schema=[faq_schema], priority="1.0")
+
+    # ---------- body shops
+    body = wrap(f"""<h1>ADAS calibration for body shops</h1>
+<p class="lead">Keep the car in your bay and the calibration on your invoice. We bring the equipment, follow the OEM procedure and hand you documentation the insurer accepts.</p>
+<h2>How the sublet works</h2>
+<ol class="steps"><li>Send the VIN and the repair lines. We confirm which calibrations the automaker requires.</li>
+<li>Write the calibration as a sublet on your estimate with the OEM procedure attached.</li>
+<li>We schedule for when the repair is done and calibrate at your shop.</li>
+<li>You get the reports, bill the insurer and pay us at the agreed shop rate.</li></ol>
+<h2>What you get on every job</h2>{DOCS_LIST}
+<h2>What we need from your shop</h2>
+<ul><li>A level area with room in front of the car (we'll check before we come)</li><li>Repairs finished, including alignment if the procedure requires it</li><li>Tires at spec pressure, a reasonable fuel level and the car empty</li></ul>
+<h2>Systems we cover</h2>
+<p>{''.join(f'<a class="pill" href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</p>
+<h2>Guides for shops</h2>
+{cards([(f"/guides/{g['slug']}/", g['title'], g['desc']) for g in GUIDES if g['slug'] in ('sublet-calibration-guide','insurance-documentation-checklist','mobile-vs-shop-calibration')])}
+{BOOK_CTA}""")
+    page("/body-shops/", "Mobile ADAS Calibration for Body Shops", "Sublet ADAS calibration to a mobile calibrator in the Triangle. OEM procedures, pre and post scans and calibration reports on every job.", body, trail=[("For body shops", "/body-shops/")], priority="0.9")
+
+    # ---------- book
+    opts = "".join(f"<option>{c}</option>" for c in SITE["area"] + SITE["area_wnc"] + ["Other"])
+    body = wrap(f"""<h1>Request a calibration</h1>
+<p class="lead">Send the details and we'll reply within one business day with the calibrations the automaker calls for and a time that works.</p>
+<form class="book" id="book" onsubmit="return sendReq(event)">
+<div class="row"><div><label for="n">Your name</label><input id="n" required></div><div><label for="s">Shop or company</label><input id="s"></div></div>
+<div class="row"><div><label for="p">Phone</label><input id="p" type="tel" required></div><div><label for="e">Email</label><input id="e" type="email"></div></div>
+<div class="row"><div><label for="v">VIN</label><input id="v" maxlength="17" placeholder="17 characters"></div><div><label for="y">Year, make, model</label><input id="y" required></div></div>
+<div><label for="r">What was repaired?</label><select id="r"><option>Windshield replacement</option><option>Front bumper / grille</option><option>Rear bumper / quarter panel</option><option>Side mirror</option><option>Wheel alignment</option><option>Collision, multiple areas</option><option>Warning light / not sure</option></select></div>
+<div class="row"><div><label for="c">City</label><select id="c">{opts}</select></div><div><label for="w">When is the car ready?</label><input id="w" placeholder="e.g. Thursday afternoon"></div></div>
+<div><label for="m">Anything else?</label><textarea id="m" rows="4"></textarea></div>
+<div><button class="btn" type="submit">Send request</button></div>
+<p class="note">This opens your email app with the details filled in. You can also email <a href="mailto:{SITE['email']}">{SITE['email']}</a> directly.</p>
+</form>
+<script>
+function sendReq(e){{e.preventDefault();var g=function(i){{return document.getElementById(i).value}};
+var b='Name: '+g('n')+'\\nShop: '+g('s')+'\\nPhone: '+g('p')+'\\nEmail: '+g('e')+'\\nVIN: '+g('v')+'\\nVehicle: '+g('y')+'\\nRepair: '+g('r')+'\\nCity: '+g('c')+'\\nReady: '+g('w')+'\\n\\n'+g('m');
+if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});
+location.href='mailto:{SITE['email']}?subject='+encodeURIComponent('Calibration request - '+g('y'))+'&body='+encodeURIComponent(b);return false}}
+</script>""")
+    page("/book/", "Request an ADAS Calibration", "Request a mobile ADAS calibration in the Triangle. Send the VIN and what was repaired and get a reply within one business day.", body, trail=[("Request a calibration", "/book/")], priority="0.9")
+
+    # ---------- pricing
+    body = wrap(f"""<div class="content"><h1>Pricing</h1>
+<p class="lead">Calibration is priced per system, because each camera or radar is its own procedure.</p>
+<h2>For body shops</h2>
+<p>Shops get a set rate per calibration, below what insurers typically pay, so the sublet line leaves your shop a margin. Send a few recent VINs and we'll quote them so you can compare with what you pay now.</p>
+<h2>For drivers</h2>
+<p>If you're paying directly, we quote by VIN before any work starts. Most single calibrations fall in the same range insurers pay. When the calibration is part of an insurance repair, it's usually billed through the shop.</p>
+<h2>What affects the price</h2>
+<ul><li>Number of systems on the car that need calibrating</li><li>Static, dynamic or both</li><li>Make-specific steps such as gateway access</li><li>Pre and post scans, when the shop doesn't already have them</li></ul>
+<p>More detail: <a href="/guides/adas-calibration-cost/">What ADAS calibration costs in North Carolina</a>.</p>
+</div>{BOOK_CTA}""")
+    page("/pricing/", "ADAS Calibration Pricing", "How ADAS calibration is priced for Triangle body shops and drivers: per system, quoted by VIN, with a set shop rate.", body, trail=[("Pricing", "/pricing/")], priority="0.8")
+
+    # ---------- insurance
+    body = wrap(f"""<div class="content"><h1>Insurance and documentation</h1>
+<p class="lead">Calibrations get paid when the paperwork shows the automaker required them and that they were completed.</p>
+<h2>What's included with every job</h2>{DOCS_LIST}
+<h2>Does insurance cover calibration?</h2>
+<p>When the automaker's procedure requires a calibration for the repair, it's normally part of the claim. The shop lists it on the estimate, usually as a sublet, and attaches the OEM procedure.</p>
+<h2>Certificate of insurance</h2>
+<p>Shops can request a certificate of insurance naming the shop before the first job.</p>
+<p>See the full <a href="/guides/insurance-documentation-checklist/">documentation checklist</a>.</p></div>{BOOK_CTA}""")
+    page("/insurance/", "ADAS Calibration Insurance and Documentation", "The documents that get ADAS calibrations approved: OEM procedures, pre and post scans, calibration reports and setup photos.", body, trail=[("Insurance and documentation", "/insurance/")], priority="0.8")
+
+    # ---------- how it works
+    body = wrap(f"""<div class="content"><h1>How ADAS calibration works</h1>
+<p class="lead">Your car's driver assistance systems rely on cameras and radar that have to point exactly where the automaker designed them to. Calibration puts them back.</p>
+<h2>The sensors</h2>
+<ul><li><strong>Forward camera</strong> at the top of the windshield: lane keeping, sign reading, high beams</li><li><strong>Front radar</strong> behind the bumper or emblem: adaptive cruise, emergency braking</li><li><strong>Rear corner radars</strong>: blind spot and cross-traffic alerts</li><li><strong>Surround cameras</strong>: the 360 top-down view</li><li><strong>Ultrasonic sensors</strong>: parking beeps</li></ul>
+{figure("front-radar-location.svg", "Where the front radar sits and what it covers")}
+<h2>Why they need calibrating</h2>
+<p>Radar sends out radio waves and reads the echo to work out distance, speed and direction. It measures direction relative to where it thinks straight ahead is. One degree off is about 6 feet at 100 yards: enough to brake for the wrong car or miss the right one.</p>
+<h2>Static and dynamic</h2>
+<p>Static calibration uses targets placed at measured positions while the car sits level. Dynamic calibration uses a scan tool while the car is driven. See <a href="/guides/static-vs-dynamic-calibration/">static vs dynamic</a>.</p>
+<h2>How long it takes</h2>
+<p>Most single calibrations take 30 minutes to 2 hours. See <a href="/guides/how-long-does-calibration-take/">how long calibration takes</a>.</p></div>{BOOK_CTA}""")
+    page("/how-it-works/", "How ADAS Calibration Works", "How ADAS cameras and radar work, why they need calibrating after repairs, and what static and dynamic calibration are.", body, trail=[("How it works", "/how-it-works/")], priority="0.7")
+
+    # ---------- contact
+    body = wrap(f"""<div class="content"><h1>Contact</h1>
+<p class="lead">The fastest way to get a calibration scheduled is the <a href="/book/">request form</a>.</p>
+<p>Email: <a href="mailto:{SITE['email']}">{SITE['email']}</a></p>
+<h2>Service areas</h2><p><strong>Triangle:</strong> {''.join(f'<a class="pill" href="/{c["slug"]}/">{c["name"]}</a>' for c in CITIES)}</p><p><strong>Western NC:</strong> {''.join(f'<a class="pill" href="/{c["slug"]}/">{c["name"]}</a>' for c in WNC_CITIES)}</p>
+<p>Mobile service only. We come to your shop.</p></div>""")
+    page("/contact/", "Contact ADAS Echo", "Contact ADAS Echo for mobile ADAS calibration in the Triangle and Asheville / Western NC.", body, trail=[("Contact", "/contact/")], priority="0.5")
+
+    # ---------- services
+    page("/services/", "ADAS Calibration Services", "Windshield camera, front radar, blind spot, 360 camera and parking sensor calibration plus pre and post scans, at your shop.",
+         wrap("<h1>ADAS calibration services</h1><p class='lead'>Every service is done to the automaker's procedure for that VIN, with full documentation.</p>" + svc_cards + BOOK_CTA),
+         trail=[("Services", "/services/")], priority="0.8")
+    for s in SERVICES:
+        fig = figure(s["diagram"], f"Where the sensors sit for {s['title'].lower()}") if s["diagram"] else ""
+        trig = "".join(f"<li>{t}</li>" for t in s["triggers"])
+        others = cards([(f"/services/{o['slug']}/", o["title"], o["desc"]) for o in SERVICES if o is not s][:3])
+        body = wrap(f"""<div class="content"><h1>{s['title']}</h1><p class="lead">{s['desc']}</p>
+<h2>What it is</h2><p>{s['intro']}</p>{fig}
+<h2>Why it needs calibrating</h2><p>{s['why']}</p>
+<h2>When it's required</h2><ul>{trig}</ul>
+<h2>How it's done</h2><p>{s['method']}</p>
+<h2>What you get</h2>{DOCS_LIST}
+<h2>Where we do it</h2><p>At your shop in the Triangle ({", ".join(SITE['area'][:-1])} and {SITE['area'][-1]}) and in <a href="/western-nc/">Asheville and Western NC</a>.</p></div>
+<h2>Other services</h2>{others}{BOOK_CTA}""")
+        svc_schema = {"@type": "Service", "name": s["title"], "serviceType": "ADAS calibration", "provider": {"@id": U + "/#business"},
+                      "areaServed": [{"@type": "City", "name": f"{c}, NC"} for c in SITE["area"] + SITE["area_wnc"]], "description": s["desc"]}
+        page(f"/services/{s['slug']}/", f"{s['title']} in the Triangle and Asheville", s["desc"], body,
+             trail=[("Services", "/services/"), (s["title"], f"/services/{s['slug']}/")], extra_schema=[svc_schema], priority="0.8")
+
+    # ---------- locations
+    page("/locations/", "ADAS Calibration Service Areas", "Mobile ADAS calibration in the Triangle (Chapel Hill, Durham, Raleigh, Cary) and Western NC (Asheville, Arden, Hendersonville, Weaverville and nearby).",
+         wrap("<h1>Service areas</h1><p class='lead'>We're mobile and come to your shop in two regions.</p><h2>The Triangle</h2>" +
+              cards([(f"/{c['slug']}/", f"ADAS calibration in {c['name']}", c["note"]) for c in CITIES]) +
+              "<h2>Asheville and Western NC</h2>" +
+              cards([("/western-nc/", "Western NC overview", "All Western North Carolina service areas in one place.")] + [(f"/{c['slug']}/", f"ADAS calibration in {c['name']}", c["note"]) for c in WNC_CITIES]) + BOOK_CTA),
+         trail=[("Areas", "/locations/")], priority="0.7")
+
+    # WNC hub
+    wnc_by_county = {}
+    for c in WNC_CITIES:
+        wnc_by_county.setdefault(c["county"], []).append(c)
+    county_html = "".join(f"<h3>{k}</h3><p>" + "".join(f'<a class="pill" href="/{c["slug"]}/">{c["name"]}</a>' for c in v) + "</p>" for k, v in wnc_by_county.items())
+    hub = wrap(f"""<div class="content"><h1>ADAS calibration in Asheville and Western NC</h1>
+<p class="lead">Mobile camera and radar calibration for body shops, glass shops and alignment shops across Buncombe, Henderson, Haywood, Transylvania and Madison counties.</p>
+<p>In the mountains the nearest dealer that can calibrate a given make is often an hour or more away. We bring the targets and scan tools to your shop, follow the automaker's procedure for that VIN and leave you the documentation for the invoice.</p>
+<h2>Areas we cover</h2>{county_html}
+<h2>What we calibrate</h2>
+<p>{''.join(f'<a class="pill" href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</p>
+<h2>Why it matters on mountain roads</h2>
+<p>Lane keeping, adaptive cruise and emergency braking all depend on a camera or radar aimed where the automaker designed it. On winding two-lane roads and long I-26 and I-40 grades, a sensor that's a degree off can read the wrong lane or the wrong car.</p>
+<h2>How to schedule</h2>
+<ol class="steps"><li>Send the VIN and what was repaired.</li><li>We confirm which calibrations the automaker requires.</li><li>We set a date to calibrate at your shop.</li><li>You get the OEM procedure, scans and report for the invoice.</li></ol></div>
+<h2>Western NC service areas</h2>{cards([(f"/{c['slug']}/", f"ADAS calibration in {c['name']}", c["note"]) for c in WNC_CITIES])}{BOOK_CTA}""")
+    hub_schema = {"@type": "Service", "name": "ADAS calibration in Western North Carolina", "provider": {"@id": U + "/#business"},
+                  "areaServed": [{"@type": "City", "name": f"{c['name']}, NC"} for c in WNC_CITIES]}
+    page("/western-nc/", "ADAS Calibration in Asheville and Western NC", "Mobile ADAS calibration for body shops in Asheville, Arden, Hendersonville, Weaverville, Waynesville, Brevard and across Western North Carolina.", hub,
+         trail=[("Areas", "/locations/"), ("Western NC", "/western-nc/")], extra_schema=[hub_schema], priority="0.8")
+
+    grp_map = {"chapel-hill": "chapel-hill", "carrboro": "chapel-hill", "hillsborough": "chapel-hill", "durham": "durham", "raleigh": "raleigh", "cary": "raleigh", "apex": "raleigh", "asheville": "asheville", "arden": "asheville", "fletcher": "asheville", "weaverville": "asheville", "black-mountain": "asheville", "candler": "asheville", "mars-hill": "asheville", "hendersonville": "hendersonville", "mills-river": "hendersonville", "brevard": "hendersonville", "waynesville": "waynesville"}
+    for c in CITIES + WNC_CITIES:
+        wnc = c in WNC_CITIES
+        grp = grp_map.get(c["slug"])
+        shop_link = f'<p>Looking for a body shop? See our directory: <a href="/shops/{grp}/">{SHOPS[grp]["title"]}</a>.</p>' if grp else ""
+        if wnc:
+            nearby = [o for o in WNC_CITIES if o is not c][:6]
+            shop_link += '<h2>Nearby areas</h2><p>' + "".join(f'<a class="pill" href="/{o["slug"]}/">{o["name"]}</a>' for o in nearby) + '<a class="pill" href="/western-nc/">All of Western NC</a></p>'
+        body = wrap(f"""<div class="content"><h1>ADAS calibration in {c['name']}, NC</h1>
+<p class="lead">Mobile camera and radar calibration at body shops, glass shops and alignment shops in {c['name']} and the rest of {c['county']}.</p>
+<p>{c['note']}</p>
+<h2>What we calibrate in {c['name']}</h2>
+<p>{''.join(f'<a class="pill" href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</p>
+<h2>Why shops in {c['name']} sublet to a mobile calibrator</h2>
+<ul><li>No driving the car to a dealer on {c['roads']}</li><li>The car stays in your bay and the calibration stays on your invoice</li><li>OEM procedure, scans and calibration report included</li></ul>
+<h2>Common jobs</h2>
+<ul><li>Windshield camera calibration after glass replacement</li><li>Front radar after bumper or grille repair</li><li>Blind spot radar after rear bumper work</li><li>360 cameras after mirror replacement</li></ul>
+{shop_link}</div>{BOOK_CTA}""")
+        ls = {"@type": "Service", "name": f"ADAS calibration in {c['name']}, NC", "provider": {"@id": U + "/#business"},
+              "areaServed": {"@type": "City", "name": f"{c['name']}, NC"}}
+        trail = [("Areas", "/locations/")] + ([("Western NC", "/western-nc/")] if wnc else []) + [(c["name"], f"/{c['slug']}/")]
+        page(f"/{c['slug']}/", f"ADAS Calibration in {c['name']}, NC", f"Mobile ADAS calibration in {c['name']}, NC for body shops and glass shops: windshield cameras, radar, blind spot and 360 cameras, OEM-documented.", body,
+             trail=trail, extra_schema=[ls], priority="0.8")
+
+    # ---------- after a repair
+    page("/after/", "When ADAS Calibration Is Needed After a Repair", "Which repairs require ADAS calibration: windshield replacement, alignment, bumper repair, mirror replacement and collisions.",
+         wrap("<h1>Calibration after a repair</h1><p class='lead'>Common repairs that move a camera or radar.</p>" + cards([(f"/after/{a['slug']}/", a["title"], a["desc"]) for a in AFTER]) + BOOK_CTA),
+         trail=[("After a repair", "/after/")], priority="0.6")
+    for a in AFTER:
+        page(f"/after/{a['slug']}/", a["title"], a["desc"], wrap(f"<div class='content'><h1>{a['title']}</h1><p class='lead'>{a['desc']}</p>{a['body']}</div>{BOOK_CTA}"),
+             trail=[("After a repair", "/after/"), (a["title"], f"/after/{a['slug']}/")], priority="0.7")
+
+    # ---------- warning lights
+    page("/warning-lights/", "ADAS Warning Lights After a Repair", "What common ADAS warning messages mean after a repair, and when calibration fixes them.",
+         wrap("<h1>ADAS warning lights</h1><p class='lead'>What the message means and what usually fixes it.</p>" + cards([(f"/warning-lights/{w['slug']}/", w["title"], w["desc"]) for w in WARNINGS]) + BOOK_CTA),
+         trail=[("Warning lights", "/warning-lights/")], priority="0.6")
+    for w in WARNINGS:
+        page(f"/warning-lights/{w['slug']}/", w["title"], w["desc"], wrap(f"<div class='content'><h1>{w['title']}</h1><p class='lead'>{w['desc']}</p>{w['body']}<p>Not sure? <a href='/book/'>Send us the VIN</a> and we'll tell you what that vehicle needs.</p></div>{BOOK_CTA}"),
+             trail=[("Warning lights", "/warning-lights/"), (w["title"], f"/warning-lights/{w['slug']}/")], priority="0.7")
+
+    # ---------- makes
+    page("/makes/", "ADAS Calibration by Make", "ADAS calibration for Toyota, Honda, Subaru, Tesla, Ford, Hyundai and Kia vehicles in the Triangle.",
+         wrap("<h1>Calibration by make</h1><p class='lead'>Each automaker names and calibrates its systems differently.</p>" + cards([(f"/makes/{m['slug']}/", m["title"], m["system"][:110] + "...") for m in MAKES]) + BOOK_CTA),
+         trail=[("By make", "/makes/")], priority="0.6")
+    for m in MAKES:
+        body = wrap(f"""<div class="content"><h1>{m['title']}</h1><p class="lead">Mobile calibration for {m['make']} vehicles at shops across the Triangle and Western NC.</p>
+<h2>The system</h2><p>{m['system']}</p><h2>What to know</h2><p>{m['notes']}</p>
+<h2>When calibration is required</h2><ul><li>Windshield replacement (forward camera)</li><li>Front bumper, grille or radar bracket work (front radar)</li><li>Rear bumper work (blind spot radar, where equipped)</li><li>Alignment, depending on model</li></ul>
+<p>We confirm the exact procedure by VIN, since requirements vary by model and trim.</p></div>{BOOK_CTA}""")
+        page(f"/makes/{m['slug']}/", f"{m['title']} in the Triangle and Asheville", f"{m['title']} at your shop in Chapel Hill, Durham, Raleigh, Cary and Asheville, done to the automaker's procedure.", body,
+             trail=[("By make", "/makes/"), (m["title"], f"/makes/{m['slug']}/")], priority="0.7")
+
+    # ---------- guides
+    page("/guides/", "ADAS Calibration Guides", "Guides for body shops and drivers on ADAS calibration: costs, static vs dynamic, subletting and insurance documentation.",
+         wrap("<h1>Guides</h1><p class='lead'>Plain-English answers for shops and drivers.</p>" + cards([(f"/guides/{g['slug']}/", g["title"], g["desc"]) for g in GUIDES])),
+         trail=[("Guides", "/guides/")], priority="0.7")
+    for g in GUIDES:
+        fh, fs = faq_block(g["faq"])
+        art = {"@type": "Article", "headline": g["title"], "description": g["desc"], "datePublished": TODAY, "dateModified": TODAY,
+               "author": {"@type": "Organization", "name": SITE["name"], "url": U + "/"}, "publisher": {"@id": U + "/#business"}, "mainEntityOfPage": U + f"/guides/{g['slug']}/"}
+        page(f"/guides/{g['slug']}/", g["title"], g["desc"], wrap(f"<div class='content'><h1>{g['title']}</h1><p class='lead'>{g['desc']}</p>{g['body']}{fh}</div>{BOOK_CTA}"),
+             trail=[("Guides", "/guides/"), (g["title"], f"/guides/{g['slug']}/")], extra_schema=[art, fs], priority="0.7")
+
+    # ---------- glass partners
+    body = wrap(f"""<div class="content"><h1>For glass shops</h1>
+<p class="lead">Install the windshield; we'll handle the calibration, including radar and multi-system jobs your equipment doesn't cover.</p>
+<h2>How it works</h2><ol class="steps"><li>Send the VIN when you schedule the glass</li><li>We confirm the calibration the automaker requires</li><li>We calibrate after your install, at your shop or the customer's location when the procedure allows</li><li>You get the report for the customer and the insurer</li></ol>
+<h2>Radar and multi-system jobs</h2><p>Many glass shops are set up for the forward camera only. When the car also needs radar, blind spot or 360 calibration, we can take the whole job.</p>
+{figure("windshield-camera-location.svg", "Where the forward camera sits")}</div>{BOOK_CTA}""")
+    page("/glass-partners/", "ADAS Calibration for Auto Glass Shops", "Calibration partner for Triangle auto glass shops: forward camera after windshield replacement, plus radar and multi-system jobs.", body, trail=[("Glass shop partners", "/glass-partners/")], priority="0.6")
+
+    # ---------- shop directory
+    groups = [(k, v) for k, v in SHOPS.items()]
+    tri = [(k, v) for k, v in groups if v.get("region") != "wnc"]
+    wn = [(k, v) for k, v in groups if v.get("region") == "wnc"]
+    page("/shops/", "Body Shop Directory: Triangle and Western NC", "A factual directory of collision repair shops in Chapel Hill, Durham, Raleigh, Asheville, Hendersonville and Waynesville, with public ratings and links.",
+         wrap(f"<div class='content'><h1>Body shop directory</h1><p class='lead'>Collision repair shops in the Triangle and Western North Carolina, with their public ratings and links so you can read reviews at the source.</p><p class='note'>Listing here doesn't mean a shop works with ADAS Echo or endorses us. Ratings are as of {AS_OF} and change over time. Shop owners can email {SITE['email']} with corrections.</p></div>" +
+              "<h2>The Triangle</h2>" + cards([(f"/shops/{k}/", v["title"], v["intro"]) for k, v in tri]) +
+              "<h2>Asheville and Western NC</h2>" + cards([(f"/shops/{k}/", v["title"], v["intro"]) for k, v in wn])),
+         trail=[("Body shop directory", "/shops/")], priority="0.6")
+    for k, v in groups:
+        rows, items = "", []
+        for i, (name, city, addr, kind, rating, count, bbb, pid) in enumerate(v["shops"]):
+            g = f"https://www.google.com/maps/search/?api=1&query={html.escape(name).replace(' ', '+')}&query_place_id={pid}"
+            rows += f"""<tr><td data-label="Shop"><strong>{html.escape(name)}</strong><br><span class="note">{html.escape(kind)}</span></td><td data-label="Address">{html.escape(addr)}</td>
+<td data-label="Google">{rating:.1f} from {count:,} reviews<br><a href="{g}" rel="nofollow noopener" target="_blank">Read on Google</a></td><td data-label="BBB">{html.escape(bbb) if bbb else ('<span class="note">Not listed on pages checked</span>' if v.get("bbb_checked", True) else f'<a href="https://www.bbb.org/search?find_text={html.escape(name).replace(" ", "+")}&find_loc={html.escape(city).replace(" ", "+")}%2C+NC" rel="nofollow noopener" target="_blank">Look up on BBB</a>')}</td></tr>"""
+            items.append({"@type": "ListItem", "position": i + 1, "item": {"@type": "AutoBodyShop", "name": name,
+                          "address": {"@type": "PostalAddress", "streetAddress": addr.rsplit(",", 1)[0], "addressLocality": city, "addressRegion": "NC", "addressCountry": "US"}}})
+        body = wrap(f"""<h1>{v['title']}</h1><p class="lead">{v['intro']}</p>
+<p class="note">Ratings from Google Maps{' and BBB' if v.get('bbb_checked', True) else ''} as of {AS_OF}; follow the links for current ratings and full reviews. Listing doesn't mean a shop works with or endorses ADAS Echo. Shop owners can email <a href="mailto:{SITE['email']}">{SITE['email']}</a> with corrections or to be removed.</p>
+<table class="shops"><thead><tr><th>Shop</th><th>Address</th><th>Google rating</th><th>BBB</th></tr></thead><tbody>{rows}</tbody></table>
+<h2>Questions to ask any body shop</h2><ul><li>Do you do pre and post repair scans?</li><li>How do you handle ADAS calibration, in-house or sublet?</li><li>Will I get a copy of the calibration report?</li></ul>
+<section class="cta"><h2>Are you one of these shops?</h2><p>We calibrate on-site so cars don't leave your bay. Send a VIN and see what we'd quote.</p><a class="btn" href="/body-shops/">Calibration for body shops</a></section>""")
+        page(f"/shops/{k}/", v["title"], f"{v['title']}: public Google and BBB ratings with links, as of {AS_OF}.", body,
+             trail=[("Body shop directory", "/shops/"), (v["title"], f"/shops/{k}/")], extra_schema=[{"@type": "ItemList", "itemListElement": items}], priority="0.5")
+
+
+    # ---------- news
+    posts = sorted(NEWS, key=lambda p: p["date"], reverse=True)
+    def nice(d):
+        return _dt.date.fromisoformat(d).strftime("%B %-d, %Y")
+    items = "".join(f'<a class="card" href="/news/{p["slug"]}/"><div class="meta"><span class="tag">{p["kind"]}</span>{nice(p["date"])}</div><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["desc"])}</p></a>' for p in posts)
+    il = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{U}/news/{p['slug']}/", "name": p["title"]} for i, p in enumerate(posts)]}
+    page("/news/", "ADAS News and Recalls", "ADAS calibration news for body shops and drivers in North Carolina: camera and radar recalls, safety rules, insurance and local updates.",
+         wrap(f"<h1>News and recalls</h1><p class='lead'>Recalls involving cameras and radar, safety rules, insurance and local news that affect ADAS calibration. Every story lists its sources.</p><p class='note'><a href='/news/feed.xml'>RSS feed</a></p><div class='grid newslist'>{items}</div>{BOOK_CTA}"),
+         trail=[("News", "/news/")], extra_schema=[il], priority="0.8")
+    for p in posts:
+        src = "".join(f'<li><a href="{html.escape(u)}" target="_blank" rel="noopener">{html.escape(l)}</a></li>' for l, u in p["sources"])
+        body = wrap(f"""<article class="content"><h1>{html.escape(p['title'])}</h1>
+<div class="meta"><span class="tag">{p['kind']}</span>Published <time datetime="{p['date']}">{nice(p['date'])}</time> by ADAS Echo</div>
+<p class="lead">{html.escape(p['desc'])}</p>
+{p['body']}
+<h2>Sources</h2><ol class="sources">{src}</ol>
+<p class="note">Spotted an error or an update? Email <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p></article>
+<h2>More news</h2>{cards([(f"/news/{o['slug']}/", o['title'], o['desc']) for o in posts if o is not p][:3])}{BOOK_CTA}""")
+        art = {"@type": "NewsArticle", "headline": p["title"][:110], "description": p["desc"], "datePublished": p["date"] + "T09:00:00-05:00",
+               "dateModified": p.get("updated", p["date"]) + "T09:00:00-05:00", "image": [U + "/icon-512.png"],
+               "author": {"@type": "Organization", "name": SITE["name"], "url": U + "/"}, "publisher": {"@id": U + "/#business"},
+               "mainEntityOfPage": U + f"/news/{p['slug']}/", "articleSection": p["kind"],
+               "citation": [{"@type": "CreativeWork", "name": l, "url": u} for l, u in p["sources"]]}
+        page(f"/news/{p['slug']}/", p["seo_title"], p["desc"], body,
+             trail=[("News", "/news/"), (p["title"], f"/news/{p['slug']}/")], extra_schema=[art], priority="0.7")
+    rss_items = "".join(f"<item><title>{html.escape(p['title'])}</title><link>{U}/news/{p['slug']}/</link><guid>{U}/news/{p['slug']}/</guid><pubDate>{format_datetime(_dt.datetime.fromisoformat(p['date'] + 'T09:00:00-05:00'))}</pubDate><description>{html.escape(p['desc'])}</description></item>" for p in posts)
+    with open(os.path.join(OUT, "news", "feed.xml"), "w") as f:
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ADAS Echo News and Recalls</title><link>{U}/news/</link><description>ADAS calibration news, recalls and updates for North Carolina.</description>{rss_items}</channel></rss>')
+
+    # ---------- privacy
+    page("/privacy/", "Privacy", "Privacy policy for adasecho.com.", wrap(f"""<div class="content"><h1>Privacy</h1>
+<p>This site uses Google Analytics to understand how visitors use it. Google Analytics uses cookies and collects information such as pages viewed, approximate location and device type. We don't sell personal information.</p>
+<p>When you send a calibration request, it goes to us by email. We use it only to respond and schedule the work.</p>
+<p>Questions: <a href="mailto:{SITE['email']}">{SITE['email']}</a></p><p class="note">Last updated December 14, 2026.</p></div>"""), trail=[("Privacy", "/privacy/")], priority="0.2")
+
+    # ---------- 404, sitemap, robots, headers
+    page("/404/", "Page not found", "Page not found.", wrap("<h1>Page not found</h1><p>Try the <a href='/'>home page</a> or <a href='/services/'>services</a>.</p>"), priority="0")
+    shutil.move(os.path.join(OUT, "404", "index.html"), os.path.join(OUT, "404.html")); os.rmdir(os.path.join(OUT, "404"))
+    PAGES[:] = [p for p in PAGES if p[0] != "/404/"]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+        f"<url><loc>{U}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for p, pr in PAGES) + "</urlset>\n"
+    open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
+    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {U}/sitemap.xml\n")
+    print(f"built {len(PAGES)} pages, GA={'on' if GA_ID else 'off'}")
+
+
+if __name__ == "__main__":
+    build()
