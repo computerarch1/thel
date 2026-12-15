@@ -307,7 +307,7 @@ if(bad.length){bad.forEach(function(x){x.classList.add('invalid')});bad[0].focus
 var g=function(i){return document.getElementById(i).value};
 var d={name:g('tn'),email:g('te'),phone:g('tp'),company:g('tco'),message:g('tm'),_honey:g('thp'),_subject:'Thel inquiry - '+g('tn'),_replyto:g('te'),_template:'table',_captcha:'false'};
 b.disabled=true;b.textContent='Sending';m.className='msg';m.textContent='';
-fetch('https://formsubmit.co/ajax/hello@thelgrowth.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+fetch('https://formsubmit.co/ajax/6f9c3cdb6d1944369bbd2023478cf137',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
 .then(function(r){return r.json().then(function(j){return [r.ok,j]})}).then(function(x){if(!x[0]||String(x[1].success)==='false')throw 0;
 (window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',method:'contact_form'});f.reset();b.textContent='Sent';m.className='msg';m.textContent='Thank you. We will be in touch within one business day.'})
 .catch(function(){b.disabled=false;b.textContent='Send';m.className='msg err';m.innerHTML='Something went wrong. Please email <a href="mailto:hello@thelgrowth.com" style="color:inherit">hello@thelgrowth.com</a>.'});return false}
