@@ -150,6 +150,17 @@
     transition:transform .3s ease, box-shadow .3s ease;
   }
   .call:hover,.call:focus-visible{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.18);outline:none}
+  .contact{max-width:520px;margin:0 auto;text-align:left}
+  .contact label{display:block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--wash);margin:18px 0 4px}
+  .contact .req{color:#9b2c1f}
+  .contact input,.contact textarea{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 2px;font-family:var(--serif);font-size:20px;color:var(--ink);border-radius:0}
+  .contact textarea{border:1px solid var(--ink);padding:10px;min-height:110px}
+  .contact input:focus,.contact textarea:focus{outline:none;border-color:#000;background:rgba(0,0,0,.03)}
+  .contact .invalid{border-color:#9b2c1f;background:rgba(155,44,31,.06)}
+  .contact button.call{border:0;cursor:pointer;margin-top:26px}
+  .contact .msg{font-style:italic;margin-top:14px;min-height:1em}
+  .contact .msg.err{color:#9b2c1f}
+  .contact .note{font-size:15px;color:var(--wash);font-style:italic}
   footer{
     margin-top:96px;
     text-align:center;
@@ -267,9 +278,40 @@
     <p class="muted"><a href="/guides/" style="color:inherit">All guides</a></p>
   </section>
 
-  <section class="reveal" style="margin-top:56px">
+  <svg class="stroke reveal" viewBox="0 0 140 14" aria-hidden="true"><path d="M4 8 C36 4 84 6 136 5 C104 10 56 11 2 10 Z"/></svg>
+
+  <section class="reveal" id="contact">
+    <h2>Get in touch</h2>
+    <form class="contact" id="tc" onsubmit="return thelSend(event)" novalidate>
+      <p class="note"><span class="req">*</span> Required</p>
+      <label for="tn">Name <span class="req">*</span></label><input id="tn" name="name" autocomplete="name" required>
+      <label for="te">Email <span class="req">*</span></label><input id="te" name="email" type="email" autocomplete="email" required>
+      <label for="tp">Phone <span class="req">*</span></label><input id="tp" name="phone" type="tel" autocomplete="tel" required>
+      <label for="tco">Company</label><input id="tco" name="company" autocomplete="organization">
+      <label for="tm">What are you working on?</label><textarea id="tm" name="message"></textarea>
+      <input type="text" id="thp" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <button class="call" id="tb" type="submit">Send</button>
+      <p class="msg" id="tmsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="reveal" style="margin-top:40px">
+    <p class="muted">Or</p>
     <a class="call" href="https://calendly.com/thelagency">Book a call</a>
   </section>
+<script>
+function thelSend(e){e.preventDefault();var f=document.getElementById('tc'),m=document.getElementById('tmsg'),b=document.getElementById('tb');
+var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){return !x.checkValidity()});
+f.querySelectorAll('.invalid').forEach(function(x){x.classList.remove('invalid')});
+if(bad.length){bad.forEach(function(x){x.classList.add('invalid')});bad[0].focus();m.className='msg err';m.textContent='Please add your name, a valid email and a phone number.';return false}
+var g=function(i){return document.getElementById(i).value};
+var d={name:g('tn'),email:g('te'),phone:g('tp'),company:g('tco'),message:g('tm'),_honey:g('thp'),_subject:'Thel inquiry - '+g('tn'),_replyto:g('te'),_template:'table',_captcha:'false'};
+b.disabled=true;b.textContent='Sending';m.className='msg';m.textContent='';
+fetch('https://formsubmit.co/ajax/hello@thelgrowth.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+.then(function(r){return r.json().then(function(j){return [r.ok,j]})}).then(function(x){if(!x[0]||String(x[1].success)==='false')throw 0;
+(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',method:'contact_form'});f.reset();b.textContent='Sent';m.className='msg';m.textContent='Thank you. We will be in touch within one business day.'})
+.catch(function(){b.disabled=false;b.textContent='Send';m.className='msg err';m.innerHTML='Something went wrong. Please email <a href="mailto:hello@thelgrowth.com" style="color:inherit">hello@thelgrowth.com</a>.'});return false}
+</script>
 
   <footer class="reveal">Thel LLC &middot; North Carolina</footer>
 
