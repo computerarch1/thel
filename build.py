@@ -67,7 +67,7 @@ table.shops th{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color
 form.book{display:grid;gap:14px;max-width:640px}
 form.book label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
 form.book input,form.book select,form.book textarea{width:100%;padding:11px 12px;border:1px solid #c7d0dc;border-radius:8px;font:inherit}
-form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){form.book .row{grid-template-columns:1fr}}
+.req{color:#c0392b;font-weight:700}form.book .invalid{border-color:#c0392b;background:#fdf3f2}.formmsg{font-weight:600;margin:0}.formmsg.ok{color:var(--ok)}.formmsg.err{color:#c0392b}form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){form.book .row{grid-template-columns:1fr}}
 .pill{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;margin:2px 4px 2px 0;color:var(--muted)}
 .meta{font-size:14px;color:var(--muted);margin:-4px 0 18px}.tag{display:inline-block;background:#e8f1fb;color:var(--accent-d);border-radius:4px;padding:1px 8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-right:8px}ol.sources{font-size:14px;color:var(--muted);padding-left:20px}ol.sources li{margin:6px 0}ol.sources a{word-break:break-word}.newslist .card .meta{margin:0 0 6px}footer.site{border-top:1px solid var(--line);margin-top:56px;padding:36px 0;font-size:15px;color:var(--muted);background:var(--soft)}
 footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
@@ -243,21 +243,32 @@ def build():
     opts = "".join(f"<option>{c}</option>" for c in SITE["area"] + SITE["area_wnc"] + ["Other"])
     body = wrap(f"""<h1>Request a calibration</h1>
 <p class="lead">Send the details and we'll reply within one business day with the calibrations the automaker calls for and a time that works.</p>
-<form class="book" id="book" onsubmit="return sendReq(event)">
-<div class="row"><div><label for="n">Your name</label><input id="n" required></div><div><label for="s">Shop or company</label><input id="s"></div></div>
-<div class="row"><div><label for="p">Phone</label><input id="p" type="tel" required></div><div><label for="e">Email</label><input id="e" type="email"></div></div>
-<div class="row"><div><label for="v">VIN</label><input id="v" maxlength="17" placeholder="17 characters"></div><div><label for="y">Year, make, model</label><input id="y" required></div></div>
-<div><label for="r">What was repaired?</label><select id="r"><option>Windshield replacement</option><option>Front bumper / grille</option><option>Rear bumper / quarter panel</option><option>Side mirror</option><option>Wheel alignment</option><option>Collision, multiple areas</option><option>Warning light / not sure</option></select></div>
-<div class="row"><div><label for="c">City</label><select id="c">{opts}</select></div><div><label for="w">When is the car ready?</label><input id="w" placeholder="e.g. Thursday afternoon"></div></div>
-<div><label for="m">Anything else?</label><textarea id="m" rows="4"></textarea></div>
-<div><button class="btn" type="submit">Send request</button></div>
-<p class="note">This opens your email app with the details filled in. You can also email <a href="mailto:{SITE['email']}">{SITE['email']}</a> directly.</p>
+<form class="book" id="book" onsubmit="return sendReq(event)" novalidate>
+<p class="note"><span class="req">*</span> Required</p>
+<div class="row"><div><label for="n">Your name <span class="req">*</span></label><input id="n" name="name" autocomplete="name" required></div><div><label for="s">Shop or company</label><input id="s" name="shop" autocomplete="organization"></div></div>
+<div class="row"><div><label for="p">Phone <span class="req">*</span></label><input id="p" name="phone" type="tel" autocomplete="tel" required></div><div><label for="e">Email <span class="req">*</span></label><input id="e" name="email" type="email" autocomplete="email" required></div></div>
+<div class="row"><div><label for="v">VIN</label><input id="v" name="vin" maxlength="17" placeholder="17 characters"></div><div><label for="y">Year, make, model</label><input id="y" name="vehicle"></div></div>
+<div><label for="r">What was repaired?</label><select id="r" name="repair"><option>Windshield replacement</option><option>Front bumper / grille</option><option>Rear bumper / quarter panel</option><option>Side mirror</option><option>Wheel alignment</option><option>Collision, multiple areas</option><option>Warning light / not sure</option></select></div>
+<div class="row"><div><label for="c">City</label><select id="c" name="city">{opts}</select></div><div><label for="w">When is the car ready?</label><input id="w" name="ready" placeholder="e.g. Thursday afternoon"></div></div>
+<div><label for="m">Anything else?</label><textarea id="m" name="message" rows="4"></textarea></div>
+<input type="text" name="_honey" id="hp" style="display:none" tabindex="-1" autocomplete="off">
+<div><button class="btn" id="sb" type="submit">Send request</button></div>
+<p class="formmsg" id="fm" role="status" aria-live="polite"></p>
+<p class="note">Prefer email? Write to <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p>
 </form>
 <script>
-function sendReq(e){{e.preventDefault();var g=function(i){{return document.getElementById(i).value}};
-var b='Name: '+g('n')+'\\nShop: '+g('s')+'\\nPhone: '+g('p')+'\\nEmail: '+g('e')+'\\nVIN: '+g('v')+'\\nVehicle: '+g('y')+'\\nRepair: '+g('r')+'\\nCity: '+g('c')+'\\nReady: '+g('w')+'\\n\\n'+g('m');
-if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});
-location.href='mailto:{SITE['email']}?subject='+encodeURIComponent('Calibration request - '+g('y'))+'&body='+encodeURIComponent(b);return false}}
+function sendReq(e){{e.preventDefault();var f=document.getElementById('book'),m=document.getElementById('fm'),b=document.getElementById('sb');
+var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){{return !x.checkValidity()}});
+f.querySelectorAll('.invalid').forEach(function(x){{x.classList.remove('invalid')}});
+if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone and a valid email.';return false}}
+var g=function(i){{return document.getElementById(i).value}};
+var d={{name:g('n'),shop:g('s'),phone:g('p'),email:g('e'),vin:g('v'),vehicle:g('y'),repair:g('r'),city:g('c'),ready:g('w'),message:g('m'),_honey:g('hp'),
+_subject:'Calibration request - '+(g('y')||g('n')),_replyto:g('e'),_template:'table',_captcha:'false'}};
+b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
+fetch('https://formsubmit.co/ajax/{SITE['email']}',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
+.then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
+if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, your request is in. We will reply within one business day.'}})
+.catch(function(){{b.disabled=false;b.textContent='Send request';m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
 </script>""")
     page("/book/", "Request an ADAS Calibration", "Request a mobile ADAS calibration in the Triangle. Send the VIN and what was repaired and get a reply within one business day.", body, trail=[("Request a calibration", "/book/")], priority="0.9")
 
@@ -486,7 +497,7 @@ location.href='mailto:{SITE['email']}?subject='+encodeURIComponent('Calibration 
     # ---------- privacy
     page("/privacy/", "Privacy", "Privacy policy for adasecho.com.", wrap(f"""<div class="content"><h1>Privacy</h1>
 <p>This site uses Google Analytics to understand how visitors use it. Google Analytics uses cookies and collects information such as pages viewed, approximate location and device type. We don't sell personal information.</p>
-<p>When you send a calibration request, it goes to us by email. We use it only to respond and schedule the work.</p>
+<p>When you send a calibration request, the form delivers it to us by email through FormSubmit, a form delivery service. We use it only to respond and schedule the work.</p>
 <p>Questions: <a href="mailto:{SITE['email']}">{SITE['email']}</a></p><p class="note">Last updated December 14, 2026.</p></div>"""), trail=[("Privacy", "/privacy/")], priority="0.2")
 
     # ---------- 404, sitemap, robots, headers
