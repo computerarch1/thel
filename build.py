@@ -8,7 +8,9 @@ import datetime as _dt
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
-GA_ID = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GA_ID", "")
+GA_ID = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GA_ID", "G-SQHMKN0FNX")
+if GA_ID in ("", "G-B8SKQ9HHPZ"):
+    GA_ID = "G-SQHMKN0FNX"  # ADAS Echo GA4 stream measurement ID
 U = SITE["url"]
 TODAY = "2026-12-14"
 PAGES = []  # (path, priority)
