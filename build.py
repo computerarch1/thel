@@ -151,7 +151,7 @@ def page(path, title, desc, body, trail=None, extra_schema=None, priority="0.6",
 <div><h4>Services</h4>{''.join(f'<a href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</div>
 <div><h4>Areas</h4>{''.join(f'<a href="/{c["slug"]}/">ADAS calibration {c["name"]}</a>' for c in CITIES)}<a href="/western-nc/">Asheville and Western NC</a></div>
 <div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/privacy/">Privacy</a></div>
-</div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. Vehicle and system names belong to their respective owners and are used only to describe compatibility.</div></footer>
+</div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. ADAS Echo is an independent calibration provider and is not affiliated with, authorized by or endorsed by any vehicle manufacturer. Vehicle, system and company names are trademarks of their respective owners and are used only to describe the vehicles and systems we work on.</div></footer>
 </body></html>"""
     d = os.path.join(OUT, path.strip("/"))
     os.makedirs(d, exist_ok=True)
@@ -414,11 +414,20 @@ if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.
     page("/makes/", "ADAS Calibration by Make", "ADAS calibration for Toyota, Honda, Subaru, Tesla, Ford, Hyundai and Kia vehicles in the Triangle.",
          wrap("<h1>Calibration by make</h1><p class='lead'>Each automaker names and calibrates its systems differently.</p>" + cards([(f"/makes/{m['slug']}/", m["title"], m["system"][:110] + "...") for m in MAKES]) + BOOK_CTA),
          trail=[("By make", "/makes/")], priority="0.6")
+    TM_OWNERS = {
+        "toyota-safety-sense": "Toyota and Toyota Safety Sense are trademarks of Toyota Motor Corporation.",
+        "honda-sensing": "Honda, Honda Sensing and AcuraWatch are trademarks of Honda Motor Co., Ltd.",
+        "subaru-eyesight": "Subaru and EyeSight are trademarks of Subaru Corporation.",
+        "tesla": "Tesla and Autopilot are trademarks of Tesla, Inc.",
+        "ford": "Ford and Ford Co-Pilot360 are trademarks of Ford Motor Company.",
+        "hyundai-kia": "Hyundai, Hyundai SmartSense, Kia and Kia Drive Wise are trademarks of their respective owners.",
+    }
     for m in MAKES:
         body = wrap(f"""<div class="content"><h1>{m['title']}</h1><p class="lead">Mobile calibration for {m['make']} vehicles at shops across the Triangle and Western NC.</p>
 <h2>The system</h2><p>{m['system']}</p><h2>What to know</h2><p>{m['notes']}</p>
 <h2>When calibration is required</h2><ul><li>Windshield replacement (forward camera)</li><li>Front bumper, grille or radar bracket work (front radar)</li><li>Rear bumper work (blind spot radar, where equipped)</li><li>Alignment, depending on model</li></ul>
-<p>We confirm the exact procedure by VIN, since requirements vary by model and trim.</p></div>{BOOK_CTA}""")
+<p>We confirm the exact procedure by VIN, since requirements vary by model and trim.</p>
+<p class="note">{TM_OWNERS.get(m['slug'], m['make'])} ADAS Echo is an independent calibration provider and is not affiliated with, authorized by or endorsed by {m['make']}.</p></div>{BOOK_CTA}""")
         page(f"/makes/{m['slug']}/", f"{m['title']} in the Triangle and Asheville", f"{m['title']} at your shop in Chapel Hill, Durham, Raleigh, Cary and Asheville, done to the automaker's procedure.", body,
              trail=[("By make", "/makes/"), (m["title"], f"/makes/{m['slug']}/")], priority="0.7")
 
