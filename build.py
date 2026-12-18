@@ -255,7 +255,7 @@ def build():
 <div><label for="m">Anything else?</label><textarea id="m" name="message" rows="4"></textarea></div>
 <input type="text" name="_honey" id="hp" style="display:none" tabindex="-1" autocomplete="off">
 <div><button class="btn" id="sb" type="submit">Send request</button></div>
-<p class="note">Some requests are handled by vetted partner technicians. ADAS Echo may earn a referral fee from them. It doesn't change what you pay.</p>
+<p class="note">Some requests are handled by partner technicians. ADAS Echo may earn a referral fee from them. It doesn't change what you pay.</p>
 <p class="formmsg" id="fm" role="status" aria-live="polite"></p>
 <p class="note">Prefer email? Write to <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p>
 </form>
@@ -285,12 +285,22 @@ if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.
 <h2>How it works</h2>
 <ul><li>We send you requests in your service area with the VIN, what was repaired and the shop's contact.</li>
 <li>You confirm, schedule and do the work to the automaker's procedure, with pre and post scans and a calibration report.</li>
-<li>You set your price and bill the customer directly. ADAS Echo earns a referral fee on jobs we send you.</li>
+<li>You set your price and bill the customer directly. ADAS Echo earns a referral fee only on completed jobs we send you. There's no fee per lead.</li>
 <li>No exclusivity and no fee to join. Take the jobs that fit your schedule.</li></ul>
 <h2>What we ask</h2>
 <ul><li>Calibrations done to OEM procedures, with documentation the shop can send to the insurer</li>
 <li>Garage liability and garagekeepers coverage, with a certificate of insurance on request</li>
 <li>Replies to referred requests within one business day</li></ul>
+<h2>How we qualify partners</h2>
+<p>Shops trust us to send them someone good, so every partner completes these steps before receiving jobs:</p>
+<ol><li>A signed partner agreement</li>
+<li>A current certificate of insurance (garage liability, garagekeepers and commercial auto), confirmed with your agent</li>
+<li>An active North Carolina business registration and a W-9</li>
+<li>Your calibration equipment, scan tools and OEM software access</li>
+<li>Training or certifications and years of calibration experience</li>
+<li>A sample calibration report from a recent job</li>
+<li>A reference from a body shop or glass shop you work with</li></ol>
+<p>Your first referred job is followed up with the shop before more are sent.</p>
 </div>
 <form class="book" id="ptf" onsubmit="return sendPartner(event)" novalidate>
 <h2>Apply to be a partner</h2>
@@ -298,11 +308,13 @@ if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.
 <div class="row"><div><label for="pn">Your name <span class="req">*</span></label><input id="pn" name="name" autocomplete="name" required></div><div><label for="pc">Business name</label><input id="pc" name="business" autocomplete="organization"></div></div>
 <div class="row"><div><label for="pp">Phone <span class="req">*</span></label><input id="pp" name="phone" type="tel" autocomplete="tel" required></div><div><label for="pe">Email <span class="req">*</span></label><input id="pe" name="email" type="email" autocomplete="email" required></div></div>
 <div><label for="pa">Area you cover <span class="req">*</span></label><input id="pa" name="area" placeholder="e.g. Durham and Chapel Hill, or Asheville and Hendersonville" required></div>
+<div class="row"><div><label for="pz">ZIP codes you serve</label><input id="pz" name="zips" placeholder="e.g. 27514, 27516, 27707"></div><div><label for="pi">Can you provide a certificate of insurance? <span class="req">*</span></label><select id="pi" name="coi" required><option value="">Choose one</option><option>Yes</option><option>Not yet</option></select></div></div>
+<div><label for="pr">Insurers you already work with</label><input id="pr" name="insurers" placeholder="e.g. State Farm, GEICO, Progressive"></div>
 <div><label for="pq">Calibration equipment and scan tools</label><textarea id="pq" name="equipment" rows="3" placeholder="e.g. Autel IA900, OEM software subscriptions"></textarea></div>
 <div><label for="px">Certifications and experience</label><textarea id="px" name="certifications" rows="3" placeholder="e.g. I-CAR, ASE, OEM training, years calibrating"></textarea></div>
 <input type="text" name="_honey" id="php" style="display:none" tabindex="-1" autocomplete="off">
 <div><button class="btn" id="psb" type="submit">Send application</button></div>
-<p class="note">Partners receive referred jobs, and ADAS Echo earns a referral fee on those jobs.</p>
+<p class="note">Partners receive referred jobs, and ADAS Echo earns a referral fee on completed jobs.</p>
 <p class="formmsg" id="pfm" role="status" aria-live="polite"></p>
 <p class="note">Prefer email? Write to <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p>
 </form>
@@ -310,9 +322,9 @@ if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.
 function sendPartner(e){{e.preventDefault();var f=document.getElementById('ptf'),m=document.getElementById('pfm'),b=document.getElementById('psb');
 var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){{return !x.checkValidity()}});
 f.querySelectorAll('.invalid').forEach(function(x){{x.classList.remove('invalid')}});
-if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone, a valid email and the area you cover.';return false}}
+if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone, a valid email, the area you cover and the insurance question.';return false}}
 var g=function(i){{return document.getElementById(i).value}};
-var d={{name:g('pn'),business:g('pc'),phone:g('pp'),email:g('pe'),area:g('pa'),equipment:g('pq'),certifications:g('px'),_honey:g('php'),
+var d={{name:g('pn'),business:g('pc'),phone:g('pp'),email:g('pe'),area:g('pa'),zips:g('pz'),certificate_of_insurance:g('pi'),insurers:g('pr'),equipment:g('pq'),certifications:g('px'),_honey:g('php'),
 _subject:'Partner technician application - '+(g('pc')||g('pn')),_replyto:g('pe'),_template:'table',_captcha:'false'}};
 b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
