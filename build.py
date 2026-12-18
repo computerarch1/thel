@@ -151,7 +151,7 @@ def page(path, title, desc, body, trail=None, extra_schema=None, priority="0.6",
 <div><h4>Services</h4>{''.join(f'<a href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</div>
 <div><h4>Areas</h4>{''.join(f'<a href="/{c["slug"]}/">ADAS calibration {c["name"]}</a>' for c in CITIES)}<a href="/western-nc/">Asheville and Western NC</a></div>
 <div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/privacy/">Privacy</a></div>
-</div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. ADAS Echo is an independent calibration provider and is not affiliated with, authorized by or endorsed by any vehicle manufacturer. Vehicle, system and company names are trademarks of their respective owners and are used only to describe the vehicles and systems we work on.</div></footer>
+</div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. ADAS Echo is an independent calibration provider and is not affiliated with, authorized by or endorsed by any vehicle manufacturer. Vehicle, system and company names are trademarks of their respective owners and are used only to describe the vehicles and systems we work on. ADAS Echo may receive a referral fee from calibration partners when we connect you with them. It doesn't change what you pay.</div></footer>
 </body></html>"""
     d = os.path.join(OUT, path.strip("/"))
     os.makedirs(d, exist_ok=True)
@@ -255,6 +255,7 @@ def build():
 <div><label for="m">Anything else?</label><textarea id="m" name="message" rows="4"></textarea></div>
 <input type="text" name="_honey" id="hp" style="display:none" tabindex="-1" autocomplete="off">
 <div><button class="btn" id="sb" type="submit">Send request</button></div>
+<p class="note">Some requests are handled by vetted partner technicians. ADAS Echo may earn a referral fee from them. It doesn't change what you pay.</p>
 <p class="formmsg" id="fm" role="status" aria-live="polite"></p>
 <p class="note">Prefer email? Write to <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p>
 </form>
@@ -455,7 +456,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.
     tri = [(k, v) for k, v in groups if v.get("region") != "wnc"]
     wn = [(k, v) for k, v in groups if v.get("region") == "wnc"]
     page("/shops/", "Body Shop Directory: Triangle and Western NC", "A factual directory of collision repair shops in Chapel Hill, Durham, Raleigh, Asheville, Hendersonville and Waynesville, with public ratings and links.",
-         wrap(f"<div class='content'><h1>Body shop directory</h1><p class='lead'>Collision repair shops in the Triangle and Western North Carolina, with their public ratings and links so you can read reviews at the source.</p><p class='note'>Listing here doesn't mean a shop works with ADAS Echo or endorses us. Ratings are as of {AS_OF} and change over time. Shop owners can email {SITE['email']} with corrections.</p></div>" +
+         wrap(f"<div class='content'><h1>Body shop directory</h1><p class='lead'>Collision repair shops in the Triangle and Western North Carolina, with their public ratings and links so you can read reviews at the source.</p><p class='note'>Listing here doesn't mean a shop works with ADAS Echo or endorses us. Ratings are as of {AS_OF} and change over time. Shop owners can email {SITE['email']} with corrections. No shop pays to be listed.</p></div>" +
               "<h2>The Triangle</h2>" + cards([(f"/shops/{k}/", v["title"], v["intro"]) for k, v in tri]) +
               "<h2>Asheville and Western NC</h2>" + cards([(f"/shops/{k}/", v["title"], v["intro"]) for k, v in wn])),
          trail=[("Body shop directory", "/shops/")], priority="0.6")
@@ -468,7 +469,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.
             items.append({"@type": "ListItem", "position": i + 1, "item": {"@type": "AutoBodyShop", "name": name,
                           "address": {"@type": "PostalAddress", "streetAddress": addr.rsplit(",", 1)[0], "addressLocality": city, "addressRegion": "NC", "addressCountry": "US"}}})
         body = wrap(f"""<h1>{v['title']}</h1><p class="lead">{v['intro']}</p>
-<p class="note">Ratings from Google Maps{' and BBB' if v.get('bbb_checked', True) else ''} as of {AS_OF}; follow the links for current ratings and full reviews. Listing doesn't mean a shop works with or endorses ADAS Echo. Shop owners can email <a href="mailto:{SITE['email']}">{SITE['email']}</a> with corrections or to be removed.</p>
+<p class="note">Ratings from Google Maps{' and BBB' if v.get('bbb_checked', True) else ''} as of {AS_OF}; follow the links for current ratings and full reviews. Listing doesn't mean a shop works with or endorses ADAS Echo. Shop owners can email <a href="mailto:{SITE['email']}">{SITE['email']}</a> with corrections or to be removed. No shop pays to be listed.</p>
 <table class="shops"><thead><tr><th>Shop</th><th>Address</th><th>Google rating</th><th>BBB</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>Questions to ask any body shop</h2><ul><li>Do you do pre and post repair scans?</li><li>How do you handle ADAS calibration, in-house or sublet?</li><li>Will I get a copy of the calibration report?</li></ul>
 <section class="cta"><h2>Are you one of these shops?</h2><p>We calibrate on-site so cars don't leave your bay. Send a VIN and see what we'd quote.</p><a class="btn" href="/body-shops/">Calibration for body shops</a></section>""")
