@@ -359,3 +359,28 @@ for _g in GUIDES:
         _g["title"] = "ADAS Calibration Cost in North Carolina (2026 Price Ranges)"
         _g["desc"] = "What ADAS calibration costs in North Carolina: typical prices for windshield camera, radar, blind spot and 360 camera calibration, and when insurance pays."
 GUIDES.extend(GUIDES_NEW)
+
+# ---- Dec 18 updates
+from content_dec18 import (CITY_ZIPS, CITY_PRICE_ROWS, PRICE_NOTE, WINDSHIELD_EXTRA, WINDSHIELD_FAQ, BLIND_EXTRA, BLIND_FAQ,
+    TOYOTA_MORE, PCS_LEXUS, HOW_LONG_BODY, HOW_LONG_FAQ, NEW_GUIDES, COST_2027_BODY, COST_2027_FAQ)
+for _s in SERVICES:
+    if _s["slug"] == "windshield-camera-calibration":
+        _s["extra"], _s["faq"] = WINDSHIELD_EXTRA, WINDSHIELD_FAQ
+        _s["desc"] = "Windshield camera calibration explained: what it is, why it matters, 2026 to 2027 costs in NC, how it differs by car, how long it takes, and mobile service at your shop."
+    if _s["slug"] == "blind-spot-calibration":
+        _s["extra"], _s["faq"] = BLIND_EXTRA, BLIND_FAQ
+for _m in MAKES:
+    if _m["slug"] == "toyota-safety-sense":
+        _m["extra"] = _m.get("extra", "") + TOYOTA_MORE
+for _w in WARNINGS:
+    if _w["slug"] == "pre-collision-system-malfunction":
+        _w["body"] = _w["body"] + PCS_LEXUS
+for _g in GUIDES:
+    if _g["slug"] == "how-long-does-calibration-take":
+        _g["body"], _g["faq"] = HOW_LONG_BODY, HOW_LONG_FAQ
+        _g["desc"] = "How long ADAS calibration takes by system and by car, what it waits on during a repair, and how long it takes on its own."
+    if _g["slug"] == "adas-calibration-cost":
+        _g["body"], _g["faq"] = COST_2027_BODY, COST_2027_FAQ
+        _g["title"] = "ADAS Calibration Cost in North Carolina (2027 Price Guide)"
+        _g["desc"] = "What ADAS calibration costs in North Carolina in 2027: windshield camera, radar, blind spot and 360 camera prices, Triangle vs Western NC, and when insurance pays."
+GUIDES.extend(NEW_GUIDES)

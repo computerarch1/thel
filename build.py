@@ -150,7 +150,7 @@ def page(path, title, desc, body, trail=None, extra_schema=None, priority="0.6",
 <div><a class="brand" href="/" style="margin-bottom:8px">{LOGO}<span>ADAS Echo</span></a><p>Mobile ADAS calibration for body shops in the Triangle and Western NC.</p><a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
 <div><h4>Services</h4>{''.join(f'<a href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</div>
 <div><h4>Areas</h4>{''.join(f'<a href="/{c["slug"]}/">ADAS calibration {c["name"]}</a>' for c in CITIES)}<a href="/western-nc/">Asheville and Western NC</a></div>
-<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/mobile-adas-calibration/">Mobile ADAS calibration</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a></div>
 </div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. ADAS Echo is an independent calibration provider and is not affiliated with, authorized by or endorsed by any vehicle manufacturer. Vehicle, system and company names are trademarks of their respective owners and are used only to describe the vehicles and systems we work on. ADAS Echo may receive a referral fee from calibration partners when we connect you with them. It doesn't change what you pay.</div></footer>
 </body></html>"""
     d = os.path.join(OUT, path.strip("/"))
@@ -275,6 +275,56 @@ if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.
 </script>""")
     page("/book/", "Request an ADAS Calibration", "Request a mobile ADAS calibration in the Triangle. Send the VIN and what was repaired and get a reply within one business day.", body, trail=[("Request a calibration", "/book/")], priority="0.9")
 
+    # ---------- mobile ADAS calibration lead page
+    mopts = "".join(f"<option>{c}</option>" for c in SITE["area"] + SITE["area_wnc"] + ["Other"])
+    mfaq = faq_block([
+        ("What is mobile ADAS calibration?", "A calibration done at your location, usually the body shop, glass shop or alignment shop that repaired the car, instead of driving the car to a dealer."),
+        ("Who does the calibration?", "Your request goes to ADAS Echo, and the job is done by a qualified technician in our partner network who covers your area. ADAS Echo may earn a referral fee. It doesn't change what you pay."),
+        ("How much does mobile ADAS calibration cost?", "Most single calibrations in North Carolina run about $250 to $500. Mobile service often saves the cost and time of taking the car to a dealer."),
+        ("Can drivers request mobile calibration, or only shops?", "Both. Most calibrations are done at the shop that did the repair, so drivers usually get the best result by asking their shop to request it."),
+    ])
+    body = wrap(f"""<div class="content"><h1>Mobile ADAS calibration in the Triangle and Western NC</h1>
+<p class="lead">Need a camera or radar calibrated without taking the car to a dealer? Tell us about the car and we'll connect you with a qualified mobile calibration technician in our network who comes to your shop.</p>
+<h2>How it works</h2>
+<ol><li>Send the request below with the vehicle, what was repaired and where the car is.</li>
+<li>We match it with a partner technician who serves your area and confirm a time, usually within one business day.</li>
+<li>The technician calibrates the car at your location to the automaker's procedure, with pre and post scans and a calibration report.</li></ol>
+<p class="note">ADAS Echo connects you with technicians in our partner network. Partners are independent businesses that do the work and bill you directly, and ADAS Echo may earn a referral fee from them. It doesn't change what you pay.</p>
+<h2>What can be calibrated on site</h2>
+<p>{''.join(f'<a class="pill" href="/services/{sv["slug"]}/">{sv["title"]}</a>' for sv in SERVICES)}</p>
+<h2>Good for</h2>
+<ul><li><strong>Body shops:</strong> keep the car in your bay and skip the dealer sublet. See <a href="/guides/sublet-calibration-guide/">sublet guide</a>.</li>
+<li><strong>Glass shops:</strong> camera calibration after windshield replacement.</li>
+<li><strong>Drivers:</strong> a warning light after a repair, or a shop that doesn't calibrate.</li></ul>
+<p>Prices: see the <a href="/guides/adas-calibration-cost/">2027 cost guide</a>. Areas: <a href="/locations/">Triangle</a> and <a href="/western-nc/">Western NC</a>.</p></div>
+<form class="book" id="mf" onsubmit="return sendMobile(event)" novalidate>
+<h2>Request a mobile calibration</h2>
+<p class="note"><span class="req">*</span> Required</p>
+<div class="row"><div><label for="mn">Your name <span class="req">*</span></label><input id="mn" name="name" autocomplete="name" required></div><div><label for="ms">Shop or company</label><input id="ms" name="shop" autocomplete="organization"></div></div>
+<div class="row"><div><label for="mp">Phone <span class="req">*</span></label><input id="mp" name="phone" type="tel" autocomplete="tel" required></div><div><label for="me">Email <span class="req">*</span></label><input id="me" name="email" type="email" autocomplete="email" required></div></div>
+<div class="row"><div><label for="mv">Year, make, model</label><input id="mv" name="vehicle"></div><div><label for="mc">City</label><select id="mc" name="city">{mopts}</select></div></div>
+<div><label for="mr">What was repaired or what's the warning?</label><textarea id="mr" name="details" rows="3"></textarea></div>
+<input type="text" name="_honey" id="mhp" style="display:none" tabindex="-1" autocomplete="off">
+<div><button class="btn" id="msb" type="submit">Request mobile calibration</button></div>
+<p class="formmsg" id="mfm" role="status" aria-live="polite"></p>
+</form>
+{mfaq[0]}
+<script>
+function sendMobile(e){{e.preventDefault();var f=document.getElementById('mf'),m=document.getElementById('mfm'),b=document.getElementById('msb');
+var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){{return !x.checkValidity()}});
+f.querySelectorAll('.invalid').forEach(function(x){{x.classList.remove('invalid')}});
+if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone and a valid email.';return false}}
+var g=function(i){{return document.getElementById(i).value}};
+var d={{name:g('mn'),shop:g('ms'),phone:g('mp'),email:g('me'),vehicle:g('mv'),city:g('mc'),details:g('mr'),_honey:g('mhp'),
+_subject:'Mobile calibration request - '+(g('mv')||g('mn'))+' ('+g('mc')+')',_replyto:g('me'),_template:'table',_captcha:'false'}};
+b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
+fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
+.then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
+if(window.gtag)gtag('event','generate_lead',{{method:'mobile_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, your request is in. We will reply within one business day.'}})
+.catch(function(){{b.disabled=false;b.textContent='Request mobile calibration';m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
+</script>""")
+    page("/mobile-adas-calibration/", "Mobile ADAS Calibration in the Triangle and Western NC", "Request mobile ADAS calibration at your shop in Raleigh, Durham, Chapel Hill, Cary, Asheville and Western NC. We connect you with a qualified technician in our network.", body, trail=[("Mobile ADAS calibration", "/mobile-adas-calibration/")], extra_schema=[mfaq[1]], priority="0.9")
+
     # ---------- partner technicians
     body = wrap(f"""<div class="content"><h1>Become an ADAS Echo partner technician</h1>
 <p class="lead">ADAS Echo gets calibration requests from body shops, glass shops and drivers across the Triangle and Western North Carolina. We're looking for qualified technicians to take overflow jobs in their area.</p>
@@ -393,13 +443,14 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
 <h2>Why it needs calibrating</h2><p>{s['why']}</p>
 <h2>When it's required</h2><ul>{trig}</ul>
 <h2>How it's done</h2><p>{s['method']}</p>
+{s.get('extra','')}
 <h2>What you get</h2>{DOCS_LIST}
 <h2>Where we do it</h2><p>At your shop in the Triangle ({", ".join(SITE['area'][:-1])} and {SITE['area'][-1]}) and in <a href="/western-nc/">Asheville and Western NC</a>.</p></div>
-<h2>Other services</h2>{others}{BOOK_CTA}""")
+{(faq_block(s['faq'])[0] if s.get('faq') else '')}<h2>Other services</h2>{others}{BOOK_CTA}""")
         svc_schema = {"@type": "Service", "name": s["title"], "serviceType": "ADAS calibration", "provider": {"@id": U + "/#business"},
                       "areaServed": [{"@type": "City", "name": f"{c}, NC"} for c in SITE["area"] + SITE["area_wnc"]], "description": s["desc"]}
         page(f"/services/{s['slug']}/", f"{s['title']} in the Triangle and Asheville", s["desc"], body,
-             trail=[("Services", "/services/"), (s["title"], f"/services/{s['slug']}/")], extra_schema=[svc_schema], priority="0.8")
+             trail=[("Services", "/services/"), (s["title"], f"/services/{s['slug']}/")], extra_schema=[svc_schema] + ([faq_block(s["faq"])[1]] if s.get("faq") else []), priority="0.8")
 
     # ---------- locations
     page("/locations/", "ADAS Calibration Service Areas", "Mobile ADAS calibration in the Triangle (Chapel Hill, Durham, Raleigh, Cary) and Western NC (Asheville, Arden, Hendersonville, Weaverville and nearby).",
@@ -438,6 +489,8 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
         if wnc:
             nearby = [o for o in WNC_CITIES if o is not c][:6]
             shop_link += '<h2>Nearby areas</h2><p>' + "".join(f'<a class="pill" href="/{o["slug"]}/">{o["name"]}</a>' for o in nearby) + '<a class="pill" href="/western-nc/">All of Western NC</a></p>'
+        city_faq = faq_block([(f"How much does ADAS calibration cost in {c['name']}?", f"Most single calibrations in {c['name']} run about $250 to $500. A windshield camera calibration is typically $250 to $450, front radar $250 to $500, and blind spot radar $200 to $400 per side."),
+                              (f"Do you come to shops in {c['name']}?", f"Yes. Calibration is done at the body shop, glass shop or alignment shop in {c['name']} and the rest of {c['county']}, so the car doesn't have to go to a dealer.")])
         body = wrap(f"""<div class="content"><h1>ADAS calibration in {c['name']}, NC</h1>
 <p class="lead">Mobile camera and radar calibration at body shops, glass shops and alignment shops in {c['name']} and the rest of {c['county']}.</p>
 <p>{c['note']}</p>
@@ -447,12 +500,16 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
 <ul><li>No driving the car to a dealer on {c['roads']}</li><li>The car stays in your bay and the calibration stays on your invoice</li><li>OEM procedure, scans and calibration report included</li></ul>
 <h2>Common jobs</h2>
 <ul><li>Windshield camera calibration after glass replacement</li><li>Front radar after bumper or grille repair</li><li>Blind spot radar after rear bumper work</li><li>360 cameras after mirror replacement</li></ul>
-{shop_link}</div>{BOOK_CTA}""")
+<h2>ZIP codes we serve in {c['name']}</h2><p>{CITY_ZIPS.get(c['slug'], '')}</p>
+<h2>ADAS calibration price in {c['name']}</h2>
+<table class="shops"><thead><tr><th>Job</th><th>Typical cost</th></tr></thead><tbody>{''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in CITY_PRICE_ROWS)}</tbody></table>
+<p class="note">{PRICE_NOTE} {'Western NC prices often sit toward the top of the range because there are fewer local calibrators.' if wnc else ''} See the full <a href="/guides/adas-calibration-cost/">2027 cost guide</a>.</p>
+{shop_link}{city_faq[0]}</div>{BOOK_CTA}""")
         ls = {"@type": "Service", "name": f"ADAS calibration in {c['name']}, NC", "provider": {"@id": U + "/#business"},
               "areaServed": {"@type": "City", "name": f"{c['name']}, NC"}}
         trail = [("Areas", "/locations/")] + ([("Western NC", "/western-nc/")] if wnc else []) + [(c["name"], f"/{c['slug']}/")]
         page(f"/{c['slug']}/", f"ADAS Calibration in {c['name']}, NC", f"Mobile ADAS calibration in {c['name']}, NC for body shops and glass shops: windshield cameras, radar, blind spot and 360 cameras, OEM-documented.", body,
-             trail=trail, extra_schema=[ls], priority="0.8")
+             trail=trail, extra_schema=[ls, city_faq[1]], priority="0.8")
 
     # ---------- after a repair
     page("/after/", "When ADAS Calibration Is Needed After a Repair", "Which repairs require ADAS calibration: windshield replacement, alignment, bumper repair, mirror replacement and collisions.",
