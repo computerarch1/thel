@@ -150,7 +150,7 @@ def page(path, title, desc, body, trail=None, extra_schema=None, priority="0.6",
 <div><a class="brand" href="/" style="margin-bottom:8px">{LOGO}<span>ADAS Echo</span></a><p>Mobile ADAS calibration for body shops in the Triangle and Western NC.</p><a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
 <div><h4>Services</h4>{''.join(f'<a href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</div>
 <div><h4>Areas</h4>{''.join(f'<a href="/{c["slug"]}/">ADAS calibration {c["name"]}</a>' for c in CITIES)}<a href="/western-nc/">Asheville and Western NC</a></div>
-<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a></div>
 </div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. ADAS Echo is an independent calibration provider and is not affiliated with, authorized by or endorsed by any vehicle manufacturer. Vehicle, system and company names are trademarks of their respective owners and are used only to describe the vehicles and systems we work on. ADAS Echo may receive a referral fee from calibration partners when we connect you with them. It doesn't change what you pay.</div></footer>
 </body></html>"""
     d = os.path.join(OUT, path.strip("/"))
@@ -274,6 +274,53 @@ if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.
 .catch(function(){{b.disabled=false;b.textContent='Send request';m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
 </script>""")
     page("/book/", "Request an ADAS Calibration", "Request a mobile ADAS calibration in the Triangle. Send the VIN and what was repaired and get a reply within one business day.", body, trail=[("Request a calibration", "/book/")], priority="0.9")
+
+    # ---------- partner technicians
+    body = wrap(f"""<div class="content"><h1>Become an ADAS Echo partner technician</h1>
+<p class="lead">ADAS Echo gets calibration requests from body shops, glass shops and drivers across the Triangle and Western North Carolina. We're looking for qualified technicians to take overflow jobs in their area.</p>
+<h2>Who we're looking for</h2>
+<ul><li><strong>Mobile ADAS calibration technicians</strong> with your own targets and scan tools</li>
+<li><strong>Auto glass shops</strong> that calibrate forward cameras and want collision work too</li>
+<li><strong>Mobile mechanics and diagnostic techs</strong> with calibration equipment and OEM software access</li></ul>
+<h2>How it works</h2>
+<ul><li>We send you requests in your service area with the VIN, what was repaired and the shop's contact.</li>
+<li>You confirm, schedule and do the work to the automaker's procedure, with pre and post scans and a calibration report.</li>
+<li>You set your price and bill the customer directly. ADAS Echo earns a referral fee on jobs we send you.</li>
+<li>No exclusivity and no fee to join. Take the jobs that fit your schedule.</li></ul>
+<h2>What we ask</h2>
+<ul><li>Calibrations done to OEM procedures, with documentation the shop can send to the insurer</li>
+<li>Garage liability and garagekeepers coverage, with a certificate of insurance on request</li>
+<li>Replies to referred requests within one business day</li></ul>
+</div>
+<form class="book" id="ptf" onsubmit="return sendPartner(event)" novalidate>
+<h2>Apply to be a partner</h2>
+<p class="note"><span class="req">*</span> Required</p>
+<div class="row"><div><label for="pn">Your name <span class="req">*</span></label><input id="pn" name="name" autocomplete="name" required></div><div><label for="pc">Business name</label><input id="pc" name="business" autocomplete="organization"></div></div>
+<div class="row"><div><label for="pp">Phone <span class="req">*</span></label><input id="pp" name="phone" type="tel" autocomplete="tel" required></div><div><label for="pe">Email <span class="req">*</span></label><input id="pe" name="email" type="email" autocomplete="email" required></div></div>
+<div><label for="pa">Area you cover <span class="req">*</span></label><input id="pa" name="area" placeholder="e.g. Durham and Chapel Hill, or Asheville and Hendersonville" required></div>
+<div><label for="pq">Calibration equipment and scan tools</label><textarea id="pq" name="equipment" rows="3" placeholder="e.g. Autel IA900, OEM software subscriptions"></textarea></div>
+<div><label for="px">Certifications and experience</label><textarea id="px" name="certifications" rows="3" placeholder="e.g. I-CAR, ASE, OEM training, years calibrating"></textarea></div>
+<input type="text" name="_honey" id="php" style="display:none" tabindex="-1" autocomplete="off">
+<div><button class="btn" id="psb" type="submit">Send application</button></div>
+<p class="note">Partners receive referred jobs, and ADAS Echo earns a referral fee on those jobs.</p>
+<p class="formmsg" id="pfm" role="status" aria-live="polite"></p>
+<p class="note">Prefer email? Write to <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p>
+</form>
+<script>
+function sendPartner(e){{e.preventDefault();var f=document.getElementById('ptf'),m=document.getElementById('pfm'),b=document.getElementById('psb');
+var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){{return !x.checkValidity()}});
+f.querySelectorAll('.invalid').forEach(function(x){{x.classList.remove('invalid')}});
+if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone, a valid email and the area you cover.';return false}}
+var g=function(i){{return document.getElementById(i).value}};
+var d={{name:g('pn'),business:g('pc'),phone:g('pp'),email:g('pe'),area:g('pa'),equipment:g('pq'),certifications:g('px'),_honey:g('php'),
+_subject:'Partner technician application - '+(g('pc')||g('pn')),_replyto:g('pe'),_template:'table',_captcha:'false'}};
+b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
+fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
+.then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
+if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, we got your application and will be in touch within a few business days.'}})
+.catch(function(){{b.disabled=false;b.textContent='Send application';m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
+</script>""")
+    page("/partners/", "Become an ADAS Echo Partner Technician", "Calibration techs, glass shops and mobile mechanics in the Triangle and Western NC: get referred ADAS calibration jobs in your area. No fee to join.", body, trail=[("Partner technicians", "/partners/")], priority="0.6")
 
     # ---------- pricing
     body = wrap(f"""<div class="content"><h1>Pricing</h1>
