@@ -345,3 +345,17 @@ FAQ_HOME = [
     ("What do we get after each job?", "The OEM procedure, pre and post scan reports, the calibration report and setup photos, ready to attach to the invoice."),
     ("Which areas do you serve?", "Chapel Hill, Carrboro, Durham, Raleigh, Cary, Apex, Hillsborough and nearby towns."),
 ]
+
+
+# ---- Dec 17 updates
+from content_dec17 import TOYOTA_SYSTEM, TOYOTA_NOTES, TOYOTA_EXTRA, GUIDES_NEW, COST_BODY, COST_FAQ
+for _m in MAKES:
+    if _m["slug"] == "toyota-safety-sense":
+        _m["system"], _m["notes"], _m["extra"] = TOYOTA_SYSTEM, TOYOTA_NOTES, TOYOTA_EXTRA
+        _m["title"] = "Toyota Safety Sense Calibration"
+for _g in GUIDES:
+    if _g["slug"] == "adas-calibration-cost":
+        _g["body"], _g["faq"] = COST_BODY, COST_FAQ
+        _g["title"] = "ADAS Calibration Cost in North Carolina (2026 Price Ranges)"
+        _g["desc"] = "What ADAS calibration costs in North Carolina: typical prices for windshield camera, radar, blind spot and 360 camera calibration, and when insurance pays."
+GUIDES.extend(GUIDES_NEW)
