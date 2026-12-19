@@ -150,7 +150,7 @@ def page(path, title, desc, body, trail=None, extra_schema=None, priority="0.6",
 <div><a class="brand" href="/" style="margin-bottom:8px">{LOGO}<span>ADAS Echo</span></a><p>Mobile ADAS calibration for body shops in the Triangle and Western NC.</p><a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
 <div><h4>Services</h4>{''.join(f'<a href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</div>
 <div><h4>Areas</h4>{''.join(f'<a href="/{c["slug"]}/">ADAS calibration {c["name"]}</a>' for c in CITIES)}<a href="/western-nc/">Asheville and Western NC</a></div>
-<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/mobile-adas-calibration/">Mobile ADAS calibration</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/mobile-adas-calibration/">Mobile ADAS calibration</a><a href="/used-adas-equipment/">Used ADAS equipment</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a></div>
 </div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. ADAS Echo is an independent calibration provider and is not affiliated with, authorized by or endorsed by any vehicle manufacturer. Vehicle, system and company names are trademarks of their respective owners and are used only to describe the vehicles and systems we work on. ADAS Echo may receive a referral fee from calibration partners when we connect you with them. It doesn't change what you pay.</div></footer>
 </body></html>"""
     d = os.path.join(OUT, path.strip("/"))
@@ -324,6 +324,80 @@ if(window.gtag)gtag('event','generate_lead',{{method:'mobile_form'}});f.reset();
 .catch(function(){{b.disabled=false;b.textContent='Request mobile calibration';m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
 </script>""")
     page("/mobile-adas-calibration/", "Mobile ADAS Calibration in the Triangle and Western NC", "Request mobile ADAS calibration at your shop in Raleigh, Durham, Chapel Hill, Cary, Asheville and Western NC. We connect you with a qualified technician in our network.", body, trail=[("Mobile ADAS calibration", "/mobile-adas-calibration/")], extra_schema=[mfaq[1]], priority="0.9")
+
+    # ---------- used ADAS equipment (buy / sell)
+    ufaq = faq_block([
+        ("How does selling used ADAS equipment through ADAS Echo work?", "Send the details of your calibration equipment with the form. We list it without your contact details and introduce you to buyers who are a match. You and the buyer agree on price, payment and shipping directly."),
+        ("Does ADAS Echo inspect or guarantee the equipment?", "No. Equipment is sold as-is by its owner. Buyers should check the condition of the frame and targets and confirm with the manufacturer that the software and registration can be transferred before paying."),
+        ("Can ADAS calibration software be transferred to a new owner?", "It depends on the brand and model. Tablets and software are often registered to the original owner or tied to a specific frame, so the seller and buyer should confirm the transfer with the manufacturer or dealer first."),
+        ("What should I look for in a used ADAS calibration system?", "A complete set of targets from the same brand, a straight frame, working lasers, a tablet with active software, and records of when it was bought. Mixing brands can cause calibration errors."),
+        ("Is there a fee?", "There's no cost to tell us what you're looking for. Sellers get the details of any fee before a listing goes up."),
+    ])
+    def uf(i, label, req=False, typ="text", ac=""):
+        r = ' required' if req else ''
+        star = ' <span class="req">*</span>' if req else ''
+        a = f' autocomplete="{ac}"' if ac else ''
+        return f'<div><label for="{i}">{label}{star}</label><input id="{i}" type="{typ}"{a}{r}></div>'
+    def usel(i, label, opts):
+        return f'<div><label for="{i}">{label}</label><select id="{i}">{"".join(f"<option>{o}</option>" for o in opts)}</select></div>'
+    body = wrap(f"""<div class="content"><h1>Used ADAS Calibration Equipment: Buy or Sell</h1>
+<p class="lead">Selling a calibration frame, targets or an ADAS scan tool you no longer use? Looking for a used system to start calibrating without paying full price? Tell us what you have or what you need, and we'll connect you with a match.</p>
+<h2>How it works</h2>
+<ol><li><strong>Sellers</strong> send the brand, model, what's included and an asking price. We list it without your contact details.</li>
+<li><strong>Buyers</strong> tell us what they're looking for, their budget and whether they need a mobile or in-shop system.</li>
+<li>When there's a match, we introduce you by email. You agree on price, payment and shipping directly.</li></ol>
+<p class="note">Equipment is sold as-is by its owner. ADAS Echo doesn't inspect, own or warrant listed equipment and doesn't handle payment. Confirm with the manufacturer that software and registration can be transferred before you buy.</p>
+<h2>Current listings</h2>
+<p>New listings are added as sellers send them. Tell us what you're looking for below and we'll let you know when something matches.</p>
+<h2>What sells and what to check</h2>
+<ul><li><strong>Mobile kits</strong> (folding frame, forward camera targets, lasers): the most requested, since they fit in an SUV and work at any shop.</li>
+<li><strong>All-systems in-shop frames</strong>: camera, radar, blind spot and 360 camera targets on one frame. These need a dedicated bay.</li>
+<li><strong>Software and registration:</strong> tablets are often registered to the original owner or tied to one frame. Ask before you buy.</li>
+<li><strong>Complete target sets:</strong> missing or mixed-brand targets limit what the system can calibrate.</li>
+<li><strong>Condition:</strong> a bent frame, faded targets or weak lasers lead to failed calibrations.</li></ul>
+<p>New to calibration? See <a href="/guides/static-adas-calibration/">static calibration</a>, <a href="/guides/dynamic-adas-calibration/">dynamic calibration</a> and the <a href="/partners/">partner technician program</a>.</p></div>
+<form class="book" id="usf" onsubmit="return sendUsed(event,'s')" novalidate>
+<h2>Sell your equipment</h2>
+<p class="note"><span class="req">*</span> Required. Photos can be emailed to <a href="mailto:{SITE['email']}">{SITE['email']}</a> after you send this.</p>
+<div class="row">{uf('sn','Your name',True,ac='name')}{uf('sc','Shop or company',ac='organization')}</div>
+<div class="row">{uf('sp','Phone',True,'tel','tel')}{uf('se','Email',True,'email','email')}</div>
+<div class="row">{uf('sm','Brand and model',True)}{uf('sy','Year purchased')}</div>
+<div><label for="si">What's included (frame, targets, tablet, lasers)</label><textarea id="si" rows="3"></textarea></div>
+<div class="row">{usel('scd','Condition',['Like new','Good','Fair','Needs work'])}{usel('ssw','Software transferable?',['Not sure','Yes','No'])}</div>
+<div class="row">{uf('sa','Asking price')}{uf('sl','City and state',True)}</div>
+<input type="text" id="shp" style="display:none" tabindex="-1" autocomplete="off">
+<div><button class="btn" id="ssb" type="submit">Send equipment details</button></div>
+<p class="formmsg" id="sfm" role="status" aria-live="polite"></p>
+</form>
+<form class="book" id="ubf" onsubmit="return sendUsed(event,'b')" novalidate>
+<h2>Looking for equipment</h2>
+<p class="note"><span class="req">*</span> Required</p>
+<div class="row">{uf('bn','Your name',True,ac='name')}{uf('bc','Shop or company',ac='organization')}</div>
+<div class="row">{uf('bp','Phone',True,'tel','tel')}{uf('be','Email',True,'email','email')}</div>
+<div class="row">{usel('bt','Type',['Mobile kit','In-shop frame','Targets only','Scan tool or tablet','Not sure'])}{uf('bb','Budget')}</div>
+<div><label for="bw">What are you looking for? (brands, systems to calibrate)</label><textarea id="bw" rows="3"></textarea></div>
+<div class="row">{uf('bl','City and state',True)}<div></div></div>
+<input type="text" id="bhp" style="display:none" tabindex="-1" autocomplete="off">
+<div><button class="btn" id="bsb" type="submit">Send what I'm looking for</button></div>
+<p class="formmsg" id="bfm" role="status" aria-live="polite"></p>
+</form>
+{ufaq[0]}
+<script>
+function sendUsed(e,k){{e.preventDefault();var f=document.getElementById(k=='s'?'usf':'ubf'),m=document.getElementById(k+'fm'),b=document.getElementById(k+'sb');
+var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){{return !x.checkValidity()}});
+f.querySelectorAll('.invalid').forEach(function(x){{x.classList.remove('invalid')}});
+if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in the required fields with a valid email.';return false}}
+var g=function(i){{return document.getElementById(i).value}},d;
+if(k=='s'){{d={{type:'SELLING',name:g('sn'),company:g('sc'),phone:g('sp'),email:g('se'),equipment:g('sm'),year:g('sy'),included:g('si'),condition:g('scd'),software_transferable:g('ssw'),asking:g('sa'),location:g('sl'),_honey:g('shp'),_subject:'Used equipment - SELLING '+g('sm')+' ('+g('sl')+')'}}}}
+else{{d={{type:'BUYING',name:g('bn'),company:g('bc'),phone:g('bp'),email:g('be'),looking_for:g('bt'),budget:g('bb'),details:g('bw'),location:g('bl'),_honey:g('bhp'),_subject:'Used equipment - BUYING '+g('bt')+' ('+g('bl')+')'}}}}
+d._replyto=d.email;d._template='table';d._captcha='false';
+b.disabled=true;var bt=b.textContent;b.textContent='Sending...';m.className='formmsg';m.textContent='';
+fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
+.then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
+if(window.gtag)gtag('event','generate_lead',{{method:k=='s'?'used_sell_form':'used_buy_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, it\'s in. We will reply within one business day.'}})
+.catch(function(){{b.disabled=false;b.textContent=bt;m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
+</script>""")
+    page("/used-adas-equipment/", "Used ADAS Calibration Equipment for Sale: Buy or Sell", "Buy or sell used ADAS calibration equipment: mobile kits, calibration frames, targets and scan tools. Tell us what you have or need and we'll connect you with a match.", body, trail=[("Used ADAS equipment", "/used-adas-equipment/")], extra_schema=[ufaq[1]], priority="0.8")
 
     # ---------- partner technicians
     body = wrap(f"""<div class="content"><h1>Become an ADAS Echo partner technician</h1>
