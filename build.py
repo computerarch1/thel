@@ -219,6 +219,7 @@ def build():
 <li><strong>Add it to the estimate.</strong> List it as a sublet line with the OEM procedure attached.</li>
 <li><strong>We calibrate at your shop</strong> when the repair is ready, with pre and post scans.</li>
 <li><strong>You get the reports</strong> to attach to the final invoice.</li></ol></section>
+<section><h2>Buy or sell ADAS equipment</h2><p>Selling a calibration frame, targets or an ADAS scan tool, or looking for a used system to get started? <a href="/used-adas-equipment/">Buy or sell used ADAS calibration equipment</a> and we'll connect you with a match. Calibration techs can also <a href="/partners/">become a partner technician</a>.</p></section>
 <section class="content">{faq_html}</section>
 {BOOK_CTA}''')}"""
     page("/", "ADAS Echo | Mobile ADAS Calibration in Chapel Hill, Durham and Raleigh", "Mobile ADAS calibration for body shops in Chapel Hill, Durham, Raleigh and Cary: windshield cameras, radar, blind spot and 360 cameras, done to OEM procedure with full documentation.", home, extra_schema=[faq_schema], priority="1.0")
