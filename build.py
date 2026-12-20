@@ -13,6 +13,10 @@ if GA_ID in ("", "G-B8SKQ9HHPZ"):
     GA_ID = "G-SQHMKN0FNX"  # ADAS Echo GA4 stream measurement ID
 U = SITE["url"]
 TODAY = "2026-12-14"
+def nice_date(d):
+    import datetime
+    x = datetime.date.fromisoformat(d)
+    return x.strftime("%B ") + str(x.day) + x.strftime(", %Y")
 PAGES = []  # (path, priority)
 
 LOGO = """<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="8" cy="20" r="4" fill="currentColor"/><path d="M15 11a13 13 0 0 1 0 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M22 5a21 21 0 0 1 0 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".65"/><path d="M29 1a28 28 0 0 1 0 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg>"""
@@ -150,8 +154,8 @@ def page(path, title, desc, body, trail=None, extra_schema=None, priority="0.6",
 <div><a class="brand" href="/" style="margin-bottom:8px">{LOGO}<span>ADAS Echo</span></a><p>Mobile ADAS calibration for body shops in the Triangle and Western NC.</p><a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
 <div><h4>Services</h4>{''.join(f'<a href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</div>
 <div><h4>Areas</h4>{''.join(f'<a href="/{c["slug"]}/">ADAS calibration {c["name"]}</a>' for c in CITIES)}<a href="/western-nc/">Asheville and Western NC</a></div>
-<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/mobile-adas-calibration/">Mobile ADAS calibration</a><a href="/used-adas-equipment/">Used ADAS equipment</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a></div>
-</div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. ADAS Echo is an independent calibration provider and is not affiliated with, authorized by or endorsed by any vehicle manufacturer. Vehicle, system and company names are trademarks of their respective owners and are used only to describe the vehicles and systems we work on. ADAS Echo may receive a referral fee from calibration partners when we connect you with them. It doesn't change what you pay.</div></footer>
+<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/calibration-checker/">Calibration checker</a><a href="/guides/adas-statistics/">ADAS statistics</a><a href="/mobile-adas-calibration/">Mobile ADAS calibration</a><a href="/used-adas-equipment/">Used ADAS equipment</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a></div>
+</div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. ADAS Echo is an independent calibration provider and is not affiliated with, authorized by or endorsed by any vehicle manufacturer. Vehicle, system and company names are trademarks of their respective owners and are used only to describe the vehicles and systems we work on. ADAS Echo may receive a referral fee from calibration partners when we connect you with them. It doesn't change what you pay. Information on this site is general and may contain mistakes or be out of date. Always confirm with your owner's manual, the automaker or a qualified technician. ADAS Echo isn't responsible for errors or for decisions made based on this site.</div></footer>
 </body></html>"""
     d = os.path.join(OUT, path.strip("/"))
     os.makedirs(d, exist_ok=True)
@@ -219,6 +223,7 @@ def build():
 <li><strong>Add it to the estimate.</strong> List it as a sublet line with the OEM procedure attached.</li>
 <li><strong>We calibrate at your shop</strong> when the repair is ready, with pre and post scans.</li>
 <li><strong>You get the reports</strong> to attach to the final invoice.</li></ol></section>
+<section><h2>Does your car need calibration?</h2><p>Pick the vehicle and the repair in our free <a href="/calibration-checker/">calibration checker</a> to see which calibrations are usually required.</p></section>
 <section><h2>Buy or sell ADAS equipment</h2><p>Selling a calibration frame, targets or an ADAS scan tool, or looking for a used system to get started? <a href="/used-adas-equipment/">Buy or sell used ADAS calibration equipment</a> and we'll connect you with a match. Calibration techs can also <a href="/partners/">become a partner technician</a>.</p></section>
 <section class="content">{faq_html}</section>
 {BOOK_CTA}''')}"""
@@ -325,6 +330,61 @@ if(window.gtag)gtag('event','generate_lead',{{method:'mobile_form'}});f.reset();
 .catch(function(){{b.disabled=false;b.textContent='Request mobile calibration';m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
 </script>""")
     page("/mobile-adas-calibration/", "Mobile ADAS Calibration in the Triangle and Western NC", "Request mobile ADAS calibration at your shop in Raleigh, Durham, Chapel Hill, Cary, Asheville and Western NC. We connect you with a qualified technician in our network.", body, trail=[("Mobile ADAS calibration", "/mobile-adas-calibration/")], extra_schema=[mfaq[1]], priority="0.9")
+
+    # ---------- calibration checker
+    cmakes = ["Acura","Audi","BMW","Buick","Cadillac","Chevrolet","Chrysler","Dodge","Ford","Genesis","GMC","Honda","Hyundai","Infiniti","Jeep","Kia","Lexus","Lincoln","Mazda","Mercedes-Benz","Nissan","Ram","Subaru","Tesla","Toyota","Volkswagen","Volvo","Other"]
+    cyears = [str(y) for y in range(2027, 2011, -1)] + ["2011 or older"]
+    repairs = [("ws","Windshield replacement"),("fb","Front bumper, grille or emblem removed or replaced"),("fh","Minor front-end hit"),("rb","Rear bumper removed or replaced"),("rh","Minor rear hit"),
+               ("mi","Side mirror replaced"),("al","Wheel alignment"),("su","Suspension work, lift or new tire size"),("ab","Airbag deployment or major collision"),("ba","Battery replaced or disconnected")]
+    rbox = "".join(f'<label class="chk"><input type="checkbox" value="{k}"> {v}</label>' for k, v in repairs)
+    cfaq = faq_block([
+        ("Does every car need calibration after a windshield replacement?", "Most cars with a forward camera behind the windshield do. That includes nearly every car with lane keep assist or automatic emergency braking. Older cars without these systems don't."),
+        ("How accurate is this checker?", "It gives the calibrations most commonly required for each repair. Requirements vary by model, year, trim and options, so the only reliable answer comes from the automaker's procedure for the specific VIN."),
+        ("Does an alignment really need a calibration?", "Some automakers require a camera or radar calibration after an alignment, and many require a steering angle sensor reset. It depends on the make and model."),
+    ])
+    body = wrap(f"""<div class="content"><h1>Does My Car Need ADAS Calibration?</h1>
+<p class="lead">Pick the vehicle and the repair to see which driver assistance calibrations are most often required. It takes about 30 seconds.</p></div>
+<form class="book" id="ck" onsubmit="return runCheck(event)">
+<div class="row"><div><label for="cm">Make</label><select id="cm">{"".join(f"<option>{m}</option>" for m in cmakes)}</select></div>
+<div><label for="cy">Model year</label><select id="cy">{"".join(f"<option>{y}</option>" for y in cyears)}</select></div></div>
+<div><label>What was done to the car? (check all that apply)</label><div class="chks">{rbox}</div></div>
+<div><button class="btn" type="submit">Check calibrations</button></div>
+<div id="ckout" class="ckout" aria-live="polite"></div>
+</form>
+<div class="content">
+<h2>How the checker works</h2>
+<p>Each repair is matched to the sensors it usually disturbs: the windshield camera, front radar, rear blind spot radar, side and 360 cameras, parking sensors and the steering angle sensor. The model year shows how likely the car is to have those systems. Make notes cover well-known automaker requirements.</p>
+<p>It's a starting point, not a final answer. Requirements change by model, trim and options, so confirm by VIN before you skip or schedule a calibration.</p>
+{cfaq[0]}</div>
+<style>.chks{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 18px;margin:8px 0 14px}}.chk{{display:flex;gap:8px;align-items:flex-start;font-weight:400}}.chk input{{width:auto;margin-top:4px}}.ckout{{margin-top:16px}}.ckout ul{{margin:8px 0 12px 20px}}.ckout .res{{border-left:4px solid currentColor;padding:4px 0 4px 14px}}</style>
+<script>
+var R={{ws:[["Forward camera (windshield camera) calibration","The camera mounts to the windshield, so most automakers require a calibration after replacement."]],
+fb:[["Front radar calibration","The radar sits behind the bumper, grille or emblem. Removing or replacing them can change its aim."],["Front camera (360 view) and front parking sensor check","If equipped, sensors and cameras in the bumper or grille may need aiming or a function test."]],
+fh:[["Front radar calibration","Even a minor hit can bend the radar bracket or knock the radar out of aim without visible damage."],["Forward camera check","If the hit moved the windshield or its frame, the camera may need calibration too."]],
+rb:[["Blind spot radar calibration","The blind spot sensors sit behind the rear bumper corners. Bumper removal, brackets, filler and paint can all affect them."],["Rear camera and rear parking sensor check","Backup and 360 cameras and parking sensors may need aiming or a function test."]],
+rh:[["Blind spot radar calibration","A rear hit can bend a sensor bracket or shift a sensor."],["Rear camera and parking sensor check","Check the backup camera image and parking sensors after the repair."]],
+mi:[["Side camera (360 view) calibration","If the mirror has a camera, the 360 view system usually needs calibration after replacement."],["Blind spot indicator check","Confirm the mirror's blind spot indicator works."]],
+al:[["Steering angle sensor reset","Most cars need it after an alignment."],["Forward camera and front radar check","Some automakers require calibration after an alignment because the sensors use the direction the car tracks as a reference."]],
+su:[["Forward camera and front radar calibration","Ride height changes the angle the sensors see the road from."],["Steering angle sensor reset","Usually needed after suspension or steering work."]],
+ab:[["Pre and post repair scans","Automakers call for scans after a collision to find every system that needs attention."],["Calibration of any sensor that was removed, replaced or in the damaged area","Cameras, radar and sensors near the impact usually need calibration."]],
+ba:[["Steering angle sensor and system initialization","Some cars need a reset after the battery is disconnected."],["Driver assistance check","Warning messages after a battery change often clear with a drive, but some need a scan."]]}};
+var M={{Subaru:"Subaru EyeSight uses a stereo camera pair behind the windshield. Subaru calls for EyeSight calibration after windshield replacement and certain other repairs, and recommends specific glass.",
+Tesla:"Tesla cameras usually recalibrate themselves during a drive after service, but some repairs call for a service procedure. Check Tesla's guidance for the model.",
+Honda:"Honda and Acura often call for a camera aiming check after a windshield replacement, an alignment or suspension work.",Acura:"Acura and Honda often call for a camera aiming check after a windshield replacement, an alignment or suspension work.",
+Toyota:"Toyota and Lexus often require a camera calibration after windshield replacement and radar calibration after front bumper or radar work.",Lexus:"Lexus and Toyota often require a camera calibration after windshield replacement and radar calibration after front bumper or radar work.",
+Nissan:"Nissan and Infiniti often call for camera and radar calibration after an alignment as well as after glass or bumper work.",Infiniti:"Infiniti and Nissan often call for camera and radar calibration after an alignment as well as after glass or bumper work."}};
+function esc(t){{var d=document.createElement('div');d.textContent=t;return d.innerHTML}}
+function runCheck(e){{e.preventDefault();var mk=document.getElementById('cm').value,yr=document.getElementById('cy').value,o=document.getElementById('ckout');
+var sel=[].slice.call(document.querySelectorAll('#ck input[type=checkbox]:checked')).map(function(x){{return x.value}});
+if(!sel.length){{o.innerHTML='<p class="formmsg err">Check at least one repair.</p>';return false}}
+var y=parseInt(yr,10)||2011,seen={{}},items=[];sel.forEach(function(k){{R[k].forEach(function(r){{if(!seen[r[0]]){{seen[r[0]]=1;items.push(r)}}}})}});
+var lk=y>=2020?'Most '+yr+' vehicles have at least some driver assistance systems, so these calibrations are likely.':(y>=2015?'Many '+yr+' vehicles have driver assistance systems, especially higher trims. Check what this car has.':'Driver assistance systems were less common on '+esc(yr)+' vehicles. If the car has no camera or radar systems, calibration may not be needed.');
+var h='<div class="res"><h3>Likely calibrations for a '+esc(yr)+' '+esc(mk)+'</h3><p>'+lk+'</p><ul>'+items.map(function(r){{return '<li><strong>'+r[0]+'.</strong> '+r[1]+'</li>'}}).join('')+'</ul>';
+if(M[mk])h+='<p><strong>'+esc(mk)+' note:</strong> '+M[mk]+'</p>';
+h+='<p class="note">This is a general guide and may be wrong for a specific car. Confirm with the automaker&#39;s procedure for the VIN.</p><p><a class="btn" href="/book/">Send the VIN and we&#39;ll confirm</a></p></div>';
+o.innerHTML=h;if(window.gtag)gtag('event','calibration_check',{{make:mk,year:yr,repairs:sel.join(',')}});return false}}
+</script>""")
+    page("/calibration-checker/", "Does My Car Need ADAS Calibration? Free Checker", "Free checker: pick your vehicle and the repair to see which ADAS calibrations are usually required after windshield replacement, bumper work, alignment and more.", body, trail=[("Calibration checker", "/calibration-checker/")], extra_schema=[cfaq[1]], priority="0.9")
 
     # ---------- used ADAS equipment (buy / sell)
     ufaq = faq_block([
@@ -600,7 +660,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
          trail=[("Warning lights", "/warning-lights/")], priority="0.6")
     for w in WARNINGS:
         wfaq = faq_block(w["faq"]) if w.get("faq") else ("", None)
-        page(f"/warning-lights/{w['slug']}/", w["title"], w["desc"], wrap(f"<div class='content'><h1>{w.get('h1', w['title'])}</h1><p class='lead'>{w['desc']}</p>{w['body']}{wfaq[0]}<p>Not sure? <a href='/book/'>Send us the VIN</a> and we'll tell you what that vehicle needs.</p>{WARNING_DISCLAIMER}</div>{BOOK_CTA}"),
+        page(f"/warning-lights/{w['slug']}/", w["title"], w["desc"], wrap(f"<div class='content'><h1>{w.get('h1', w['title'])}</h1><p class='lead'>{w['desc']}</p><p class='note'>Updated {nice_date(WARNING_UPDATED)}</p>{w['body']}{wfaq[0]}<p>Not sure? <a href='/book/'>Send us the VIN</a> and we'll tell you what that vehicle needs.</p><p class='note'>Message wording varies by model and year. Confirm with your owner's manual or a technician.</p></div>{BOOK_CTA}"),
              trail=[("Warning lights", "/warning-lights/"), (w["title"], f"/warning-lights/{w['slug']}/")], extra_schema=[wfaq[1]] if wfaq[1] else None, priority="0.8")
 
     # ---------- makes
@@ -631,9 +691,11 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
          trail=[("Guides", "/guides/")], priority="0.7")
     for g in GUIDES:
         fh, fs = faq_block(g["faq"])
-        art = {"@type": "Article", "headline": g["title"], "description": g["desc"], "datePublished": TODAY, "dateModified": TODAY,
+        gpub = GUIDE_UPDATED.get(g["slug"], TODAY) if g["slug"] in ("adas-statistics", "adas-recalls-2026", "tesla-approved-body-shops", "fmvss-127-explained", "ultrasonic-sensors-adas", "dynamic-adas-calibration", "static-adas-calibration", "adas-dtc-codes") else TODAY
+        gmod = GUIDE_UPDATED.get(g["slug"], TODAY)
+        art = {"@type": "Article", "headline": g["title"], "description": g["desc"], "datePublished": gpub, "dateModified": gmod,
                "author": {"@type": "Organization", "name": SITE["name"], "url": U + "/"}, "publisher": {"@id": U + "/#business"}, "mainEntityOfPage": U + f"/guides/{g['slug']}/"}
-        page(f"/guides/{g['slug']}/", g["title"], g["desc"], wrap(f"<div class='content'><h1>{g['title']}</h1><p class='lead'>{g['desc']}</p>{g['body']}{fh}</div>{BOOK_CTA}"),
+        page(f"/guides/{g['slug']}/", g["title"], g["desc"], wrap(f"<div class='content'><h1>{g['title']}</h1><p class='lead'>{g['desc']}</p><p class='note'>Updated {nice_date(gmod)}</p>{g['body']}{fh}</div>{BOOK_CTA}"),
              trail=[("Guides", "/guides/"), (g["title"], f"/guides/{g['slug']}/")], extra_schema=[art, fs], priority="0.7")
 
     # ---------- glass partners

@@ -391,3 +391,16 @@ for _w in WARNINGS:
     if _w["slug"] == "pre-collision-system-malfunction":
         _w["title"], _w["desc"], _w["body"], _w["faq"] = PCS_TITLE, PCS_DESC, PCS_BODY, PCS_FAQ
         _w["h1"] = "Pre-Collision System Malfunction: What It Means and How to Fix It"
+
+# ---- Dec 20b: other warning pages, stats, recalls
+from content_dec20b import LKA, ACC, BSM, STATS_TITLE, STATS_DESC, STATS_BODY, STATS_FAQ, RECALLS_TITLE, RECALLS_DESC, RECALLS_BODY, RECALLS_FAQ
+_WMAP = {"lane-keep-assist-not-working": LKA, "adaptive-cruise-unavailable": ACC, "blind-spot-warning-light": BSM}
+for _w in WARNINGS:
+    if _w["slug"] in _WMAP:
+        _w.update(_WMAP[_w["slug"]])
+GUIDES.append({"slug": "adas-statistics", "title": STATS_TITLE, "kw": "adas statistics", "desc": STATS_DESC, "body": STATS_BODY, "faq": STATS_FAQ})
+GUIDES.append({"slug": "adas-recalls-2026", "title": RECALLS_TITLE, "kw": "adas recalls 2026", "desc": RECALLS_DESC, "body": RECALLS_BODY, "faq": RECALLS_FAQ})
+GUIDE_UPDATED = {"tesla-approved-body-shops": "2026-12-17", "fmvss-127-explained": "2026-12-17", "ultrasonic-sensors-adas": "2026-12-17",
+    "adas-calibration-cost": "2026-12-18", "how-long-does-calibration-take": "2026-12-18", "dynamic-adas-calibration": "2026-12-18",
+    "static-adas-calibration": "2026-12-18", "adas-dtc-codes": "2026-12-18", "adas-statistics": "2026-12-20", "adas-recalls-2026": "2026-12-20"}
+WARNING_UPDATED = "2026-12-20"
