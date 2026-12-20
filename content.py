@@ -384,3 +384,10 @@ for _g in GUIDES:
         _g["title"] = "ADAS Calibration Cost in North Carolina (2027 Price Guide)"
         _g["desc"] = "What ADAS calibration costs in North Carolina in 2027: windshield camera, radar, blind spot and 360 camera prices, Triangle vs Western NC, and when insurance pays."
 GUIDES.extend(NEW_GUIDES)
+
+# ---- Dec 20: PCS page rewrite (location-free, cross-make)
+from content_dec20 import PCS_TITLE, PCS_DESC, PCS_BODY, PCS_FAQ, WARNING_DISCLAIMER
+for _w in WARNINGS:
+    if _w["slug"] == "pre-collision-system-malfunction":
+        _w["title"], _w["desc"], _w["body"], _w["faq"] = PCS_TITLE, PCS_DESC, PCS_BODY, PCS_FAQ
+        _w["h1"] = "Pre-Collision System Malfunction: What It Means and How to Fix It"

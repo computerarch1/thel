@@ -599,8 +599,9 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
          wrap("<h1>ADAS warning lights</h1><p class='lead'>What the message means and what usually fixes it.</p>" + cards([(f"/warning-lights/{w['slug']}/", w["title"], w["desc"]) for w in WARNINGS]) + BOOK_CTA),
          trail=[("Warning lights", "/warning-lights/")], priority="0.6")
     for w in WARNINGS:
-        page(f"/warning-lights/{w['slug']}/", w["title"], w["desc"], wrap(f"<div class='content'><h1>{w['title']}</h1><p class='lead'>{w['desc']}</p>{w['body']}<p>Not sure? <a href='/book/'>Send us the VIN</a> and we'll tell you what that vehicle needs.</p></div>{BOOK_CTA}"),
-             trail=[("Warning lights", "/warning-lights/"), (w["title"], f"/warning-lights/{w['slug']}/")], priority="0.7")
+        wfaq = faq_block(w["faq"]) if w.get("faq") else ("", None)
+        page(f"/warning-lights/{w['slug']}/", w["title"], w["desc"], wrap(f"<div class='content'><h1>{w.get('h1', w['title'])}</h1><p class='lead'>{w['desc']}</p>{w['body']}{wfaq[0]}<p>Not sure? <a href='/book/'>Send us the VIN</a> and we'll tell you what that vehicle needs.</p>{WARNING_DISCLAIMER}</div>{BOOK_CTA}"),
+             trail=[("Warning lights", "/warning-lights/"), (w["title"], f"/warning-lights/{w['slug']}/")], extra_schema=[wfaq[1]] if wfaq[1] else None, priority="0.8")
 
     # ---------- makes
     page("/makes/", "ADAS Calibration by Make", "ADAS calibration for Toyota, Honda, Subaru, Tesla, Ford, Hyundai and Kia vehicles in the Triangle.",
