@@ -4,6 +4,90 @@ Write facts in our own words; every fact must trace to a listed source."""
 
 NEWS = [
     {
+        "slug": "adas-recalls-week-of-december-21-2026",
+        "kind": "Recall roundup",
+        "date": "2026-12-21",
+        "title": "ADAS Recalls, Week of December 21, 2026: A Bumper Guard That Blocks the Radar",
+        "seo_title": "ADAS Recalls: Week of December 21, 2026",
+        "desc": "One new ADAS recall since our last roundup: Altec utility trucks with a bumper guard that blocks the Bendix radar. Plus what to know about other new recalls.",
+        "body": """
+<p>It was a quiet stretch for driver assistance recalls. In the new NHTSA campaigns we checked since our last roundup, one involves a forward radar. It's small, but the cause is one any shop that fits bumpers or guards should know about. Newer filings can take a few days to show up, so check any vehicle by VIN at <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">nhtsa.gov/recalls</a>.</p>
+
+<h2>Altec utility trucks: bumper guard blocks the Bendix radar</h2>
+<p><strong>NHTSA 26V812</strong> covers 38 model year 2026 Altec units: 29 digger derricks and 9 aerial devices, built between January 1 and October 1, 2026. The recall report is dated December 11.</p>
+<p>Altec fitted an aftermarket front bumper with a guard to protect the radar. The guard was designed around an earlier Bendix radar. Bendix later gave the radar a wider field of view, and the guard now sits in it. Altec says it didn't know about the change.</p>
+<p>With the radar blocked, active braking and active cruise control may not work as designed, and the driver gets no warning. The problem came to light after a fleet customer reported phantom activations and Bendix passed its findings to Altec in September. No crashes or injuries are reported.</p>
+<p><strong>The fix:</strong> owners check for a Bendix radar with the guard installed. If both are there, Altec sends a replacement guard kit or does the work at an Altec service center, free of charge. Owner letters are planned for February 5, 2027.</p>
+<p>This is Altec's second radar recall in our coverage this year. The first, <strong>NHTSA 26V541</strong>, covered 55 units whose radar was moved during bumper installation and never recalibrated. See our <a href="/news/adas-camera-radar-recalls-december-2026/">earlier December roundup</a>.</p>
+
+<h2>Not ADAS recalls, but worth knowing at check-in</h2>
+<ul>
+<li><strong>2025 Ram 1500 (NHTSA 26V807):</strong> 24,919 trucks. Part of the electronic brake booster can break, which can disable electronic stability control. The remedy is still being developed.</li>
+<li><strong>2025 Ford Super Duty (NHTSA 26V815):</strong> 1,772 trucks. The high-mounted center brake light can fail. The lamp assembly also holds a cargo bed camera, but the camera isn't the defect. Dealers inspect and replace the light for free.</li>
+</ul>
+
+<h2>What shops should do</h2>
+<ul>
+<li>Before fitting a bumper, guard, winch or grille on a vehicle with front radar, confirm the part is approved for that exact radar version. A part that cleared last year's radar may not clear this year's.</li>
+<li>Don't wait for a warning light. The Altec report says a blocked radar gives the driver no alert.</li>
+<li>If a customer reports phantom braking, look at what's mounted in front of the radar, and at the radar's mounting, before anything else.</li>
+<li>If the radar or its mount has been moved, follow the manufacturer's calibration procedure and keep the report with the repair order.</li>
+</ul>
+<p>Need a radar or camera calibration after a repair? <a href="/book/">Send us the VIN</a>.</p>
+""",
+        "sources": [
+            ("The BRAKE Report: Altec Recalls 38 Utility Trucks as Bumper Guard Blocks Bendix Radar", "https://thebrakereport.com/altec-recall-bumper-guard-blocks-bendix-radar/"),
+            ("U.S. DOT open data: NHTSA recalls dataset", "https://data.transportation.gov/api/v3/views/6axg-epim/export.csv?accessType=DOWNLOAD"),
+            ("The BRAKE Report: Altec Bendix Braking Recall Covers 55 Units", "https://thebrakereport.com/altec-bendix-braking-recall-26v541/"),
+            ("Vehicle Service Pros: NHTSA Recalls Dec. 14-18, 2026", "https://www.vehicleservicepros.com/industry-news/service-repair/article/55426134/national-highway-traffic-safety-administration-nhtsa-nhtsa-recalls-dec-1418-2026-ford-mazda-and-ram"),
+        ],
+    },
+    {
+        "slug": "nhtsa-workshop-aftermarket-modifications-adas",
+        "kind": "Regulation",
+        "date": "2026-12-21",
+        "title": "NHTSA Takes a Hard Look at Lift Kits, Bumpers and ADAS",
+        "seo_title": "NHTSA Workshop: Lift Kits, Bumpers and ADAS",
+        "desc": "NHTSA held a public workshop on how lifts, bumpers, grilles and other modifications affect driver assistance sensors. What it means for shops.",
+        "body": """
+<p>On December 10, 2026, NHTSA held a public workshop in Washington on what happens to driver assistance systems when a vehicle is modified. No new rule came out of it, but it shows where the agency is looking, and it's a useful reminder for any shop that works on lifted or customized vehicles.</p>
+
+<h2>What NHTSA said</h2>
+<p>NHTSA Administrator Jonathan Morrison said these systems are tuned to the vehicle as it leaves the factory. Changes to ride height, suspension, bumper shape or body panels can change where a sensor points or what it sees. He gave two examples:</p>
+<ul>
+<li>A two-inch lift could shift a radar's vertical view enough that pedestrian automatic emergency braking might miss a small child in front of the vehicle.</li>
+<li>A custom grille can get in the way of a sensor's signal.</li>
+</ul>
+<p>He also said the goal isn't to limit customization.</p>
+
+<h2>What the calibration industry said</h2>
+<p>Stew Peregrine, who leads ADAS in North America for equipment maker Autel, told the workshop that lifts, lowering kits and oversized tires change a vehicle's height, pitch and roll, which changes radar and camera angles. Bumpers, winches, wraps and tint can also affect what sensors pick up. He recommended physically measuring sensor angles before almost every calibration, and every time on a modified vehicle. He also said shops carry the liability today.</p>
+<p>Peter Brown of the Auto Glass Safety Council told glassBYTEs his main worry is that vehicle technology is moving faster than the workforce trained to service it.</p>
+
+<h2>What it didn't cover</h2>
+<p>Calibration after a crash or a routine repair, like a windshield or bumper replacement, was outside the scope. NHTSA plans a separate event on vehicle, maintenance and repair affordability in early 2027.</p>
+
+<h2>How to comment</h2>
+<p>The docket is NHTSA-2026-1882 at regulations.gov. The published deadlines don't match: Morrison's remarks say January 27, while the October Federal Register notice says April 19, 2027. If you plan to comment, use the earlier date to be safe.</p>
+
+<h2>What shops should do</h2>
+<ul>
+<li>Note lifts, lowering kits, tire size changes, aftermarket bumpers, winches and grilles at check-in, with photos.</li>
+<li>Ask the customer whether anything was calibrated after the modification.</li>
+<li>Check the automaker's procedure for ride height and sensor angle limits. If the vehicle is outside them, tell the customer in writing before any calibration.</li>
+<li>Keep the measurements with the calibration report.</li>
+</ul>
+<p>Related: <a href="/services/radar-calibration/">front radar calibration</a> and this week's <a href="/news/adas-recalls-week-of-december-21-2026/">recall over a bumper guard that blocks the radar</a>. Have a vehicle that needs calibrating? <a href="/book/">Send us the VIN</a>.</p>
+""",
+        "sources": [
+            ("NHTSA: Aftermarket Modifications and ADAS Performance Workshop Brief Opening Remarks", "https://www.nhtsa.gov/speeches-presentations/aftermarket-modifications-and-adas-performance-workshop-brief-opening"),
+            ("NHTSA: ADAS Workshop on Aftermarket Modifications and ADAS Performance", "https://www.nhtsa.gov/events/adas-workshop-aftermarket-modifications-and-adas-performance"),
+            ("Federal Register, Oct. 29, 2026: NHTSA Workshop on Aftermarket Modifications and ADAS Performance", "https://www.federalregister.gov/documents/2026/10/29/2026-22067/nhtsa-workshop-on-aftermarket-modifications-and-adas-performance"),
+            ("Vehicle Service Pros: Autel Senior Director of ADAS addresses calibration challenges at NHTSA ADAS Workshop", "https://www.vehicleservicepros.com/industry-news/news/55425275/autel-autel-senior-director-of-adas-addresses-calibration-challenges-at-nhtsa-adas-workshop"),
+            ("glassBYTEs: AGSC Participates in NHTSA ADAS Workshop", "https://glassbytes.com/2026/12/agsc-participates-in-nhtsa-adas-workshop/"),
+        ],
+    },
+    {
         "slug": "adas-camera-radar-recalls-december-2026",
         "kind": "Recall roundup",
         "date": "2026-12-14",
