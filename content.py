@@ -404,3 +404,9 @@ GUIDE_UPDATED = {"tesla-approved-body-shops": "2026-12-17", "fmvss-127-explained
     "adas-calibration-cost": "2026-12-18", "how-long-does-calibration-take": "2026-12-18", "dynamic-adas-calibration": "2026-12-18",
     "static-adas-calibration": "2026-12-18", "adas-dtc-codes": "2026-12-18", "adas-statistics": "2026-12-20", "adas-recalls-2026": "2026-12-20"}
 WARNING_UPDATED = "2026-12-20"
+
+# ---- Dec 21: internal links to static/dynamic guides
+for _g in GUIDES:
+    if _g["slug"] == "static-vs-dynamic-calibration":
+        _g["body"] = _g["body"].replace("<h2>Dynamic calibration</h2>", '<p>More detail: <a href="/guides/static-adas-calibration/">static ADAS calibration: targets, setup, cost and time</a>.</p>\n<h2>Dynamic calibration</h2>', 1)
+        _g["body"] = _g["body"].replace("<h2>Both</h2>", '<p>More detail: <a href="/guides/dynamic-adas-calibration/">dynamic ADAS calibration: how it works, cost and time</a>.</p>\n<h2>Both</h2>', 1)

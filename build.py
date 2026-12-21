@@ -578,6 +578,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
 <h2>Why it needs calibrating</h2><p>{s['why']}</p>
 <h2>When it's required</h2><ul>{trig}</ul>
 <h2>How it's done</h2><p>{s['method']}</p>
+<p>Depending on the vehicle, this is a <a href="/guides/static-adas-calibration/">static calibration</a> with targets, a <a href="/guides/dynamic-adas-calibration/">dynamic calibration</a> on the road, or both.</p>
 {s.get('extra','')}
 <h2>What you get</h2>{DOCS_LIST}
 <h2>Where we do it</h2><p>At your shop in the Triangle ({", ".join(SITE['area'][:-1])} and {SITE['area'][-1]}) and in <a href="/western-nc/">Asheville and Western NC</a>.</p></div>
@@ -639,6 +640,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
 <h2>ADAS calibration price in {c['name']}</h2>
 <table class="shops"><thead><tr><th>Job</th><th>Typical cost</th></tr></thead><tbody>{''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in CITY_PRICE_ROWS)}</tbody></table>
 <p class="note">{PRICE_NOTE} {'Western NC prices often sit toward the top of the range because there are fewer local calibrators.' if wnc else ''} See the full <a href="/guides/adas-calibration-cost/">2027 cost guide</a>.</p>
+<p>Need it done at your shop? See <a href="/mobile-adas-calibration/">mobile ADAS calibration</a>, or check which calibrations a repair needs with the <a href="/calibration-checker/">calibration checker</a>.</p>
 {shop_link}{city_faq[0]}</div>{BOOK_CTA}""")
         ls = {"@type": "Service", "name": f"ADAS calibration in {c['name']}, NC", "provider": {"@id": U + "/#business"},
               "areaServed": {"@type": "City", "name": f"{c['name']}, NC"}}
