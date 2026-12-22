@@ -154,7 +154,7 @@ def page(path, title, desc, body, trail=None, extra_schema=None, priority="0.6",
 <div><a class="brand" href="/" style="margin-bottom:8px">{LOGO}<span>ADAS Echo</span></a><p>Mobile ADAS calibration for body shops in the Triangle and Western NC.</p><a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
 <div><h4>Services</h4>{''.join(f'<a href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</div>
 <div><h4>Areas</h4>{''.join(f'<a href="/{c["slug"]}/">ADAS calibration {c["name"]}</a>' for c in CITIES)}<a href="/western-nc/">Asheville and Western NC</a></div>
-<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/calibration-checker/">Calibration checker</a><a href="/guides/adas-statistics/">ADAS statistics</a><a href="/mobile-adas-calibration/">Mobile ADAS calibration</a><a href="/used-adas-equipment/">Used ADAS equipment</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/calibration-checker/">Calibration checker</a><a href="/guides/adas-statistics/">ADAS statistics</a><a href="/mobile-adas-calibration/">Mobile ADAS calibration</a><a href="/used-adas-equipment/">Used ADAS equipment</a><a href="/sell-adas-equipment/">Sell ADAS equipment</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a></div>
 </div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. ADAS Echo is an independent calibration provider and is not affiliated with, authorized by or endorsed by any vehicle manufacturer. Vehicle, system and company names are trademarks of their respective owners and are used only to describe the vehicles and systems we work on. ADAS Echo may receive a referral fee from calibration partners when we connect you with them. It doesn't change what you pay. Information on this site is general and may contain mistakes or be out of date. Always confirm with your owner's manual, the automaker or a qualified technician. ADAS Echo isn't responsible for errors or for decisions made based on this site.</div></footer>
 </body></html>"""
     d = os.path.join(OUT, path.strip("/"))
@@ -392,7 +392,7 @@ o.innerHTML=h;if(window.gtag)gtag('event','calibration_check',{{make:mk,year:yr,
         ("Does ADAS Echo inspect or guarantee the equipment?", "No. Equipment is sold as-is by its owner. Buyers should check the condition of the frame and targets and confirm with the manufacturer that the software and registration can be transferred before paying."),
         ("Can ADAS calibration software be transferred to a new owner?", "It depends on the brand and model. Tablets and software are often registered to the original owner or tied to a specific frame, so the seller and buyer should confirm the transfer with the manufacturer or dealer first."),
         ("What should I look for in a used ADAS calibration system?", "A complete set of targets from the same brand, a straight frame, working lasers, a tablet with active software, and records of when it was bought. Mixing brands can cause calibration errors."),
-        ("Is there a fee?", "There's no cost to tell us what you're looking for. Sellers get the details of any fee before a listing goes up."),
+        ("Is there a fee?", "Buyers pay nothing. Sellers pay a finder's fee only if the equipment sells to a buyer we introduced, and we confirm the fee in writing before anything is shared."),
     ])
     def uf(i, label, req=False, typ="text", ac=""):
         r = ' required' if req else ''
@@ -403,10 +403,12 @@ o.innerHTML=h;if(window.gtag)gtag('event','calibration_check',{{make:mk,year:yr,
         return f'<div><label for="{i}">{label}</label><select id="{i}">{"".join(f"<option>{o}</option>" for o in opts)}</select></div>'
     body = wrap(f"""<div class="content"><h1>Used ADAS Calibration Equipment: Buy or Sell</h1>
 <p class="lead">Selling a calibration frame, targets or an ADAS scan tool you no longer use? Looking for a used system to start calibrating without paying full price? Tell us what you have or what you need, and we'll connect you with a match.</p>
+<p><a class="btn" href="/sell-adas-equipment/">Sell your equipment</a> <a class="btn" href="/used-adas-equipment/prices/">See used prices</a></p>
 <h2>How it works</h2>
 <ol><li><strong>Sellers</strong> send the brand, model, what's included and an asking price. We list it without your contact details.</li>
 <li><strong>Buyers</strong> tell us what they're looking for, their budget and whether they need a mobile or in-shop system.</li>
-<li>When there's a match, we introduce you by email. You agree on price, payment and shipping directly.</li></ol>
+<li>When there's a match, we introduce you by email. You agree on price, payment and shipping directly.</li>
+<li>Buyers pay nothing. Sellers pay a finder's fee only if it sells, confirmed in writing before listing.</li></ol>
 <p class="note">Equipment is sold as-is by its owner. ADAS Echo doesn't inspect, own or warrant listed equipment and doesn't handle payment. Confirm with the manufacturer that software and registration can be transferred before you buy.</p>
 <h2>Current listings</h2>
 <p>New listings are added as sellers send them. Tell us what you're looking for below and we'll let you know when something matches.</p>
@@ -459,6 +461,107 @@ if(window.gtag)gtag('event','generate_lead',{{method:k=='s'?'used_sell_form':'us
 .catch(function(){{b.disabled=false;b.textContent=bt;m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
 </script>""")
     page("/used-adas-equipment/", "Used ADAS Calibration Equipment for Sale: Buy or Sell", "Buy or sell used ADAS calibration equipment: mobile kits, calibration frames, targets and scan tools. Tell us what you have or need and we'll connect you with a match.", body, trail=[("Used ADAS equipment", "/used-adas-equipment/")], extra_schema=[ufaq[1]], priority="0.8")
+
+    # ---------- broker: shared seller form + script
+    sell_form = f"""<form class="book" id="usf" onsubmit="return sendUsed(event,'s')" novalidate>
+<h2>Tell us what you're selling</h2>
+<p class="note"><span class="req">*</span> Required. Photos can be emailed to <a href="mailto:{SITE['email']}">{SITE['email']}</a> after you send this.</p>
+<div class="row">{uf('sn','Your name',True,ac='name')}{uf('sc','Shop or company',ac='organization')}</div>
+<div class="row">{uf('sp','Phone',True,'tel','tel')}{uf('se','Email',True,'email','email')}</div>
+<div class="row">{uf('sm','Brand and model',True)}{uf('sy','Year purchased')}</div>
+<div><label for="si">What's included (frame, targets, tablet, lasers)</label><textarea id="si" rows="3"></textarea></div>
+<div class="row">{usel('scd','Condition',['Like new','Good','Fair','Needs work'])}{usel('ssw','Software transferable?',['Not sure','Yes','No'])}</div>
+<div class="row">{uf('sa','Asking price')}{uf('sl','City and state',True)}</div>
+<input type="text" id="shp" style="display:none" tabindex="-1" autocomplete="off">
+<div><button class="btn" id="ssb" type="submit">Send equipment details</button></div>
+<p class="formmsg" id="sfm" role="status" aria-live="polite"></p>
+</form>"""
+    used_js = f"""<script>
+function sendUsed(e,k){{e.preventDefault();var f=document.getElementById(k=='s'?'usf':'ubf'),m=document.getElementById(k+'fm'),b=document.getElementById(k+'sb');
+var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){{return !x.checkValidity()}});
+f.querySelectorAll('.invalid').forEach(function(x){{x.classList.remove('invalid')}});
+if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in the required fields with a valid email.';return false}}
+var g=function(i){{return document.getElementById(i).value}},d;
+d={{type:'SELLING',name:g('sn'),company:g('sc'),phone:g('sp'),email:g('se'),equipment:g('sm'),year:g('sy'),included:g('si'),condition:g('scd'),software_transferable:g('ssw'),asking:g('sa'),location:g('sl'),_honey:g('shp'),_subject:'Used equipment - SELLING '+g('sm')+' ('+g('sl')+')'}};
+d._replyto=d.email;d._template='table';d._captcha='false';
+b.disabled=true;var bt=b.textContent;b.textContent='Sending...';m.className='formmsg';m.textContent='';
+fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
+.then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
+if(window.gtag)gtag('event','generate_lead',{{method:'used_sell_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, it\\'s in. We will reply within one business day.'}})
+.catch(function(){{b.disabled=false;b.textContent=bt;m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
+</script>"""
+
+    # ---------- sell your ADAS equipment
+    sfaq = faq_block([
+        ("How do I sell used ADAS calibration equipment?", "Send the brand, model, what's included, condition and an asking price with the form, then email photos. We share the details with buyers who are looking for that kind of system and introduce you by email when there's a match."),
+        ("What does it cost to sell through ADAS Echo?", "Nothing to list. Sellers pay a finder's fee only if the equipment sells to a buyer we introduced. We confirm the fee in writing before anything is shared with buyers."),
+        ("Why not just sell it on eBay?", "You can. eBay charges most sellers 13.6% of the sale up to $7,500 in this category, and you handle the listing, questions and buyer screening yourself. We do the matching and you only pay if it sells."),
+        ("Who pays for shipping or freight?", "The buyer and seller agree on that. Frames and target boards are bulky, so many sales are local pickups or freight on a pallet."),
+        ("Can I sell a tablet whose software subscription has expired?", "Usually yes, but it's worth less. Tell us the software status, and confirm with the manufacturer whether the registration can be transferred to the new owner."),
+        ("Do you buy equipment yourselves?", "No. ADAS Echo connects sellers and buyers. We don't buy, hold or ship equipment, and we don't handle payment."),
+    ])
+    body = wrap(f"""<div class="content"><h1>Sell Your Used ADAS Calibration Equipment</h1>
+<p class="lead">Upgrading, closing a bay or sitting on a mobile kit you don't use? Tell us what you have. We match it with shops and technicians looking for used ADAS equipment, and you only pay a finder's fee if it sells.</p>
+<h2>How it works</h2>
+<ol><li><strong>Send the details</strong> with the form below, then email a few photos.</li>
+<li><strong>We confirm the finder's fee in writing</strong> before your equipment is shared with anyone. No fee unless it sells.</li>
+<li><strong>We share it with matching buyers</strong> without your contact details.</li>
+<li><strong>When a buyer is interested, we introduce you by email.</strong> You agree on price, payment and pickup or freight directly.</li></ol>
+<h2>What buyers are looking for</h2>
+<ul><li><strong>Mobile kits:</strong> folding frames with forward camera targets and lasers that fit in an SUV.</li>
+<li><strong>Complete in-shop frames</strong> with camera, radar, blind spot and 360 camera targets.</li>
+<li><strong>Target sets</strong> that match the brand of the buyer's frame.</li>
+<li><strong>ADAS scan tablets</strong>, especially with active software.</li></ul>
+<h2>How to get the best price</h2>
+<ul><li><strong>Photograph everything:</strong> the frame, each target, the tablet's software and subscription screen, lasers and cases.</li>
+<li><strong>List serial numbers</strong> and the original purchase date. Keep the receipt handy.</li>
+<li><strong>Check the software:</strong> ask the manufacturer or dealer whether the registration can transfer to a new owner. A transferable, active subscription adds a lot of value.</li>
+<li><strong>Sell it complete:</strong> full target sets from one brand are worth more than mixed or partial sets.</li>
+<li><strong>Be honest about condition:</strong> a bent frame, faded targets or weak lasers will come out when the buyer inspects it.</li></ul>
+<p>Not sure what it's worth? See <a href="/used-adas-equipment/prices/">used ADAS equipment prices</a>. Looking to buy instead? Go to <a href="/used-adas-equipment/">used ADAS equipment for sale</a>.</p>
+<p class="note">ADAS Echo connects sellers and buyers. We don't inspect, own, warrant or ship equipment and don't handle payment. Equipment is sold as-is by its owner.</p></div>
+{sell_form}
+{sfaq[0]}
+{used_js}""")
+    page("/sell-adas-equipment/", "Sell Used ADAS Calibration Equipment", "Sell your used ADAS calibration frame, targets, mobile kit or scan tablet. We match it with shops and techs who are buying, and you only pay a finder's fee if it sells.", body, trail=[("Used ADAS equipment", "/used-adas-equipment/"), ("Sell your equipment", "/sell-adas-equipment/")], extra_schema=[sfaq[1]], priority="0.8")
+
+    # ---------- used ADAS equipment price guide
+    pfaq = faq_block([
+        ("How much is a used Autel MA600 worth?", "In eBay sold listings over roughly the last 90 days, used Autel MA600 frames sold for a median of about $2,199, with most complete kits between about $2,200 and $3,300. Partial kits and accessories sold for less."),
+        ("Do big ADAS calibration systems sell used?", "Not often online. We found no sales of Tru-Point, Hunter or Autel IA800 systems in recent eBay sold listings, even though several were listed for $10,000 to more than $24,000. These usually sell through dealers or direct to shops that can see them in person."),
+        ("Does software status affect the price?", "Yes. A tablet with an active, transferable subscription is worth more. A year of updates for an Autel MaxiSys Ultra runs about $869 from resellers, so buyers factor that in."),
+        ("Where does this data come from?", "We reviewed completed eBay sales of ADAS equipment priced at $300 or more over roughly the last 90 days, as of December 22, 2026. Prices include some bundles and partial kits, so treat them as a rough guide."),
+    ])
+    rows = [("Autel MaxiSys Ultra scan tablets", "101", "about $3,800", "$690 to $9,999", "Wide range: bundles, models and software status vary."),
+            ("Autel MA600 portable frame", "8", "about $2,199", "$385 to $3,299", "Complete kits mostly $2,200 to $3,300."),
+            ("Autel ADAS calibration frames (all models)", "21", "about $1,000", "$380 to $5,000", "Includes partial frames and accessories."),
+            ("ADAS calibration target sets", "16", "about $750", "$320 to $3,150", "Brand-matched complete sets sell higher."),
+            ("Launch X-431 ADAS equipment", "8", "about $676", "$300 to $1,500", "Mostly tools and partial kits."),
+            ("Full systems: John Bean Tru-Point, Hunter, Autel IA800", "0", "no recent sales", "listed $10,000 to $24,149", "Listed but not selling online.")]
+    tbl = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>" for a, b, c, d, e in rows)
+    body = wrap(f"""<div class="content"><h1>Used ADAS Equipment Prices (2026)</h1>
+<p class="lead">What used ADAS calibration frames, target sets and scan tablets sell for, based on completed eBay sales over roughly the last 90 days as of December 22, 2026.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Equipment</th><th>Sold</th><th>Median sold price</th><th>Range</th><th>Notes</th></tr></thead><tbody>{tbl}</tbody></table></div>
+<p class="note">Rough guide only. Based on eBay sold listings priced at $300 or more. Listings mix complete kits, partial kits and bundles, and prices change. Asking prices on live listings are often much higher than what sells.</p>
+<h2>What we noticed</h2>
+<ul><li><strong>Portable kits and tablets sell steadily.</strong> Mobile techs and small shops buy them online.</li>
+<li><strong>Full in-shop systems don't sell online.</strong> Several were listed for $10,000 to $24,149 with no recent sales. Buyers of big systems usually want to see them, and often want training and support.</li>
+<li><strong>Asking prices run high.</strong> For frames and targets, typical asking prices were well above what sold.</li></ul>
+<h2>What affects the price</h2>
+<ul><li><strong>Software:</strong> an active, transferable subscription adds value. A year of updates for an Autel MaxiSys Ultra costs about $869 from resellers.</li>
+<li><strong>Completeness:</strong> full, brand-matched target sets are worth more than partial or mixed sets.</li>
+<li><strong>Condition:</strong> straight frames, clean targets and working lasers.</li>
+<li><strong>Freight:</strong> frames and boards are bulky, so local buyers can pay more and still save.</li>
+<li><strong>Selling costs:</strong> eBay charges most sellers 13.6% of the sale up to $7,500 in this category.</li></ul>
+<h2>Buy or sell</h2>
+<p><a class="btn" href="/sell-adas-equipment/">Sell your equipment</a> <a class="btn" href="/used-adas-equipment/">Find used equipment</a></p>
+<p>New to calibration equipment? See <a href="/guides/static-adas-calibration/">static calibration</a> and <a href="/guides/dynamic-adas-calibration/">dynamic calibration</a>.</p>
+<h2>Sources</h2>
+<ul><li>eBay completed and sold listings for ADAS calibration equipment, reviewed December 22, 2026</li>
+<li><a href="https://litcommerce.com/blog/total-ebay-fees-for-selling/" rel="nofollow">LitCommerce, eBay fees for selling (2026)</a></li>
+<li><a href="https://www.ebay.com/str/jbtools2023" rel="nofollow">Autel update subscription pricing from an eBay reseller</a></li></ul></div>
+{pfaq[0]}""")
+    page("/used-adas-equipment/prices/", "Used ADAS Equipment Prices (2026): Frames, Targets and Scan Tools", "What used ADAS calibration equipment sells for: Autel MA600 frames, target sets, MaxiSys Ultra tablets and full systems, from recent eBay sold listings.", body, trail=[("Used ADAS equipment", "/used-adas-equipment/"), ("Prices", "/used-adas-equipment/prices/")], extra_schema=[pfaq[1]], priority="0.7")
 
     # ---------- partner technicians
     body = wrap(f"""<div class="content"><h1>Become an ADAS Echo partner technician</h1>
