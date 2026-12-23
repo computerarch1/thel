@@ -218,7 +218,7 @@ NEWS = [
 <ul><li>Small chips can often be repaired before they spread, which keeps the original glass and the camera untouched.</li><li>If the windshield needs replacing, ask whether the shop will calibrate the camera afterward and give you the report.</li><li>Watch for warnings after replacement, like lane keep assist unavailable or a camera fault. That's usually a sign the camera needs calibrating.</li></ul>
 
 <h2>For glass and body shops in Western NC</h2>
-<p>Winter is the busiest stretch for glass work in the mountains. If you're installing windshields in Asheville, Arden, Hendersonville, Waynesville or nearby, we calibrate at your shop so the car doesn't have to go to a dealer. See <a href="/glass-partners/">glass shop partners</a> or <a href="/western-nc/">our Western NC service area</a>.</p>
+<p>Winter is the busiest stretch for glass work in the mountains. If you're installing windshields in Asheville, Arden, Hendersonville, Waynesville or nearby, a mobile calibration technician can calibrate at your shop so the car doesn't have to go to a dealer. See <a href="/glass-partners/">glass shop partners</a> or <a href="/western-nc/">our Western NC service area</a>.</p>
 """,
         "sources": [
             ("NCDOT: Treating roads (brine, salt and sand)", "https://www.ncdot.gov/travel-maps/traffic-travel/severe-weather/Pages/treating-roads.aspx"),

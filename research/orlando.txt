@@ -1,0 +1,19 @@
+[adas]
+ADAS PLUS|4.9|65|Auto repair shop|806 W Verona St Ste 3, Kissimmee
+ADAS Mobile Calibrations|5.0|32|Mobile (service area)|
+U.S. Mobile Calibrations|4.8|21|Mobile (service area)|
+[glass]
+Orange Blossom Auto Glass Kissimmee|4.8|1173|Auto glass shop|7802 W Irlo Bronson Memorial Hwy
+Best Price Auto Glass & Windshield Replacement|4.9|673|Auto glass shop|301 W Grant St
+Orange Blossom Auto Glass|4.9|620|Auto glass shop|2431 Aloma Ave Ste 128
+Same Day Windshields|4.8|565|Auto glass shop|924 N Magnolia Ave #216
+Xclusive Level Auto Glass|5.0|547|Auto glass shop|2775 Old Dixie Hwy Ste I
+[body]
+USA Auto Collision|4.9|769|Auto body shop|9423 S Orange Ave
+Millenia Auto Body|4.8|699|Auto body shop|3400 Rio Vista Ave
+Windermere Collision Center|4.7|658|Auto body shop|933 Carter Rd
+db Orlando Collision - East|4.9|607|Auto body shop|2591 N Forsyth Rd Unit D
+Caliber Collision|4.7|583|Auto body shop|1098 Rainer Dr
+Ultimate Auto Collision Center|5.0|491|Auto body shop|7121 Gardner St
+Main Street Collision|4.9|463|Auto body shop|990 E Plant St
+Sergio's Auto Body Shop|4.9|443|Auto body shop|1220 W Church St

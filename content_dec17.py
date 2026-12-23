@@ -22,7 +22,7 @@ TOYOTA_EXTRA = """
 <li><strong>TSS 2.0 and 2.5 / 2.5+ (about 2019 to 2023):</strong> adds Lane Tracing Assist, low-light pedestrian and cyclist detection, and Road Sign Assist on many models.</li>
 <li><strong>TSS 3.0 (2023 and newer models):</strong> wider-view camera and radar, Proactive Driving Assist and more intersection support. Some features receive software updates over time.</li>
 </ul>
-<p>The version matters because target setups and procedures differ. We confirm it by VIN before the job.</p>
+<p>The version matters because target setups and procedures differ. The technician confirms it by VIN before the job.</p>
 
 <h2>"Pre-Collision System Malfunction" or "PCS Unavailable"</h2>
 <p>Toyota shows two different kinds of messages, and they mean different things:</p>

@@ -1,0 +1,20 @@
+[adas]
+Required Recalibration Services|5.0|240|Mobile (service area)|
+High Quality Auto Glass & ADAS Calibration|5.0|162|Mobile (service area)|
+U.S. Mobile Calibrations|4.8|21|Mobile (service area)|
+ADAS & GO Tampa|5.0|3|Auto repair shop|5101 N Howard Ave Unit 21
+ADAS & GO Brandon|5.0|3|Auto repair shop|7304 Causeway Blvd #3
+[glass]
+Same Day Windshield|4.7|2685|Auto glass shop|701 N Westshore Blvd
+Glass Doctor of Tampa Bay|4.8|2178|Auto glass shop|8309 N Thatcher Ave
+Mr. Auto Glass|4.9|1513|Auto glass shop|640 Brooker Creek Blvd Ste 420
+New World Auto Glass|4.8|817|Auto glass shop|6012 E Hillsborough Ave
+Mike's Auto Glass - South Tampa|4.9|611|Auto glass shop|4901 N Armenia Ave Ste 2
+[body]
+Caliber Collision|4.7|1425|Auto body shop|1121 US-301
+Crash Champions Collision Repair Pinellas Park|4.6|770|Auto body shop|7750 Park Blvd
+Ferman Collision Center - Clearwater|4.7|604|Auto body shop|24825 US Hwy 19 N Suite C
+IMPEX G.A.E., LTD.|4.9|567|Auto body shop|4303 W Osborne Ave
+T&K Auto Collision|5.0|563|Auto body shop|2823 Overpass Rd
+Crash Champions Collision Repair Range Road|4.6|545|Auto body shop|2084 Range Rd
+All Makes Collision Center|4.8|518|Auto repair shop|9101 N Nebraska Ave

@@ -1,0 +1,19 @@
+[adas]
+Rayo's Airbags, ADAS Calibration & Alignment Services|5.0|77|Wheel alignment service|13211 Dessau Rd #14B
+ADAS Now|5.0|7|Auto body shop|805 Capitol Ct
+ADAS Calibration Solutions, LLC|5.0|5|Car repair and maintenance service|9701 Brown Ln Ste C-302
+[glass]
+Auto Glass Solutions Inc|4.8|659|Auto glass shop|9705 Burnet Rd #309
+Tovar Auto Glass, LLC|4.9|508|Auto glass shop|1503 Three Points Rd
+Low Price Auto Glass North Lamar|4.8|403|Auto glass repair service|10720 N Lamar Blvd Ste A
+JRD Windshield Repair & Replacement|4.9|386|Auto glass shop|8906 Wall St #508
+Austin Windshields|5.0|385|Auto glass shop|15203 Sophie Dr
+[body]
+Image Auto Body|4.9|539|Auto body shop|407 FM 685
+Caliber Collision|4.5|536|Auto body shop|601 E Ben White Blvd
+ProTech Body Shop|4.8|399|Auto body shop|817 Wagon Trail
+Jeff's Auto Body Repair, Inc.|4.8|382|Auto body shop|6614 N Lamar Blvd
+Super B Paint and Body|4.7|351|Auto body shop|8821 N Lamar Blvd
+Autocraft Bodywerks|4.8|320|Auto body shop|5411 Wasson Rd
+Eddie's Auto Body Shop Paint & Detail|4.9|311|Auto body shop|16417 FM 1325
+Nova Body Shop|4.9|228|Auto body shop|8415 N Lamar Blvd

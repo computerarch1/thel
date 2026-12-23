@@ -1,0 +1,29 @@
+[adas]
+U.S. Mobile Calibrations|4.4|7||
+Auto Glass Experts|4.9|778|Auto glass shop|15503 N Old Statesville Rd
+Mobile Auto Solutions|4.6|71|Auto repair shop|2600 S 25th Ave # T
+Mobil Adas|5.0|9|Auto market|1424 Berryhill Rd|PERM CLOSED
+Cross Precision Measurement|4.6|10|Laboratory|9625 Southern Pine Blvd J
+ADAS-Pro Calibration Solutions|5.0|12|Diagnostic center|861 Falling Creek Rd
+[glass]
+Glass Doctor of Charlotte|4.9|5001|Glass repair service|608 Matthews-Mint Hl Rd Ste B
+Auto Glass Experts|4.9|778|Auto glass shop|15503 N Old Statesville Rd
+Mikes Auto Glass Charlotte|4.7|368|Auto glass shop|1520 Pacific St
+Aris Auto Glass|5.0|282|Auto glass repair service|3871 Rosewood Dr
+All Action Auto Glass|5.0|275|Auto glass shop|113-5 Branch St
+Mobile Pro Auto Glass Inc|4.7|268|Auto glass shop|8425 Old Statesville Rd #19
+Optic-Kleer Auto Glass|5.0|241|Auto glass repair service|10810 Southern Loop Blvd Unit 6
+Glass America|4.8|200|Auto glass shop|112 S Tryon St
+BCM Auto Glass|5.0|145|Auto glass repair service|5241 Auburndale Rd
+[body]
+Hendrick Collision Center of Concord|4.6|2123|Auto body shop|7300 Weddington Rd
+Hendrick Collision Center South|4.9|1326|Auto body shop|8901 South Blvd
+McClure Collision Center|4.9|925|Auto body shop|6400 South Blvd
+Body Works Plus|4.8|814|Auto body shop|216 W 24th St
+5 Star Auto Collision|4.8|515|Auto body shop|4044 South Blvd
+Collision Specialties|4.9|355|Auto body shop|13607 E Independence Blvd
+Mark Ficken Collision Center|4.9|250|Auto body shop|7601 South Blvd
+Briggs Collision - Charlotte|4.7|237|Auto body shop|9204 N Lakebrook Rd
+Starnes Collision Center|4.7|234|Auto body shop|5700 Old Pineville Rd
+Speed Street Collision Center|4.9|215|Auto body shop|608 Ford Dr
+CA Body Shop|5.0|215|Auto body shop|548 W 32nd St

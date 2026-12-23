@@ -1,0 +1,24 @@
+[adas]
+Phx ADAS Calibration Center|5.0|41|Auto repair shop|6520 N 27th Ave #2A
+PRO-CAL ADAS Calibration & Glass|5.0|41|Auto glass shop|2105 S Hardy Dr Suite 8
+Ace Calibration|5.0|23|Auto glass shop|2051 E Cedar St #18
+The Windshield Calibration Center|5.0|14|Car repair and maintenance service|1705 W University Dr Suite 101
+Certified ADAS|5.0|13|Auto repair shop|2146 W Sherman St
+Mobile ADAS Calibration|5.0|12|Car repair and maintenance service|2030 W Deer Valley Rd B
+Dynamic Calibration Systems|4.6|11|Auto glass shop|2465 W 12th St Ste 4
+[glass]
+NuVision Auto Glass|4.6|3282|Auto glass shop|5545 W Latham St Ste 5
+High-Tech Auto Glass|4.6|1550|Auto glass repair service|3201 E Mescal St
+Expert Auto Glass Repair|4.8|795|Auto glass shop|2310 W Mission Ln Ste 8
+Blue Chip Auto Glass|4.9|679|Auto glass shop|2214 W Bell Rd
+Penske Auto Glass|4.8|513|Auto glass shop|7111 E Princess Dr
+Auto Glass Excellence|4.9|429|Auto glass shop|5869 S Kyrene Rd Ste 2
+[body]
+Chaney's Collision Centers Surprise|4.8|956|Auto body shop|13148 W Foxfire Dr Ste 113
+One Stop Auto Body & Paint|4.9|689|Auto body shop|2017 W Ironwood Dr
+Arizona Collision Center|4.9|636|Auto body shop|215 S Industrial Dr
+Dynasty Collision Repair|4.5|604|Auto body shop|6502 N 27th Ave
+Auto Pros Collision Center|4.7|478|Auto body shop|1919 W Peoria Ave
+Fix Auto Scottsdale|4.8|478|Auto body shop|3333 N 89th St
+Ultimate Collision|4.8|452|Auto body shop|8112 N 75th Ave A
+Altra Collision Center|4.8|435|Auto body shop|16628 N 32nd St

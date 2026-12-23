@@ -1,0 +1,17 @@
+[adas]
+PACE - Precision Automotive Calibration Experts (multiple Middle Tennessee locations)|5.0|7|Auto repair shop|103 Centennial Cir; 7106 Crossroads Blvd Ste 223 (Brentwood); 720 Middle Tennessee Blvd (Murfreesboro)
+[glass]
+Glass Doctor of Nashville|4.9|2778|Glass repair service|2150 Utopia Ave
+Low Price Auto Glass|4.8|1094|Auto glass shop|7106 Centennial Blvd
+Auto Glass Service of Nashville|5.0|767|Auto glass shop|302 Rosa L Parks Ave
+American Auto Glass|4.9|588|Auto glass shop|2916 Sheana Wy
+Jack Morris an Auto Glass Now Company|4.7|446|Auto glass shop|4403 Charlotte Ave
+Nashville Auto Glass|4.7|387|Auto glass shop|2955 Nolensville Pk Ste B
+[body]
+Caliber Collision|4.7|651|Auto body shop|1682 Mallory Ln
+Hoffman Collision Inc.|4.9|594|Auto body shop|650 E Old Hickory Blvd
+Walter Colson Paint & Body Shop|4.7|233|Auto body shop|2310 Clarksville Pike
+Childress Collision Center|4.9|215|Auto body shop|1108 8th Ave S
+AW Collision|4.8|192|Auto body shop|115 Duluth Ave
+Five Star Auto Collision|4.9|191|Auto body shop|5380 Murfreesboro Rd
+Nashville Collision, LLC|5.0|181|Auto body shop|6007 Lenox Ave

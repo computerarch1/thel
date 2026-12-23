@@ -1,0 +1,20 @@
+[adas]
+ADAS Solutions USA - Aurora|5.0|12|Auto repair shop|1640 S Abilene St # A
+ADAS Service Centers|5.0|10|Auto repair shop|4065 S Eliot St
+ADAS Solutions USA - Littleton|5.0|2|Auto repair shop|12905 Division St Unit B
+Mobile ADAS Calibration of Colorado||0|Auto bodywork mechanic|905 W Iliff Ave Unit B
+[glass]
+Advance Industries|4.9|1206|Auto glass shop|5930 E County Line Rd
+Complete Auto Glass|4.6|578|Auto glass shop|761 W 84th Ave
+Bright Auto Glass|4.8|513|Auto glass shop|7535 W 92nd Ave Ste 400
+Right Choice Auto Glass|4.9|434|Auto glass shop|11211 E Arapahoe Rd Unit 400
+Absolute Auto Glass|4.9|414|Auto glass shop|3970 S Decatur St Unit F
+Precision Auto Glass - Denver|4.9|377|Auto glass shop|1685 S Colorado Blvd S320
+[body]
+Addison Auto Repair & Body Shop|4.7|1548|Auto repair shop|2005 S Holly St
+Signature Auto Repair & Collision|4.9|608|Auto repair shop|5563 W 6th Ave
+Capital Dent Masters Collision Center|4.9|592|Auto body shop|3925 Niagara St
+EURO Collision Center|4.5|402|Auto body shop|8536 S Colorado Blvd
+Denver Dino's Auto Body & Repair|4.7|388|Auto body shop|1298 W Alameda Ave
+Rickenbaugh Collision Repair|4.5|347|Auto body shop|444 Kalamath St
+Nylund's Collision Center|4.8|292|Auto body shop|4495 S Santa Fe Dr

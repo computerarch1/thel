@@ -1,0 +1,19 @@
+[adas]
+Glover's Auto Services|4.9|175|Auto repair shop|10711 Veterans Memorial Highway
+Atlanta ADAS Calibration and Diagnostics|4.9|10|Auto electrical service|1954 Airport Rd #127
+[glass]
+Low Price Auto Glass|4.8|1793|Auto glass shop|1540 Henrico Rd
+Superb Windshield Repair|5.0|1507|Auto glass shop|300 Galleria Pkwy SE
+Auto Glass Now|4.8|1455|Auto glass shop|2145 S Cobb Dr SE
+Chip's Auto Glass|4.8|697|Auto glass shop|5585 Peachtree Blvd
+Safelite|4.7|657|Auto glass shop|621 Indian Trail Lilburn Rd NW Ste c
+[body]
+United Collision Center|4.6|848|Auto body shop|3150 Steve Reynolds Blvd
+Nalley Collision Center Marietta|4.5|713|Auto body shop|1290 Franklin Dr SE
+Classic Collision|4.6|517|Auto body shop|701 Cobb Pkwy SE
+Five Star Collision Center Stone Mountain|4.7|460|Auto body shop|3800 US-78
+Atlanta Auto Collision Center|4.8|446|Auto body shop|1701 Spring St SE Suite 110
+D&I Auto Body Shop Inc.|4.7|299|Auto body shop|1779 Marietta Blvd NW
+Glamour Auto Body Repair|4.9|267|Auto body shop|685 Lively Ave
+Haven Collision Center|5.0|250|Auto body shop|3324 Laventure Dr
+Bavarian Collision|4.8|221|Auto body shop|1505 Howell Mill Rd NW

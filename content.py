@@ -5,7 +5,7 @@ SITE = {
     "domain": "adasecho.com",
     "url": "https://adasecho.com",
     "email": "requests@adasecho.com",
-    "tagline": "Mobile ADAS calibration for Triangle body shops",
+    "tagline": "Find ADAS calibration technicians near you",
     "area": ["Chapel Hill", "Carrboro", "Durham", "Raleigh", "Cary", "Apex", "Hillsborough"],
     "area_wnc": ["Asheville", "Arden", "Fletcher", "Weaverville", "Black Mountain", "Candler", "Hendersonville", "Mills River", "Waynesville", "Brevard", "Mars Hill"],
 }
@@ -14,7 +14,7 @@ SITE = {
 BOOK_CTA = """
 <section class="cta">
   <h2>Have a car that needs calibrating?</h2>
-  <p>Send the VIN and what was repaired. We'll reply within one business day with the calibrations the automaker calls for and a time to get it done.</p>
+  <p>Send the vehicle and what was repaired. Within one business day we'll connect you with a calibration technician near you.</p>
   <a class="btn" href="/book/">Request a calibration</a>
 </section>"""
 
@@ -48,7 +48,7 @@ SERVICES = [
         "intro": "The front radar sits behind the bumper cover or the grille emblem. It sends radio waves ahead of the car and reads the echo to measure distance, speed and direction of the vehicles in front. It drives adaptive cruise control, forward collision warning and automatic emergency braking.",
         "why": "Radar works out where things are relative to the direction it thinks is straight ahead. If a bumper repair, a new bracket or a minor impact tips it even 1 degree, it is about 6 feet off at 100 yards. That is enough to brake for a car in the next lane, or miss the one directly ahead.",
         "triggers": ["Front bumper or grille repair or replacement", "Radar bracket or sensor replacement", "Any front-end collision, even minor", "Wheel alignment on many vehicles", "Radar warning or 'adaptive cruise unavailable' messages"],
-        "method": "Radar calibration usually uses a reflector or target placed at a measured distance and height in front of the car, with the vehicle level and centered. Some vehicles also need a dynamic drive. We check the bumper cover, bracket and mounting before calibrating, because calibration can't fix a bent bracket.",
+        "method": "Radar calibration usually uses a reflector or target placed at a measured distance and height in front of the car, with the vehicle level and centered. Some vehicles also need a dynamic drive. The technician checks the bumper cover, bracket and mounting before calibrating, because calibration can't fix a bent bracket.",
     },
     {
         "slug": "blind-spot-calibration",
@@ -59,7 +59,7 @@ SERVICES = [
         "intro": "Blind spot monitoring uses two radar sensors behind the corners of the rear bumper. They watch the lanes beside and behind the car for blind spot warning, rear cross-traffic alert and lane change assist.",
         "why": "These sensors are mounted to the bumper cover or brackets that often get removed or replaced in rear-end and side repairs. If one points slightly in or out, the warning can come too late, too early, or for cars two lanes over.",
         "triggers": ["Rear bumper cover removal or replacement", "Quarter panel or rear body repair", "Sensor or bracket replacement", "Blind spot warning light on after a repair"],
-        "method": "Most rear radars are calibrated with a target or reflector placed at a set angle and distance from each rear corner, with the scan tool running the automaker's routine. Some self-calibrate on a drive once the routine is started. We confirm which applies by VIN.",
+        "method": "Most rear radars are calibrated with a target or reflector placed at a set angle and distance from each rear corner, with the scan tool running the automaker's routine. Some self-calibrate on a drive once the routine is started. The technician confirms which applies by VIN.",
     },
     {
         "slug": "360-camera-calibration",
@@ -81,7 +81,7 @@ SERVICES = [
         "intro": "Parking sensors are the small round sensors in the bumpers. Unlike radar, they use ultrasonic sound pulses and time the echo to measure a few feet of distance.",
         "why": "Most ultrasonic sensors don't need aiming the way radar does, but they do need the right mounting depth and angle in the bumper, and some systems need an initialization or setup routine with a scan tool after replacement.",
         "triggers": ["Bumper cover replacement or refinish", "Sensor or bracket replacement", "Constant beeping or a 'clean sensor' message that won't clear"],
-        "method": "We scan for faults, check mounting and run any initialization the automaker requires. Most bumper jobs with parking sensors also involve radar or cameras, so we check the whole system at the same visit.",
+        "method": "The technician scans for faults, checks mounting and runs any initialization the automaker requires. Most bumper jobs with parking sensors also involve radar or cameras, so the whole system gets checked at the same visit.",
     },
     {
         "slug": "pre-post-scans",
@@ -92,14 +92,14 @@ SERVICES = [
         "intro": "A pre-scan reads every module's fault codes before the repair starts. A post-scan confirms the car leaves with no new faults and that every safety system is back online.",
         "why": "Many automakers require pre and post scans after a collision. They catch hidden damage early (so it goes on the first estimate, not a supplement) and prove the car left the shop healthy.",
         "triggers": ["Any collision repair", "Airbag deployment", "Any repair that disconnects modules or sensors"],
-        "method": "We scan with OEM-level software and give you both reports as PDFs, ready to attach to the estimate and the final invoice.",
+        "method": "Technicians scan with OEM-level software and provide both reports as PDFs, ready to attach to the estimate and the final invoice.",
     },
 ]
 
 # ---------------------------------------------------------------- cities
 CITIES = [
     {"slug": "chapel-hill", "name": "Chapel Hill", "county": "Orange County",
-     "note": "We're based in Chapel Hill, so shops in town and along 15-501 and NC 54 get the shortest drive times.",
+     "note": "We match requests from Chapel Hill shops, in town and along 15-501 and NC 54, with a calibration technician nearby.",
      "roads": "15-501, NC 54 and I-40"},
     {"slug": "durham", "name": "Durham", "county": "Durham County",
      "note": "Durham has some of the highest numbers of camera- and radar-heavy vehicles in the Triangle, from Teslas and Rivians to late-model Hondas and Toyotas.",
@@ -111,7 +111,7 @@ CITIES = [
      "note": "Cary and Morrisville shops see a steady flow of late-model SUVs where almost every bumper or windshield job touches a sensor.",
      "roads": "I-40, US-1 and NC 540"},
     {"slug": "carrboro", "name": "Carrboro", "county": "Orange County",
-     "note": "Carrboro shops are a few minutes from our base in Chapel Hill.",
+     "note": "Carrboro shops are a few minutes from Chapel Hill, so requests here go to technicians covering both towns.",
      "roads": "NC 54 and Main Street"},
     {"slug": "hillsborough", "name": "Hillsborough", "county": "Orange County",
      "note": "Hillsborough shops can avoid the drive into Durham or Raleigh for dealer calibration.",
@@ -289,7 +289,7 @@ GUIDES = [
 <p>Only the automaker's procedure for that VIN. A calibration done the "wrong" way may appear to work and still leave the sensor off.</p>""",
      "faq": [("Can I choose static or dynamic?", "No. The automaker's procedure for that VIN decides. Some vehicles allow either; many allow only one."),
              ("How long does each take?", "A static calibration often takes 30 to 90 minutes including setup. Dynamic calibrations depend on roads and weather and can take from a few minutes to over an hour."),
-             ("Can mobile calibration do static calibrations?", "Yes, when the shop has a level area with enough room and controlled lighting. We check the space before we start.")]},
+             ("Can mobile calibration do static calibrations?", "Yes, when the shop has a level area with enough room and controlled lighting. The technician checks the space before starting.")]},
     {"slug": "adas-calibration-cost", "title": "What ADAS Calibration Costs in North Carolina",
      "kw": "ADAS calibration cost NC",
      "desc": "Typical ADAS calibration costs in North Carolina, what drives the price, and when insurance covers it.",
@@ -308,7 +308,7 @@ GUIDES = [
      "desc": "How body shops sublet ADAS calibration, what to put on the estimate, what documents insurers expect, and how to protect your shop.",
      "body": """<p>Most independent body shops don't do enough calibrations to justify the equipment, space and training. Subletting to a mobile calibrator lets you keep the car in your bay and the work on your invoice.</p>
 <h2>How the sublet works</h2>
-<ol><li>Identify required calibrations from the OEM procedures for the repair (we can check by VIN)</li><li>Add the calibration as a sublet line on the estimate, with the OEM procedure attached</li><li>We calibrate at your shop when the repair is ready</li><li>You get the reports to attach to the final invoice; the insurer pays you; you pay us</li></ol>
+<ol><li>Identify required calibrations from the OEM procedures for the repair (the technician can check by VIN)</li><li>Add the calibration as a sublet line on the estimate, with the OEM procedure attached</li><li>The technician calibrates at your shop when the repair is ready</li><li>You get the reports to attach to the final invoice; the insurer pays you; you pay the technician</li></ol>
 <h2>What insurers want to see</h2>""" + DOCS_LIST + """
 <h2>Protecting your shop</h2>
 <p>Your shop stays responsible for the complete repair even when the calibration is sublet. Ask any calibration vendor for a certificate of insurance and a copy of every report, and keep them with the RO.</p>""",
@@ -328,7 +328,7 @@ GUIDES = [
 <h2>What mobile calibration needs</h2>
 <ul><li>A level floor area with enough room in front of (and sometimes around) the car</li><li>Even lighting without reflections or bright sunlight on the targets</li><li>Correct tire pressures, fuel level and an empty car, per the procedure</li></ul>
 <h2>When a fixed center is better</h2>
-<p>When the shop has no suitable space, or the procedure needs a very large or strictly controlled area. We'll tell you before we come out if your space won't work.</p>""",
+<p>When the shop has no suitable space, or the procedure needs a very large or strictly controlled area. The technician will tell you before coming out if your space won't work.</p>""",
      "faq": [("Is mobile calibration as accurate?", "It can be, when the floor, space and lighting meet the procedure. The setup is what matters, not whether the equipment arrived in a van.")]},
     {"slug": "how-long-does-calibration-take", "title": "How Long Does ADAS Calibration Take?",
      "kw": "how long does ADAS calibration take",
@@ -341,9 +341,10 @@ GUIDES = [
 
 FAQ_HOME = [
     ("What is ADAS calibration?", "Re-aiming the cameras and radar that run lane keeping, adaptive cruise, emergency braking and blind spot monitoring, so they see the road where the automaker designed them to."),
-    ("Do you come to our shop?", "Yes. We're mobile and work at body shops, glass shops and tire and alignment shops across the Triangle."),
+    ("Does the technician come to our shop?", "Yes. Technicians in our network are mobile and work at body shops, glass shops and tire and alignment shops."),
     ("What do we get after each job?", "The OEM procedure, pre and post scan reports, the calibration report and setup photos, ready to attach to the invoice."),
-    ("Which areas do you serve?", "Chapel Hill, Carrboro, Durham, Raleigh, Cary, Apex, Hillsborough and nearby towns."),
+    ("Which areas do you serve?", "Anywhere in the U.S. Send the request with your city and we'll connect you with a calibration technician nearby, either a network partner or a highly rated local provider we contact on your behalf. See the city pages for local technicians, shops and prices."),
+    ("Does ADAS Echo do the calibration?", "No. Calibrations are done by independent technicians who bill you directly. ADAS Echo connects you with them and may receive a referral fee. It doesn't change what you pay."),
 ]
 
 
@@ -413,3 +414,5 @@ for _g in GUIDES:
 
 from content_dec22 import START_GUIDE
 GUIDES.append(START_GUIDE)
+
+from content_national import NATIONAL_CITIES, NATIONAL_PRICE_NOTE, LISTINGS_AS_OF

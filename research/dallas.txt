@@ -1,0 +1,23 @@
+[adas]
+ADAS Automotive Calibration / Mektek Electromotive|4.9|83|Auto repair shop|1802 Reserve St Suite A
+ADAS Calibration Pro|5.0|21|Auto repair shop|11501 E Northwest Hwy Lower Level
+DFW Auto Calibrations|5.0|10|Auto electrical service|1812 Reliance Pkwy Suite I
+MR ADAS Programming|5.0|10|Auto repair shop|115 S Bowen Rd Ste D1
+Smart Vehicle Solutions|5.0|14|Auto repair shop|13625 Neutron Rd
+Metroplex Programming|4.8|27|Auto electrical service|200 MacArthur Blvd
+AK Calibration & Auto Glass|4.8|26|Auto glass repair service|1835 Empire Central Dr Ste I
+Dallas Calibration Services|4.8|26|Business to business service|605 US-80 D
+[glass]
+Mister Glass|4.9|3831|Auto glass shop|13342 Floyd Cir
+Discount Glass Texas|4.9|1618|Auto glass shop|11063 Dennis Rd
+AutoGlass Rehab|4.7|249|Auto glass shop|701 Commerce St
+Glass America|4.8|182|Auto glass shop|650 S Griffin St
+[body]
+Xtreme Collision Repair|4.8|1192|Auto body shop|2025 Midway Rd Ste E
+Caliber Collision|4.6|1114|Auto body shop|3201 Manor Way
+Dallas Collision Center|4.9|959|Auto body shop|2964 Irving Blvd
+North Texas Collision Center Arlington|4.7|691|Auto body shop|1220 Corporate Dr E
+Dallas Auto Body Repair|4.9|639|Auto body shop|11055 Harry Hines Blvd A
+Elite Auto Werks Collision Center|4.9|470|Auto body shop|9525 Skillman St
+JDS Collision Repair|4.7|394|Auto body shop|222 W Airport Fwy
+S&C Body Shop and Auto Repair|4.9|386|Auto body shop|4409 Forest Ln
