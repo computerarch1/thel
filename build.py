@@ -82,7 +82,7 @@ footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180p
 footer.site h4{margin:0 0 8px;color:var(--ink);font-size:15px}footer.site a{color:var(--muted);text-decoration:none;display:block;margin:4px 0}footer.site a:hover{color:var(--accent)}
 """
 
-NAV = [("/body-shops/", "For body shops"), ("/services/", "Services"), ("/locations/", "Areas"), ("/guides/", "Guides"), ("/news/", "News"), ("/pricing/", "Pricing")]
+NAV = [("/technicians/", "For technicians"), ("/body-shops/", "For body shops"), ("/services/", "Services"), ("/locations/", "Areas"), ("/guides/", "Guides"), ("/pricing/", "Pricing")]
 
 
 def ga_tag():
@@ -153,10 +153,10 @@ def page(path, title, desc, body, trail=None, extra_schema=None, priority="0.6",
 {body}
 </main>
 <footer class="site"><div class="wrap cols">
-<div><a class="brand" href="/" style="margin-bottom:8px">{LOGO}<span>ADAS Echo</span></a><p>Find ADAS calibration technicians near you, plus guides, prices and used equipment.</p><a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
+<div><a class="brand" href="/" style="margin-bottom:8px">{LOGO}<span>ADAS Echo</span></a><p>ADAS Echo helps calibration businesses start and grow, and helps drivers and shops find them.</p><a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
 <div><h4>Services</h4>{''.join(f'<a href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</div>
 <div><h4>Areas</h4>{''.join(f'<a href="/{c["slug"]}/">ADAS calibration {c["name"]}, {c["state"]}</a>' for c in NATIONAL_CITIES)}<a href="/locations/">North Carolina and all cities</a></div>
-<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/calibration-checker/">Calibration checker</a><a href="/guides/adas-statistics/">ADAS statistics</a><a href="/mobile-adas-calibration/">Mobile ADAS calibration</a><a href="/used-adas-equipment/">Used ADAS equipment</a><a href="/sell-adas-equipment/">Sell ADAS equipment</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/calibration-checker/">Calibration checker</a><a href="/guides/adas-statistics/">ADAS statistics</a><a href="/mobile-adas-calibration/">Mobile ADAS calibration</a><a href="/used-adas-equipment/">Used ADAS equipment</a><a href="/sell-adas-equipment/">Sell ADAS equipment</a><a href="/technicians/">For technicians</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. ADAS Echo connects drivers and shops with independent calibration technicians and is not affiliated with, authorized by or endorsed by any vehicle manufacturer. Vehicle, system and company names are trademarks of their respective owners and are used only to describe the vehicles and systems we work on. ADAS Echo may receive a referral fee from calibration partners when we connect you with them. It doesn't change what you pay. Information on this site is general and may contain mistakes or be out of date. Always confirm with your owner's manual, the automaker or a qualified technician. ADAS Echo isn't responsible for errors or for decisions made based on this site.</div></footer>
 </body></html>"""
     d = os.path.join(OUT, path.strip("/"))
@@ -215,9 +215,9 @@ def build():
 {wrap(f'''
 <section><h2>How can we help?</h2>
 <div class="grid">
+<a class="card" href="/technicians/"><h3>I run a calibration business</h3><p>Get calibration requests, buy equipment, grow your business and plan your exit.</p></a>
 <a class="card" href="/calibration-checker/"><h3>I'm a driver</h3><p>A warning light, a new windshield or a recent repair? Check what your car needs, then get connected with a technician near you.</p></a>
 <a class="card" href="/body-shops/"><h3>I run a body or glass shop</h3><p>Sublet calibrations to a mobile technician who works in your bay and leaves the OEM procedure, scans and report for the invoice.</p></a>
-<a class="card" href="/partners/"><h3>I'm a calibration technician</h3><p>Join the network to get calibration requests in your area.</p></a>
 <a class="card" href="/used-adas-equipment/"><h3>I'm buying or selling equipment</h3><p>Find used calibration frames, targets and scan tools, or sell what you've outgrown.</p></a>
 </div><p>Starting out? Read <a href="/guides/start-adas-calibration-business/">how to start a calibration business</a> or see <a href="/used-adas-equipment/prices/">what used equipment sells for</a>.</p><div>
 </div></section>
@@ -226,6 +226,7 @@ def build():
 <li><strong>We connect you with a technician nearby,</strong> either a network partner or a highly rated local provider we contact on your behalf, usually within one business day.</li>
 <li><strong>The technician calibrates to the automaker's procedure</strong> and provides the OEM procedure, scans and calibration report.</li>
 <li><strong>You pay the technician directly.</strong> ADAS Echo may receive a referral fee. It doesn't change what you pay.</li></ol></section>
+<section class="cta"><h2>Run a calibration business?</h2><p>Get calibration requests in your area, with the first few free, plus startup and pricing guides, used equipment and help growing your business.</p><a class="btn" href="/technicians/">For technicians</a></section>
 <section><h2>Find calibration by city</h2>
 {city_cards}
 </section>
@@ -575,7 +576,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'used_sell_form'}});f.reset
 
     # ---------- partner technicians
     body = wrap(f"""<div class="content"><h1>Become an ADAS Echo partner technician</h1>
-<p class="lead">ADAS Echo gets calibration requests from body shops, glass shops and drivers across the Triangle and Western North Carolina. We're looking for qualified technicians to take overflow jobs in their area.</p>
+<p class="lead">ADAS Echo passes calibration requests from drivers, body shops and glass shops to technicians in each area. The first few requests are free, so you can see if they're worth it. Where we can, we also introduce technicians to body and glass shops that need a calibration partner.</p>
 <h2>Who we're looking for</h2>
 <ul><li><strong>Mobile ADAS calibration technicians</strong> with your own targets and scan tools</li>
 <li><strong>Auto glass shops</strong> that calibrate forward cameras and want collision work too</li>
@@ -583,7 +584,8 @@ if(window.gtag)gtag('event','generate_lead',{{method:'used_sell_form'}});f.reset
 <h2>How it works</h2>
 <ul><li>We send you requests in your service area with the VIN, what was repaired and the shop's contact.</li>
 <li>You confirm, schedule and do the work to the automaker's procedure, with pre and post scans and a calibration report.</li>
-<li>You set your price and bill the customer directly. ADAS Echo earns a referral fee only on completed jobs we send you. There's no fee per lead.</li>
+<li>You set your price and bill the customer directly. Your first few requests are free. After that, ADAS Echo earns a referral fee only on jobs you take on.</li>
+<li>Where we can, we introduce you to body and glass shops in your area that need a calibration partner.</li>
 <li>No exclusivity and no fee to join. Take the jobs that fit your schedule.</li></ul>
 <h2>What we ask</h2>
 <ul><li>Calibrations done to OEM procedures, with documentation the shop can send to the insurer</li>
@@ -593,7 +595,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'used_sell_form'}});f.reset
 <p>Shops trust us to send them someone good, so every partner completes these steps before receiving jobs:</p>
 <ol><li>A signed partner agreement</li>
 <li>A current certificate of insurance (garage liability, garagekeepers and commercial auto), confirmed with your agent</li>
-<li>An active North Carolina business registration and a W-9</li>
+<li>An active business registration in your state and a W-9</li>
 <li>Your calibration equipment, scan tools and OEM software access</li>
 <li>Training or certifications and years of calibration experience</li>
 <li>A sample calibration report from a recent job</li>
@@ -605,14 +607,14 @@ if(window.gtag)gtag('event','generate_lead',{{method:'used_sell_form'}});f.reset
 <p class="note"><span class="req">*</span> Required</p>
 <div class="row"><div><label for="pn">Your name <span class="req">*</span></label><input id="pn" name="name" autocomplete="name" required></div><div><label for="pc">Business name</label><input id="pc" name="business" autocomplete="organization"></div></div>
 <div class="row"><div><label for="pp">Phone <span class="req">*</span></label><input id="pp" name="phone" type="tel" autocomplete="tel" required></div><div><label for="pe">Email <span class="req">*</span></label><input id="pe" name="email" type="email" autocomplete="email" required></div></div>
-<div><label for="pa">Area you cover <span class="req">*</span></label><input id="pa" name="area" placeholder="e.g. Durham and Chapel Hill, or Asheville and Hendersonville" required></div>
+<div><label for="pa">Area you cover <span class="req">*</span></label><input id="pa" name="area" placeholder="e.g. Phoenix and Tempe, AZ, or Durham and Chapel Hill, NC" required></div>
 <div class="row"><div><label for="pz">ZIP codes you serve</label><input id="pz" name="zips" placeholder="e.g. 27514, 27516, 27707"></div><div><label for="pi">Can you provide a certificate of insurance? <span class="req">*</span></label><select id="pi" name="coi" required><option value="">Choose one</option><option>Yes</option><option>Not yet</option></select></div></div>
 <div><label for="pr">Insurers you already work with</label><input id="pr" name="insurers" placeholder="e.g. State Farm, GEICO, Progressive"></div>
 <div><label for="pq">Calibration equipment and scan tools</label><textarea id="pq" name="equipment" rows="3" placeholder="e.g. Autel IA900, OEM software subscriptions"></textarea></div>
 <div><label for="px">Certifications and experience</label><textarea id="px" name="certifications" rows="3" placeholder="e.g. I-CAR, ASE, OEM training, years calibrating"></textarea></div>
 <input type="text" name="_honey" id="php" style="display:none" tabindex="-1" autocomplete="off">
 <div><button class="btn" id="psb" type="submit">Send application</button></div>
-<p class="note">Partners receive referred jobs, and ADAS Echo earns a referral fee on completed jobs.</p>
+<p class="note">Your first few requests are free. After that, ADAS Echo earns a referral fee on jobs you take on.</p>
 <p class="formmsg" id="pfm" role="status" aria-live="polite"></p>
 <p class="note">Prefer email? Write to <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p>
 </form>
@@ -630,7 +632,13 @@ fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'PO
 if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, we got your application and will be in touch within a few business days.'}})
 .catch(function(){{b.disabled=false;b.textContent='Send application';m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
 </script>""")
-    page("/partners/", "Become an ADAS Echo Partner Technician", "Calibration techs, glass shops and mobile mechanics in the Triangle and Western NC: get referred ADAS calibration jobs in your area. No fee to join.", body, trail=[("Partner technicians", "/partners/")], priority="0.6")
+    page("/partners/", "Become an ADAS Echo Partner Technician", "Calibration technicians, glass shops and mobile mechanics: get ADAS calibration requests in your area, with the first few free. No fee to join.", body, trail=[("Partner technicians", "/partners/")], priority="0.6")
+
+    # ---------- technician section
+    from content_tech import TECH_PAGES, render as tech_render
+    for tp, tt, td, tb, ts, tpr, tcrumb in TECH_PAGES:
+        trail = [("For technicians", "/technicians/")] + ([] if tp == "/technicians/" else [(tcrumb, tp)])
+        page(tp, tt, td, wrap(tech_render(tp, tb, ts)), trail=trail, priority=tpr)
 
     # ---------- pricing
     body = wrap(f"""<div class="content"><h1>Pricing</h1>
@@ -919,6 +927,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
 <p>When you send a calibration request, the form delivers it to us by email through FormSubmit, a form delivery service.</p>
 <p>With your consent, we share your name, contact details and vehicle information with a partner technician or another calibration provider near you so they can contact you about the job. ADAS Echo may receive a referral fee from the provider. It doesn't change what you pay.</p>
 <p>When you send a diesel DPF request, the form delivers it to us by email through FormSubmit. With your consent, we share your name, contact details and vehicle information with an independent diesel repair provider near you so they can contact you about the job. ADAS Echo may receive a referral fee from the provider. It doesn't change what you pay.</p>
+<p>When a technician or business owner sends a partner application or a request for help, we use those details to reply and to decide whether we can help.</p>
 <p>We keep each request, including your consent and when you gave it, as a record of the referral.</p>
 <p>Questions: <a href="mailto:{SITE['email']}">{SITE['email']}</a></p><p class="note">Last updated December 22, 2026.</p></div>"""), trail=[("Privacy", "/privacy/")], priority="0.2")
 
@@ -936,6 +945,8 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
 <p>This site and ADAS Echo's referrals are provided as is, without warranties of any kind. To the fullest extent the law allows, ADAS Echo isn't liable for any loss, damage, injury or cost arising from work done by a provider, from your dealings with a provider, from your use of this site or from decisions made based on its information. Where liability can't be excluded, ADAS Echo's total liability for any claim is limited to the referral fee it received for your request, if any.</p>
 <h2>Information on this site</h2>
 <p>Information on this site is general and may contain mistakes or be out of date. Always confirm with your owner's manual, the automaker or a qualified technician.</p>
+<h2>Calculators and tools</h2>
+<p>Calculators, estimates, price ranges and other tools on this site, including the startup cost, break-even and business valuation tools, give rough, general estimates based on the numbers you enter and simple assumptions. They may be inaccurate, incomplete or out of date. They aren't financial, tax, legal, valuation or business advice and aren't an offer, appraisal or guarantee of any result. ADAS Echo isn't responsible for any decision you make, or any loss you have, from using them. Talk to a qualified professional before you act.</p>
 <h2>Used equipment</h2>
 <p>Used equipment is sold as is by its owner. ADAS Echo doesn't own, inspect, warrant or ship listed equipment and doesn't handle payment.</p>
 <h2>Governing law</h2>
