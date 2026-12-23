@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDTGTNX2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript SEO and Core Web Vitals | Thel</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://www.thelgrowth.com/services/technical-seo/javascript-rendering-core-web-vitals/">
+<meta name="description" content="Technical SEO for JavaScript-heavy sites and slow pages: rendering checks, content and links Google can see, server-side rendering options, and Core Web Vitals fixes on key templates.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JavaScript SEO and Core Web Vitals">
+<meta property="og:description" content="Technical SEO for JavaScript-heavy sites and slow pages: rendering checks, content and links Google can see, server-side rendering options, and Core Web Vitals fixes on key templates.">
+<meta property="og:url" content="https://www.thelgrowth.com/services/technical-seo/javascript-rendering-core-web-vitals/">
+<meta property="og:image" content="https://www.thelgrowth.com/logo-square.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3efe6;--ink:#111;--ink-soft:#4a4743;--wash:#8a857c;--rule:#d9d3c7;
+--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--brush:'Shippori Mincho','Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:21px;line-height:1.65}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:var(--ink);text-underline-offset:3px}
+.top{max-width:720px;margin:0 auto;padding:28px 24px 0;display:flex;justify-content:space-between;align-items:baseline}
+.mark{font-family:var(--brush);font-weight:800;font-size:34px;text-decoration:none;letter-spacing:-.02em}
+.nav a{font-family:var(--brush);font-size:12px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);margin-left:18px}
+main{max-width:720px;margin:0 auto;padding:40px 24px 100px}
+.kicker{font-family:var(--brush);font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--wash)}
+h1{font-family:var(--brush);font-weight:800;font-size:clamp(34px,6vw,50px);line-height:1.12;margin:14px 0 12px;letter-spacing:-.01em}
+.meta{color:var(--wash);font-size:16px;margin-bottom:34px}
+h2{font-family:var(--brush);font-weight:800;font-size:27px;line-height:1.25;margin:46px 0 14px}
+p{margin:0 0 18px}
+.lede{font-size:24px;line-height:1.5}
+b{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45;margin:8px 0 24px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--brush);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:500}
+td:first-child{font-weight:600;white-space:nowrap}
+.steps{padding-left:22px;margin-bottom:20px}
+.steps li{margin:6px 0}
+details.faq{border-bottom:1px solid var(--rule);padding:12px 0}
+details.faq summary{cursor:pointer;font-weight:600;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:'+';display:inline-block;width:22px;color:var(--wash)}
+details.faq[open] summary::before{content:'\2212'}
+details.faq p{margin:10px 0 4px 22px;color:var(--ink-soft)}
+.sources{padding-left:20px;font-size:16px;line-height:1.5;color:var(--ink-soft)}
+.sources li{margin:4px 0}
+.call{display:inline-block;margin-top:10px;padding:12px 30px;background:var(--ink);color:var(--paper);font-family:var(--brush);font-size:13px;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.cta{margin-top:54px;text-align:center}
+footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;padding:0 0 60px}
+.card{display:block;text-decoration:none;border-top:1px solid var(--rule);padding:22px 0}
+.card h2{margin:6px 0 8px;font-size:26px}
+.card p{color:var(--ink-soft);margin:0}
+@media (max-width:560px){body{font-size:19px}.lede{font-size:21px}thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border-bottom:1px solid var(--rule);padding:10px 0}td{border:0;padding:3px 0}td:first-child{font-size:20px;white-space:normal}td:not(:first-child)::before{content:attr(data-label);display:block;font-family:var(--brush);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--wash)}}
+h3{font-family:var(--brush);font-weight:800;font-size:21px;line-height:1.3;margin:30px 0 10px}
+</style><style>.note{border:1px solid var(--rule);padding:14px 18px;font-size:17px;line-height:1.5;color:var(--ink-soft);margin:0 0 28px}.cs-src{font-size:16px;color:var(--wash);margin:-6px 0 12px}.take{border-left:2px solid var(--ink);padding-left:14px}</style><style>
+.tool{border:1px solid var(--rule);padding:22px 22px 8px;margin:10px 0 30px}
+.tool label{display:block;font-family:var(--brush);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+.tool input,.tool select,.tool textarea{width:100%;font:inherit;font-size:18px;padding:9px 10px;border:1px solid var(--rule);background:#fbf9f4;color:var(--ink);margin:0 0 16px;border-radius:2px}
+.tool .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.tool button{font-family:var(--brush);font-size:13px;letter-spacing:.3em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;padding:12px 26px;cursor:pointer;border-radius:2px;margin:0 0 16px}
+.out{background:#fbf9f4;border-left:2px solid var(--ink);padding:14px 18px;margin:0 0 18px}
+.out p{margin:0 0 8px}.out ol{margin:0 0 8px 20px}.msg{font-size:17px;color:var(--ink-soft)}
+@media (max-width:560px){.tool .row{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.thelgrowth.com/#org",
+   "name": "Thel LLC",
+   "url": "https://www.thelgrowth.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.thelgrowth.com/logo-square.png"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.thelgrowth.com/services/technical-seo/javascript-rendering-core-web-vitals/#main",
+   "name": "JavaScript SEO and Core Web Vitals",
+   "description": "Technical SEO for JavaScript-heavy sites and slow pages: rendering checks, content and links Google can see, server-side rendering options, and Core Web Vitals fixes on key templates.",
+   "url": "https://www.thelgrowth.com/services/technical-seo/javascript-rendering-core-web-vitals/",
+   "provider": {
+    "@id": "https://www.thelgrowth.com/#org"
+   },
+   "areaServed": "United States",
+   "serviceType": "JavaScript SEO and page speed"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.thelgrowth.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "SEO",
+     "item": "https://www.thelgrowth.com/services/seo/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Technical SEO",
+     "item": "https://www.thelgrowth.com/services/technical-seo/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "JavaScript and Core Web Vitals",
+     "item": "https://www.thelgrowth.com/services/technical-seo/javascript-rendering-core-web-vitals/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can Google index JavaScript sites?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Google can render JavaScript, but it adds steps and can delay or miss content, especially on large sites. Content and links that are in the HTML from the start are the safest choice for important pages."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do Core Web Vitals affect rankings?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Google uses Core Web Vitals as part of its page experience signals. Good scores alone will not make a page rank, but slow, unstable pages can hurt both rankings and conversion rates."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do AI crawlers render JavaScript?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Many AI crawlers do not render JavaScript the way Google does, so content that only appears after scripts run may be invisible to them. Keeping key content in the HTML helps both."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top"><a class="mark" href="/">Thel</a><nav class="nav"><a href="/case-studies/">Case studies</a><a href="/guides/">Guides</a><a href="https://calendly.com/thelagency">Book a call</a></nav></header>
+
+<main>
+<p class="kicker">Technical SEO &middot; Rendering and speed</p>
+<h1>JavaScript SEO and Core Web Vitals</h1>
+<p class="meta">By Jonathan, Thel &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
+<p class="lede">Modern sites often load products, prices and links with JavaScript. If Google can't render them, those pages are thin or invisible in search. We check what Google sees and make key templates fast.</p>
+<h2>What we check and fix</h2>
+<ul class="steps">
+<li><b>Rendered versus raw HTML.</b> Comparing what loads before and after JavaScript runs, to find content and links search engines may miss.</li>
+<li><b>Links Google can follow.</b> Making sure navigation, filters and product links use real links, not click handlers alone.</li>
+<li><b>Rendering approach.</b> Advising on server-side rendering or prerendering for the pages that matter most.</li>
+<li><b>Core Web Vitals.</b> Loading, responsiveness and layout stability on product, category and landing page templates.</li>
+<li><b>Images, scripts and tags.</b> Heavy images, third-party scripts and tag managers that slow pages down.</li>
+</ul><h2>More technical SEO</h2>
+<p>See the full <a href="/services/technical-seo/">technical SEO</a> menu, or how it fits with <a href="/services/seo/">SEO</a> and <a href="/services/ai-search-visibility/">AI search visibility</a>.</p>
+<h2>Frequently asked questions</h2>
+<details class="faq"><summary>Can Google index JavaScript sites?</summary><p>Google can render JavaScript, but it adds steps and can delay or miss content, especially on large sites. Content and links that are in the HTML from the start are the safest choice for important pages.</p></details>
+<details class="faq"><summary>Do Core Web Vitals affect rankings?</summary><p>Google uses Core Web Vitals as part of its page experience signals. Good scores alone will not make a page rank, but slow, unstable pages can hurt both rankings and conversion rates.</p></details>
+<details class="faq"><summary>Do AI crawlers render JavaScript?</summary><p>Many AI crawlers do not render JavaScript the way Google does, so content that only appears after scripts run may be invisible to them. Keeping key content in the HTML helps both.</p></details>
+<h2>Sources</h2>
+<ul class="sources"><li><a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" rel="nofollow noopener" target="_blank">Google Search Central, JavaScript SEO basics</a></li><li><a href="https://developers.google.com/search/docs/appearance/core-web-vitals" rel="nofollow noopener" target="_blank">Google Search Central, Core Web Vitals and Google search results</a></li></ul>
+<div class="cta"><a class="call" href="/#contact">Get in touch</a></div>
+</main>
+<footer>Thel LLC &middot; Chapel Hill, North Carolina &middot; <a href="mailto:hello@thelgrowth.com">hello@thelgrowth.com</a></footer>
+</body>
+</html>
