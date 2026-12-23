@@ -418,7 +418,7 @@ o.innerHTML=h;if(window.gtag)gtag('event','calibration_check',{{make:mk,year:yr,
 <li><strong>Software and registration:</strong> tablets are often registered to the original owner or tied to one frame. Ask before you buy.</li>
 <li><strong>Complete target sets:</strong> missing or mixed-brand targets limit what the system can calibrate.</li>
 <li><strong>Condition:</strong> a bent frame, faded targets or weak lasers lead to failed calibrations.</li></ul>
-<p>New to calibration? See <a href="/guides/static-adas-calibration/">static calibration</a>, <a href="/guides/dynamic-adas-calibration/">dynamic calibration</a> and the <a href="/partners/">partner technician program</a>.</p></div>
+<p>Starting out? See <a href="/guides/start-adas-calibration-business/">how to start an ADAS calibration business</a>, <a href="/guides/static-adas-calibration/">static calibration</a>, <a href="/guides/dynamic-adas-calibration/">dynamic calibration</a> and the <a href="/partners/">partner technician program</a>.</p></div>
 <form class="book" id="usf" onsubmit="return sendUsed(event,'s')" novalidate>
 <h2>Sell your equipment</h2>
 <p class="note"><span class="req">*</span> Required. Photos can be emailed to <a href="mailto:{SITE['email']}">{SITE['email']}</a> after you send this.</p>
@@ -555,7 +555,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'used_sell_form'}});f.reset
 <li><strong>Selling costs:</strong> eBay charges most sellers 13.6% of the sale up to $7,500 in this category.</li></ul>
 <h2>Buy or sell</h2>
 <p><a class="btn" href="/sell-adas-equipment/">Sell your equipment</a> <a class="btn" href="/used-adas-equipment/">Find used equipment</a></p>
-<p>New to calibration equipment? See <a href="/guides/static-adas-calibration/">static calibration</a> and <a href="/guides/dynamic-adas-calibration/">dynamic calibration</a>.</p>
+<p>Starting a calibration business? See <a href="/guides/start-adas-calibration-business/">how to start an ADAS calibration business</a>, plus <a href="/guides/static-adas-calibration/">static</a> and <a href="/guides/dynamic-adas-calibration/">dynamic calibration</a>.</p>
 <h2>Sources</h2>
 <ul><li>eBay completed and sold listings for ADAS calibration equipment, reviewed December 22, 2026</li>
 <li><a href="https://litcommerce.com/blog/total-ebay-fees-for-selling/" rel="nofollow">LitCommerce, eBay fees for selling (2026)</a></li>

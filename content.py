@@ -410,3 +410,6 @@ for _g in GUIDES:
     if _g["slug"] == "static-vs-dynamic-calibration":
         _g["body"] = _g["body"].replace("<h2>Dynamic calibration</h2>", '<p>More detail: <a href="/guides/static-adas-calibration/">static ADAS calibration: targets, setup, cost and time</a>.</p>\n<h2>Dynamic calibration</h2>', 1)
         _g["body"] = _g["body"].replace("<h2>Both</h2>", '<p>More detail: <a href="/guides/dynamic-adas-calibration/">dynamic ADAS calibration: how it works, cost and time</a>.</p>\n<h2>Both</h2>', 1)
+
+from content_dec22 import START_GUIDE
+GUIDES.append(START_GUIDE)
