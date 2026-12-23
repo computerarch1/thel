@@ -259,6 +259,7 @@ def build():
 <div><label for="r">What was repaired?</label><select id="r" name="repair"><option>Windshield replacement</option><option>Front bumper / grille</option><option>Rear bumper / quarter panel</option><option>Side mirror</option><option>Wheel alignment</option><option>Collision, multiple areas</option><option>Warning light / not sure</option></select></div>
 <div class="row"><div><label for="c">City</label><select id="c" name="city">{opts}</select></div><div><label for="w">When is the car ready?</label><input id="w" name="ready" placeholder="e.g. Thursday afternoon"></div></div>
 <div><label for="m">Anything else?</label><textarea id="m" name="message" rows="4"></textarea></div>
+<div><label class="chk" for="bcons" style="display:flex;gap:8px;align-items:flex-start;font-weight:normal"><input type="checkbox" id="bcons" required style="width:auto;margin-top:4px"> <span>I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request, as described in the <a href="/privacy/">Privacy Policy</a>. <span class="req">*</span></span></label></div>
 <input type="text" name="_honey" id="hp" style="display:none" tabindex="-1" autocomplete="off">
 <div><button class="btn" id="sb" type="submit">Send request</button></div>
 <p class="note">Some requests are handled by partner technicians. ADAS Echo may earn a referral fee from them. It doesn't change what you pay.</p>
@@ -269,9 +270,9 @@ def build():
 function sendReq(e){{e.preventDefault();var f=document.getElementById('book'),m=document.getElementById('fm'),b=document.getElementById('sb');
 var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){{return !x.checkValidity()}});
 f.querySelectorAll('.invalid').forEach(function(x){{x.classList.remove('invalid')}});
-if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone and a valid email.';return false}}
+if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone and a valid email, and tick the consent box.';return false}}
 var g=function(i){{return document.getElementById(i).value}};
-var d={{name:g('n'),shop:g('s'),phone:g('p'),email:g('e'),vin:g('v'),vehicle:g('y'),repair:g('r'),city:g('c'),ready:g('w'),message:g('m'),_honey:g('hp'),
+var d={{consent:(document.getElementById('bcons').checked?'yes':'no'),consent_text:'I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request, as described in the Privacy Policy.',consent_version:'v1 (2026-12-22)',consent_page:location.href,consent_time:new Date().toISOString(),name:g('n'),shop:g('s'),phone:g('p'),email:g('e'),vin:g('v'),vehicle:g('y'),repair:g('r'),city:g('c'),ready:g('w'),message:g('m'),_honey:g('hp'),
 _subject:'Calibration request - '+(g('y')||g('n')),_replyto:g('e'),_template:'table',_captcha:'false'}};
 b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
@@ -310,6 +311,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.
 <div class="row"><div><label for="mp">Phone <span class="req">*</span></label><input id="mp" name="phone" type="tel" autocomplete="tel" required></div><div><label for="me">Email <span class="req">*</span></label><input id="me" name="email" type="email" autocomplete="email" required></div></div>
 <div class="row"><div><label for="mv">Year, make, model</label><input id="mv" name="vehicle"></div><div><label for="mc">City</label><select id="mc" name="city">{mopts}</select></div></div>
 <div><label for="mr">What was repaired or what's the warning?</label><textarea id="mr" name="details" rows="3"></textarea></div>
+<div><label class="chk" for="mcons" style="display:flex;gap:8px;align-items:flex-start;font-weight:normal"><input type="checkbox" id="mcons" required style="width:auto;margin-top:4px"> <span>I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request, as described in the <a href="/privacy/">Privacy Policy</a>. <span class="req">*</span></span></label></div>
 <input type="text" name="_honey" id="mhp" style="display:none" tabindex="-1" autocomplete="off">
 <div><button class="btn" id="msb" type="submit">Request mobile calibration</button></div>
 <p class="formmsg" id="mfm" role="status" aria-live="polite"></p>
@@ -319,9 +321,9 @@ if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.
 function sendMobile(e){{e.preventDefault();var f=document.getElementById('mf'),m=document.getElementById('mfm'),b=document.getElementById('msb');
 var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){{return !x.checkValidity()}});
 f.querySelectorAll('.invalid').forEach(function(x){{x.classList.remove('invalid')}});
-if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone and a valid email.';return false}}
+if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone and a valid email, and tick the consent box.';return false}}
 var g=function(i){{return document.getElementById(i).value}};
-var d={{name:g('mn'),shop:g('ms'),phone:g('mp'),email:g('me'),vehicle:g('mv'),city:g('mc'),details:g('mr'),_honey:g('mhp'),
+var d={{consent:(document.getElementById('mcons').checked?'yes':'no'),consent_text:'I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request, as described in the Privacy Policy.',consent_version:'v1 (2026-12-22)',consent_page:location.href,consent_time:new Date().toISOString(),name:g('mn'),shop:g('ms'),phone:g('mp'),email:g('me'),vehicle:g('mv'),city:g('mc'),details:g('mr'),_honey:g('mhp'),
 _subject:'Mobile calibration request - '+(g('mv')||g('mn'))+' ('+g('mc')+')',_replyto:g('me'),_template:'table',_captcha:'false'}};
 b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
@@ -868,9 +870,11 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
 
     # ---------- privacy
     page("/privacy/", "Privacy", "Privacy policy for adasecho.com.", wrap(f"""<div class="content"><h1>Privacy</h1>
-<p>This site uses Google Analytics to understand how visitors use it. Google Analytics uses cookies and collects information such as pages viewed, approximate location and device type. We don't sell personal information.</p>
-<p>When you send a calibration request, the form delivers it to us by email through FormSubmit, a form delivery service. We use it only to respond and schedule the work.</p>
-<p>Questions: <a href="mailto:{SITE['email']}">{SITE['email']}</a></p><p class="note">Last updated December 14, 2026.</p></div>"""), trail=[("Privacy", "/privacy/")], priority="0.2")
+<p>This site uses Google Analytics to understand how visitors use it. Google Analytics uses cookies and collects information such as pages viewed, approximate location and device type.</p>
+<p>When you send a calibration request, the form delivers it to us by email through FormSubmit, a form delivery service.</p>
+<p>With your consent, we share your name, contact details and vehicle information with a partner technician or another calibration provider near you so they can contact you about the job. ADAS Echo may receive a referral fee from the provider. It doesn't change what you pay.</p>
+<p>We keep each request, including your consent and when you gave it, as a record of the referral.</p>
+<p>Questions: <a href="mailto:{SITE['email']}">{SITE['email']}</a></p><p class="note">Last updated December 22, 2026.</p></div>"""), trail=[("Privacy", "/privacy/")], priority="0.2")
 
     # ---------- 404, sitemap, robots, headers
     page("/404/", "Page not found", "Page not found.", wrap("<h1>Page not found</h1><p>Try the <a href='/'>home page</a> or <a href='/services/'>services</a>.</p>"), priority="0")
