@@ -265,7 +265,7 @@ def build():
 <div class="row"><div><label for="n">Your name <span class="req">*</span></label><input id="n" name="name" autocomplete="name" required></div><div><label for="s">Shop or company</label><input id="s" name="shop" autocomplete="organization"></div></div>
 <div class="row"><div><label for="p">Phone <span class="req">*</span></label><input id="p" name="phone" type="tel" autocomplete="tel" required></div><div><label for="e">Email <span class="req">*</span></label><input id="e" name="email" type="email" autocomplete="email" required></div></div>
 <div class="row"><div><label for="v">VIN</label><input id="v" name="vin" maxlength="17" placeholder="17 characters"></div><div><label for="y">Year, make, model</label><input id="y" name="vehicle"></div></div>
-<div><label for="r">What was repaired?</label><select id="r" name="repair"><option>Windshield replacement</option><option>Front bumper / grille</option><option>Rear bumper / quarter panel</option><option>Side mirror</option><option>Wheel alignment</option><option>Collision, multiple areas</option><option>Warning light / not sure</option></select></div>
+<div><label for="r">What was repaired? <span class="req">*</span></label><select id="r" name="repair" required><option value="">Choose one</option><option>Windshield replacement</option><option>Front bumper / grille</option><option>Rear bumper / quarter panel</option><option>Side mirror</option><option>Wheel alignment</option><option>Collision, multiple areas</option><option>Warning light / not sure</option></select></div>
 <div class="row"><div><label for="c">City and state</label><input id="c" name="city" autocomplete="address-level2" placeholder="e.g. Charlotte, NC"></div><div><label for="w">When is the car ready?</label><input id="w" name="ready" placeholder="e.g. Thursday afternoon"></div></div>
 <div><label for="m">Anything else?</label><textarea id="m" name="message" rows="4"></textarea></div>
 <div><label class="chk" for="bcons" style="display:flex;gap:8px;align-items:flex-start;font-weight:normal"><input type="checkbox" id="bcons" required style="width:auto;margin-top:4px"> <span>I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request. I understand that providers are independent businesses and that ADAS Echo doesn't perform or guarantee their work and isn't responsible for the results, and that ADAS Echo may decline any request, as described in the <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>. <span class="req">*</span></span></label></div>
@@ -279,11 +279,11 @@ def build():
 function sendReq(e){{e.preventDefault();var f=document.getElementById('book'),m=document.getElementById('fm'),b=document.getElementById('sb');
 var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){{return !x.checkValidity()}});
 f.querySelectorAll('.invalid').forEach(function(x){{x.classList.remove('invalid')}});
-if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone and a valid email, and tick the consent box.';return false}}
+if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone, a valid email and what was repaired, and tick the consent box.';return false}}
 var g=function(i){{return document.getElementById(i).value}};
 var d={{consent:(document.getElementById('bcons').checked?'yes':'no'),consent_text:'I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request. I understand that providers are independent businesses and that ADAS Echo does not perform or guarantee their work and is not responsible for the results, as described in the Privacy Policy and Terms.',consent_version:'v3 (2026-12-22)',consent_page:location.href,consent_time:new Date().toISOString(),name:g('n'),shop:g('s'),phone:g('p'),email:g('e'),vin:g('v'),vehicle:g('y'),repair:g('r'),city:g('c'),ready:g('w'),message:g('m'),_honey:g('hp'),
 _subject:'Calibration request - '+(g('y')||g('n')),_replyto:g('e'),_template:'table',_captcha:'false'}};
-b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
+d._autoresponse='Thanks for your calibration request. We got it, and if we can connect you with a calibration technician near you, we usually reply within one business day. To add anything, email requests@adasecho.com. ADAS Echo';b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
 .then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
 if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, your request is in. We usually reply within one business day.'}})
@@ -334,7 +334,7 @@ if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].fo
 var g=function(i){{return document.getElementById(i).value}};
 var d={{consent:(document.getElementById('mcons').checked?'yes':'no'),consent_text:'I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request. I understand that providers are independent businesses and that ADAS Echo does not perform or guarantee their work and is not responsible for the results, as described in the Privacy Policy and Terms.',consent_version:'v3 (2026-12-22)',consent_page:location.href,consent_time:new Date().toISOString(),name:g('mn'),shop:g('ms'),phone:g('mp'),email:g('me'),vehicle:g('mv'),city:g('mc'),details:g('mr'),_honey:g('mhp'),
 _subject:'Mobile calibration request - '+(g('mv')||g('mn'))+' ('+g('mc')+')',_replyto:g('me'),_template:'table',_captcha:'false'}};
-b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
+d._autoresponse='Thanks for your calibration request. We got it, and if we can connect you with a calibration technician near you, we usually reply within one business day. To add anything, email requests@adasecho.com. ADAS Echo';b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
 .then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
 if(window.gtag)gtag('event','generate_lead',{{method:'mobile_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, your request is in. We usually reply within one business day.'}})
@@ -410,8 +410,11 @@ o.innerHTML=h;if(window.gtag)gtag('event','calibration_check',{{make:mk,year:yr,
         star = ' <span class="req">*</span>' if req else ''
         a = f' autocomplete="{ac}"' if ac else ''
         return f'<div><label for="{i}">{label}{star}</label><input id="{i}" type="{typ}"{a}{r}></div>'
-    def usel(i, label, opts):
-        return f'<div><label for="{i}">{label}</label><select id="{i}">{"".join(f"<option>{o}</option>" for o in opts)}</select></div>'
+    def usel(i, label, opts, choose=False):
+        first = '<option value="">Choose one</option>' if choose else ''
+        req = ' required' if choose else ''
+        star = ' <span class="req">*</span>' if choose else ''
+        return f'<div><label for="{i}">{label}{star}</label><select id="{i}"{req}>{first}{"".join(f"<option>{o}</option>" for o in opts)}</select></div>'
     body = wrap(f"""<div class="content"><h1>Used ADAS Calibration Equipment: Buy or Sell</h1>
 <p class="lead">Selling a calibration frame, targets or an ADAS scan tool you no longer use? Looking for a used system to start calibrating without paying full price? Tell us what you have or what you need, and we'll connect you with a match.</p>
 <p><a class="btn" href="/sell-adas-equipment/">Sell your equipment</a> <a class="btn" href="/used-adas-equipment/prices/">See used prices</a></p>
@@ -437,7 +440,7 @@ o.innerHTML=h;if(window.gtag)gtag('event','calibration_check',{{make:mk,year:yr,
 <div class="row">{uf('sp','Phone',True,'tel','tel')}{uf('se','Email',True,'email','email')}</div>
 <div class="row">{uf('sm','Brand and model',True)}{uf('sy','Year purchased')}</div>
 <div><label for="si">What's included (frame, targets, tablet, lasers)</label><textarea id="si" rows="3"></textarea></div>
-<div class="row">{usel('scd','Condition',['Like new','Good','Fair','Needs work'])}{usel('ssw','Software transferable?',['Not sure','Yes','No'])}</div>
+<div class="row">{usel('scd','Condition',['Like new','Good','Fair','Needs work'],True)}{usel('ssw','Software transferable?',['Not sure','Yes','No'])}</div>
 <div class="row">{uf('sa','Asking price')}{uf('sl','City and state',True)}</div>
 <input type="text" id="shp" style="display:none" tabindex="-1" autocomplete="off">
 <div><button class="btn" id="ssb" type="submit">Send equipment details</button></div>
@@ -448,7 +451,7 @@ o.innerHTML=h;if(window.gtag)gtag('event','calibration_check',{{make:mk,year:yr,
 <p class="note"><span class="req">*</span> Required</p>
 <div class="row">{uf('bn','Your name',True,ac='name')}{uf('bc','Shop or company',ac='organization')}</div>
 <div class="row">{uf('bp','Phone',True,'tel','tel')}{uf('be','Email',True,'email','email')}</div>
-<div class="row">{usel('bt','Type',['Mobile kit','In-shop frame','Targets only','Scan tool or tablet','Not sure'])}{uf('bb','Budget')}</div>
+<div class="row">{usel('bt','Type',['Mobile kit','In-shop frame','Targets only','Scan tool or tablet','Not sure'],True)}{uf('bb','Budget')}</div>
 <div><label for="bw">What are you looking for? (brands, systems to calibrate)</label><textarea id="bw" rows="3"></textarea></div>
 <div class="row">{uf('bl','City and state',True)}<div></div></div>
 <input type="text" id="bhp" style="display:none" tabindex="-1" autocomplete="off">
@@ -465,10 +468,10 @@ var g=function(i){{return document.getElementById(i).value}},d;
 if(k=='s'){{d={{type:'SELLING',name:g('sn'),company:g('sc'),phone:g('sp'),email:g('se'),equipment:g('sm'),year:g('sy'),included:g('si'),condition:g('scd'),software_transferable:g('ssw'),asking:g('sa'),location:g('sl'),_honey:g('shp'),_subject:'Used equipment - SELLING '+g('sm')+' ('+g('sl')+')'}}}}
 else{{d={{type:'BUYING',name:g('bn'),company:g('bc'),phone:g('bp'),email:g('be'),looking_for:g('bt'),budget:g('bb'),details:g('bw'),location:g('bl'),_honey:g('bhp'),_subject:'Used equipment - BUYING '+g('bt')+' ('+g('bl')+')'}}}}
 d._replyto=d.email;d._template='table';d._captcha='false';
-b.disabled=true;var bt=b.textContent;b.textContent='Sending...';m.className='formmsg';m.textContent='';
+d._autoresponse='Thanks for your used equipment request. We got it, and we’ll get back to you if we find a match. To add anything, email requests@adasecho.com. ADAS Echo';b.disabled=true;var bt=b.textContent;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
 .then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
-if(window.gtag)gtag('event','generate_lead',{{method:k=='s'?'used_sell_form':'used_buy_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, it\'s in. We usually reply within one business day.'}})
+if(window.gtag)gtag('event','generate_lead',{{method:k=='s'?'used_sell_form':'used_buy_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, it’s in. We usually reply within one business day.'}})
 .catch(function(){{b.disabled=false;b.textContent=bt;m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
 </script>""")
     page("/used-adas-equipment/", "Used ADAS Calibration Equipment for Sale: Buy or Sell", "Buy or sell used ADAS calibration equipment: mobile kits, calibration frames, targets and scan tools. Tell us what you have or need and we'll connect you with a match.", body, trail=[("Used ADAS equipment", "/used-adas-equipment/")], extra_schema=[ufaq[1]], priority="0.8")
@@ -481,7 +484,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:k=='s'?'used_sell_form':'us
 <div class="row">{uf('sp','Phone',True,'tel','tel')}{uf('se','Email',True,'email','email')}</div>
 <div class="row">{uf('sm','Brand and model',True)}{uf('sy','Year purchased')}</div>
 <div><label for="si">What's included (frame, targets, tablet, lasers)</label><textarea id="si" rows="3"></textarea></div>
-<div class="row">{usel('scd','Condition',['Like new','Good','Fair','Needs work'])}{usel('ssw','Software transferable?',['Not sure','Yes','No'])}</div>
+<div class="row">{usel('scd','Condition',['Like new','Good','Fair','Needs work'],True)}{usel('ssw','Software transferable?',['Not sure','Yes','No'])}</div>
 <div class="row">{uf('sa','Asking price')}{uf('sl','City and state',True)}</div>
 <input type="text" id="shp" style="display:none" tabindex="-1" autocomplete="off">
 <div><button class="btn" id="ssb" type="submit">Send equipment details</button></div>
@@ -495,7 +498,7 @@ if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].fo
 var g=function(i){{return document.getElementById(i).value}},d;
 d={{type:'SELLING',name:g('sn'),company:g('sc'),phone:g('sp'),email:g('se'),equipment:g('sm'),year:g('sy'),included:g('si'),condition:g('scd'),software_transferable:g('ssw'),asking:g('sa'),location:g('sl'),_honey:g('shp'),_subject:'Used equipment - SELLING '+g('sm')+' ('+g('sl')+')'}};
 d._replyto=d.email;d._template='table';d._captcha='false';
-b.disabled=true;var bt=b.textContent;b.textContent='Sending...';m.className='formmsg';m.textContent='';
+d._autoresponse='Thanks for your used equipment request. We got it, and we’ll get back to you if we find a match. To add anything, email requests@adasecho.com. ADAS Echo';b.disabled=true;var bt=b.textContent;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
 .then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
 if(window.gtag)gtag('event','generate_lead',{{method:'used_sell_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, it\\'s in. We usually reply within one business day.'}})
@@ -626,7 +629,7 @@ if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].fo
 var g=function(i){{return document.getElementById(i).value}};
 var d={{name:g('pn'),business:g('pc'),phone:g('pp'),email:g('pe'),area:g('pa'),zips:g('pz'),certificate_of_insurance:g('pi'),insurers:g('pr'),equipment:g('pq'),certifications:g('px'),_honey:g('php'),
 _subject:'Partner technician application - '+(g('pc')||g('pn')),_replyto:g('pe'),_template:'table',_captcha:'false'}};
-b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
+d._autoresponse='Thanks for applying to the ADAS Echo technician network. We got your details and usually reply within a few business days. Questions? Email requests@adasecho.com. ADAS Echo';b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
 .then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
 if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, we got your application and will be in touch within a few business days.'}})
