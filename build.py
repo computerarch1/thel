@@ -258,7 +258,7 @@ def build():
     # ---------- book
     opts = "".join(f"<option>{c}</option>" for c in SITE["area"] + SITE["area_wnc"] + ["Other"])
     body = wrap(f"""<h1>Request a calibration</h1>
-<p class="lead">Send the details and within one business day we'll connect you with a calibration technician near you.</p>
+<p class="lead">Send the details and we'll usually connect you with a calibration technician near you within one business day.</p>
 <form class="book" id="book" onsubmit="return sendReq(event)" novalidate>
 <p class="note"><span class="req">*</span> Required</p>
 <div class="row"><div><label for="n">Your name <span class="req">*</span></label><input id="n" name="name" autocomplete="name" required></div><div><label for="s">Shop or company</label><input id="s" name="shop" autocomplete="organization"></div></div>
@@ -267,7 +267,7 @@ def build():
 <div><label for="r">What was repaired?</label><select id="r" name="repair"><option>Windshield replacement</option><option>Front bumper / grille</option><option>Rear bumper / quarter panel</option><option>Side mirror</option><option>Wheel alignment</option><option>Collision, multiple areas</option><option>Warning light / not sure</option></select></div>
 <div class="row"><div><label for="c">City and state</label><input id="c" name="city" autocomplete="address-level2" placeholder="e.g. Charlotte, NC"></div><div><label for="w">When is the car ready?</label><input id="w" name="ready" placeholder="e.g. Thursday afternoon"></div></div>
 <div><label for="m">Anything else?</label><textarea id="m" name="message" rows="4"></textarea></div>
-<div><label class="chk" for="bcons" style="display:flex;gap:8px;align-items:flex-start;font-weight:normal"><input type="checkbox" id="bcons" required style="width:auto;margin-top:4px"> <span>I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request. I understand that providers are independent businesses and that ADAS Echo doesn't perform or guarantee their work and isn't responsible for the results, as described in the <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>. <span class="req">*</span></span></label></div>
+<div><label class="chk" for="bcons" style="display:flex;gap:8px;align-items:flex-start;font-weight:normal"><input type="checkbox" id="bcons" required style="width:auto;margin-top:4px"> <span>I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request. I understand that providers are independent businesses and that ADAS Echo doesn't perform or guarantee their work and isn't responsible for the results, and that ADAS Echo may decline any request, as described in the <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>. <span class="req">*</span></span></label></div>
 <input type="text" name="_honey" id="hp" style="display:none" tabindex="-1" autocomplete="off">
 <div><button class="btn" id="sb" type="submit">Send request</button></div>
 <p class="note">Some requests are handled by partner technicians. ADAS Echo may earn a referral fee from them. It doesn't change what you pay.</p>
@@ -280,15 +280,15 @@ var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){{retu
 f.querySelectorAll('.invalid').forEach(function(x){{x.classList.remove('invalid')}});
 if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone and a valid email, and tick the consent box.';return false}}
 var g=function(i){{return document.getElementById(i).value}};
-var d={{consent:(document.getElementById('bcons').checked?'yes':'no'),consent_text:'I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request. I understand that providers are independent businesses and that ADAS Echo does not perform or guarantee their work and is not responsible for the results, as described in the Privacy Policy and Terms.',consent_version:'v2 (2026-12-22)',consent_page:location.href,consent_time:new Date().toISOString(),name:g('n'),shop:g('s'),phone:g('p'),email:g('e'),vin:g('v'),vehicle:g('y'),repair:g('r'),city:g('c'),ready:g('w'),message:g('m'),_honey:g('hp'),
+var d={{consent:(document.getElementById('bcons').checked?'yes':'no'),consent_text:'I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request. I understand that providers are independent businesses and that ADAS Echo does not perform or guarantee their work and is not responsible for the results, as described in the Privacy Policy and Terms.',consent_version:'v3 (2026-12-22)',consent_page:location.href,consent_time:new Date().toISOString(),name:g('n'),shop:g('s'),phone:g('p'),email:g('e'),vin:g('v'),vehicle:g('y'),repair:g('r'),city:g('c'),ready:g('w'),message:g('m'),_honey:g('hp'),
 _subject:'Calibration request - '+(g('y')||g('n')),_replyto:g('e'),_template:'table',_captcha:'false'}};
 b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
 .then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
-if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, your request is in. We will reply within one business day.'}})
+if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, your request is in. We usually reply within one business day.'}})
 .catch(function(){{b.disabled=false;b.textContent='Send request';m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
 </script>""")
-    page("/book/", "Request an ADAS Calibration", "Request ADAS calibration near you. Send the vehicle and what was repaired and we'll connect you with a calibration technician within one business day.", body, trail=[("Request a calibration", "/book/")], priority="0.9")
+    page("/book/", "Request an ADAS Calibration", "Request ADAS calibration near you. Send the vehicle and what was repaired and we'll usually connect you with a calibration technician within one business day.", body, trail=[("Request a calibration", "/book/")], priority="0.9")
 
     # ---------- mobile ADAS calibration lead page
     mopts = "".join(f"<option>{c}</option>" for c in SITE["area"] + SITE["area_wnc"] + ["Other"])
@@ -319,7 +319,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'book_form'}});f.reset();b.
 <div class="row"><div><label for="mp">Phone <span class="req">*</span></label><input id="mp" name="phone" type="tel" autocomplete="tel" required></div><div><label for="me">Email <span class="req">*</span></label><input id="me" name="email" type="email" autocomplete="email" required></div></div>
 <div class="row"><div><label for="mv">Year, make, model</label><input id="mv" name="vehicle"></div><div><label for="mc">City and state</label><input id="mc" name="city" autocomplete="address-level2" placeholder="e.g. Atlanta, GA"></div></div>
 <div><label for="mr">What was repaired or what's the warning?</label><textarea id="mr" name="details" rows="3"></textarea></div>
-<div><label class="chk" for="mcons" style="display:flex;gap:8px;align-items:flex-start;font-weight:normal"><input type="checkbox" id="mcons" required style="width:auto;margin-top:4px"> <span>I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request. I understand that providers are independent businesses and that ADAS Echo doesn't perform or guarantee their work and isn't responsible for the results, as described in the <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>. <span class="req">*</span></span></label></div>
+<div><label class="chk" for="mcons" style="display:flex;gap:8px;align-items:flex-start;font-weight:normal"><input type="checkbox" id="mcons" required style="width:auto;margin-top:4px"> <span>I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request. I understand that providers are independent businesses and that ADAS Echo doesn't perform or guarantee their work and isn't responsible for the results, and that ADAS Echo may decline any request, as described in the <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>. <span class="req">*</span></span></label></div>
 <input type="text" name="_honey" id="mhp" style="display:none" tabindex="-1" autocomplete="off">
 <div><button class="btn" id="msb" type="submit">Request mobile calibration</button></div>
 <p class="formmsg" id="mfm" role="status" aria-live="polite"></p>
@@ -331,12 +331,12 @@ var bad=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){{retu
 f.querySelectorAll('.invalid').forEach(function(x){{x.classList.remove('invalid')}});
 if(bad.length){{bad.forEach(function(x){{x.classList.add('invalid')}});bad[0].focus();m.className='formmsg err';m.textContent='Please fill in your name, phone and a valid email, and tick the consent box.';return false}}
 var g=function(i){{return document.getElementById(i).value}};
-var d={{consent:(document.getElementById('mcons').checked?'yes':'no'),consent_text:'I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request. I understand that providers are independent businesses and that ADAS Echo does not perform or guarantee their work and is not responsible for the results, as described in the Privacy Policy and Terms.',consent_version:'v2 (2026-12-22)',consent_page:location.href,consent_time:new Date().toISOString(),name:g('mn'),shop:g('ms'),phone:g('mp'),email:g('me'),vehicle:g('mv'),city:g('mc'),details:g('mr'),_honey:g('mhp'),
+var d={{consent:(document.getElementById('mcons').checked?'yes':'no'),consent_text:'I agree that ADAS Echo can share my name, contact details and vehicle information with calibration providers for this request. I understand that providers are independent businesses and that ADAS Echo does not perform or guarantee their work and is not responsible for the results, as described in the Privacy Policy and Terms.',consent_version:'v3 (2026-12-22)',consent_page:location.href,consent_time:new Date().toISOString(),name:g('mn'),shop:g('ms'),phone:g('mp'),email:g('me'),vehicle:g('mv'),city:g('mc'),details:g('mr'),_honey:g('mhp'),
 _subject:'Mobile calibration request - '+(g('mv')||g('mn'))+' ('+g('mc')+')',_replyto:g('me'),_template:'table',_captcha:'false'}};
 b.disabled=true;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
 .then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
-if(window.gtag)gtag('event','generate_lead',{{method:'mobile_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, your request is in. We will reply within one business day.'}})
+if(window.gtag)gtag('event','generate_lead',{{method:'mobile_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, your request is in. We usually reply within one business day.'}})
 .catch(function(){{b.disabled=false;b.textContent='Request mobile calibration';m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
 </script>""")
     page("/mobile-adas-calibration/", "Mobile ADAS Calibration in the Triangle and Western NC", "Request mobile ADAS calibration at your shop in Raleigh, Durham, Chapel Hill, Cary, Asheville and Western NC. We connect you with a qualified technician in our network.", body, trail=[("Mobile ADAS calibration", "/mobile-adas-calibration/")], extra_schema=[mfaq[1]], priority="0.9")
@@ -467,7 +467,7 @@ d._replyto=d.email;d._template='table';d._captcha='false';
 b.disabled=true;var bt=b.textContent;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
 .then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
-if(window.gtag)gtag('event','generate_lead',{{method:k=='s'?'used_sell_form':'used_buy_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, it\'s in. We will reply within one business day.'}})
+if(window.gtag)gtag('event','generate_lead',{{method:k=='s'?'used_sell_form':'used_buy_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, it\'s in. We usually reply within one business day.'}})
 .catch(function(){{b.disabled=false;b.textContent=bt;m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
 </script>""")
     page("/used-adas-equipment/", "Used ADAS Calibration Equipment for Sale: Buy or Sell", "Buy or sell used ADAS calibration equipment: mobile kits, calibration frames, targets and scan tools. Tell us what you have or need and we'll connect you with a match.", body, trail=[("Used ADAS equipment", "/used-adas-equipment/")], extra_schema=[ufaq[1]], priority="0.8")
@@ -497,7 +497,7 @@ d._replyto=d.email;d._template='table';d._captcha='false';
 b.disabled=true;var bt=b.textContent;b.textContent='Sending...';m.className='formmsg';m.textContent='';
 fetch('https://formsubmit.co/ajax/773b7b1d6625880dd2ae1a2cdd4aa6ec',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},body:JSON.stringify(d)}})
 .then(function(r){{return r.json().then(function(j){{return [r.ok,j]}})}}).then(function(x){{if(!x[0]||String(x[1].success)==='false')throw 0;
-if(window.gtag)gtag('event','generate_lead',{{method:'used_sell_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, it\\'s in. We will reply within one business day.'}})
+if(window.gtag)gtag('event','generate_lead',{{method:'used_sell_form'}});f.reset();b.textContent='Sent';m.className='formmsg ok';m.textContent='Thanks, it\\'s in. We usually reply within one business day.'}})
 .catch(function(){{b.disabled=false;b.textContent=bt;m.className='formmsg err';m.innerHTML='Something went wrong. Please email <a href="mailto:{SITE['email']}">{SITE['email']}</a> or try again.'}});return false}}
 </script>"""
 
@@ -918,6 +918,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
 <p>This site uses Google Analytics to understand how visitors use it. Google Analytics uses cookies and collects information such as pages viewed, approximate location and device type.</p>
 <p>When you send a calibration request, the form delivers it to us by email through FormSubmit, a form delivery service.</p>
 <p>With your consent, we share your name, contact details and vehicle information with a partner technician or another calibration provider near you so they can contact you about the job. ADAS Echo may receive a referral fee from the provider. It doesn't change what you pay.</p>
+<p>When you send a diesel DPF request, the form delivers it to us by email through FormSubmit. With your consent, we share your name, contact details and vehicle information with an independent diesel repair provider near you so they can contact you about the job. ADAS Echo may receive a referral fee from the provider. It doesn't change what you pay.</p>
 <p>We keep each request, including your consent and when you gave it, as a record of the referral.</p>
 <p>Questions: <a href="mailto:{SITE['email']}">{SITE['email']}</a></p><p class="note">Last updated December 22, 2026.</p></div>"""), trail=[("Privacy", "/privacy/")], priority="0.2")
 
@@ -926,6 +927,9 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
     page("/terms/", "Terms of Use", "Terms of use for adasecho.com and ADAS Echo referrals.", wrap(f"""<div class="content"><h1>Terms of use</h1>
 <h2>What ADAS Echo does</h2>
 <p>ADAS Echo connects drivers, body shops and other businesses with independent ADAS calibration technicians and providers, and publishes general information about ADAS calibration. Providers are independent businesses, not employees or agents of ADAS Echo. ADAS Echo doesn't perform, supervise, inspect or guarantee their work.</p>
+<p>ADAS Echo also connects drivers and fleets with independent diesel repair providers for diesel particulate filter (DPF) work. The same terms apply to those referrals: providers are independent businesses, and ADAS Echo doesn't perform, supervise, inspect or guarantee their work.</p>
+<h2>Requests</h2>
+<p>ADAS Echo may decline, ignore or stop working on any request at its sole discretion, for any reason or no reason, without notice. Sending a request doesn't oblige ADAS Echo to reply, refer it or find a provider. Reply times on this site are goals, not promises.</p>
 <h2>Your agreement with the provider</h2>
 <p>Any agreement for calibration or other work is between you and the provider. Each provider is solely responsible for its services, pricing, scheduling, workmanship, insurance and following the automaker's procedures. ADAS Echo may receive a referral fee from the provider. It doesn't change what you pay.</p>
 <h2>No warranty and limits on liability</h2>
@@ -942,6 +946,11 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
     page("/404/", "Page not found", "Page not found.", wrap("<h1>Page not found</h1><p>Try the <a href='/'>home page</a> or <a href='/services/'>services</a>.</p>"), priority="0")
     shutil.move(os.path.join(OUT, "404", "index.html"), os.path.join(OUT, "404.html")); os.rmdir(os.path.join(OUT, "404"))
     PAGES[:] = [p for p in PAGES if p[0] != "/404/"]
+    # ---------- DPF test section (hand-written static pages, not linked from ADAS pages)
+    _st = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "dpf")
+    if os.path.isdir(_st):
+        shutil.copytree(_st, os.path.join(OUT, "dpf"), dirs_exist_ok=True)
+        PAGES.extend([("/dpf/", "0.6"), ("/dpf/codes/", "0.5"), ("/dpf/clean-or-replace/", "0.5")])
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"<url><loc>{U}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for p, pr in PAGES) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)

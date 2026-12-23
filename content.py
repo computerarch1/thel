@@ -14,7 +14,7 @@ SITE = {
 BOOK_CTA = """
 <section class="cta">
   <h2>Have a car that needs calibrating?</h2>
-  <p>Send the vehicle and what was repaired. Within one business day we'll connect you with a calibration technician near you.</p>
+  <p>Send the vehicle and what was repaired. We usually connect you with a calibration technician near you within one business day.</p>
   <a class="btn" href="/book/">Request a calibration</a>
 </section>"""
 
