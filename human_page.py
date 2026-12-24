@@ -41,7 +41,7 @@ fetch('https://formsubmit.co/ajax/6f9c3cdb6d1944369bbd2023478cf137',{method:'POS
 </script>
 """
 p = dict(path="/services/human-content-writing/", short="Human Content Writing",
-         title="Human Content Writing Services", h1="Human Content Writing Services",
+         title="Human Content Writer and Writing Services", h1="Human Content Writing Services",
          kicker="Services", desc="Human content writing services from Jonathan at Thel: blogs, ad copy, magazines and newspapers, plus a network of human writers for bigger projects.",
          lede=gen2.e(INTRO), body="<h2>Samples</h2>\n" + samples + '<h2 id="contact">Contact</h2>\n' + FORM,
          disclose=False, schema_type="Service", crumbs=[("Services", gen2.U + "/services/")], script=SCRIPT)
