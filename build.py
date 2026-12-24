@@ -854,7 +854,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
          trail=[("Guides", "/guides/")], priority="0.7")
     for g in GUIDES:
         fh, fs = faq_block(g["faq"])
-        gpub = GUIDE_UPDATED.get(g["slug"], TODAY) if g["slug"] in ("adas-statistics", "adas-recalls-2026", "tesla-approved-body-shops", "fmvss-127-explained", "ultrasonic-sensors-adas", "dynamic-adas-calibration", "static-adas-calibration", "adas-dtc-codes") else TODAY
+        gpub = GUIDE_UPDATED.get(g["slug"], TODAY) if g["slug"] in ("adas-statistics", "adas-recalls-2026", "tesla-approved-body-shops", "fmvss-127-explained", "ultrasonic-sensors-adas", "dynamic-adas-calibration", "static-adas-calibration", "adas-dtc-codes", "adas-calibration-training-certification") else TODAY
         gmod = GUIDE_UPDATED.get(g["slug"], TODAY)
         art = {"@type": "Article", "headline": g["title"], "description": g["desc"], "datePublished": gpub, "dateModified": gmod,
                "author": {"@type": "Organization", "name": SITE["name"], "url": U + "/"}, "publisher": {"@id": U + "/#business"}, "mainEntityOfPage": U + f"/guides/{g['slug']}/"}
