@@ -415,4 +415,10 @@ for _g in GUIDES:
 from content_dec22 import START_GUIDE
 GUIDES.append(START_GUIDE)
 
+from content_dec23 import TRAINING_GUIDE
+GUIDES.append(TRAINING_GUIDE)
+for _g in GUIDES:
+    if _g["slug"] == "start-adas-calibration-business":
+        _g["body"] = _g["body"].replace("<p>Shops and insurers increasingly ask who trained your techs, so keep the certificates.</p>", '<p>Shops and insurers increasingly ask who trained your techs, so keep the certificates. Compare the options in our <a href="/guides/adas-calibration-training-certification/">ADAS calibration training and certification guide</a>.</p>', 1)
+
 from content_national import NATIONAL_CITIES, NATIONAL_PRICE_NOTE, LISTINGS_AS_OF
