@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDTGTNX2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Would Kant Think of AI? Autonomy, Ethics and the Categorical Imperative | Thel</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://www.thelgrowth.com/guides/what-would-kant-think-of-ai/">
+<meta name="description" content="What Immanuel Kant&#x27;s philosophy says about AI: whether machines can think or be moral agents, the categorical imperative and AI alignment, and how to use AI without treating people as mere means.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Would Kant Think of AI? Autonomy, Ethics and the Categorical Imperative">
+<meta property="og:description" content="What Immanuel Kant&#x27;s philosophy says about AI: whether machines can think or be moral agents, the categorical imperative and AI alignment, and how to use AI without treating people as mere means.">
+<meta property="og:url" content="https://www.thelgrowth.com/guides/what-would-kant-think-of-ai/">
+<meta property="og:image" content="https://www.thelgrowth.com/logo-square.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3efe6;--ink:#111;--ink-soft:#4a4743;--wash:#8a857c;--rule:#d9d3c7;
+--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--brush:'Shippori Mincho','Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:21px;line-height:1.65}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:var(--ink);text-underline-offset:3px}
+.top{max-width:720px;margin:0 auto;padding:28px 24px 0;display:flex;justify-content:space-between;align-items:baseline}
+.mark{font-family:var(--brush);font-weight:800;font-size:34px;text-decoration:none;letter-spacing:-.02em}
+.nav a{font-family:var(--brush);font-size:12px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);margin-left:18px}
+main{max-width:720px;margin:0 auto;padding:40px 24px 100px}
+.kicker{font-family:var(--brush);font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--wash)}
+h1{font-family:var(--brush);font-weight:800;font-size:clamp(34px,6vw,50px);line-height:1.12;margin:14px 0 12px;letter-spacing:-.01em}
+.meta{color:var(--wash);font-size:16px;margin-bottom:34px}
+h2{font-family:var(--brush);font-weight:800;font-size:27px;line-height:1.25;margin:46px 0 14px}
+p{margin:0 0 18px}
+.lede{font-size:24px;line-height:1.5}
+b{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45;margin:8px 0 24px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--brush);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:500}
+td:first-child{font-weight:600;white-space:nowrap}
+.steps{padding-left:22px;margin-bottom:20px}
+.steps li{margin:6px 0}
+details.faq{border-bottom:1px solid var(--rule);padding:12px 0}
+details.faq summary{cursor:pointer;font-weight:600;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:'+';display:inline-block;width:22px;color:var(--wash)}
+details.faq[open] summary::before{content:'\2212'}
+details.faq p{margin:10px 0 4px 22px;color:var(--ink-soft)}
+.sources{padding-left:20px;font-size:16px;line-height:1.5;color:var(--ink-soft)}
+.sources li{margin:4px 0}
+.call{display:inline-block;margin-top:10px;padding:12px 30px;background:var(--ink);color:var(--paper);font-family:var(--brush);font-size:13px;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.cta{margin-top:54px;text-align:center}
+footer{text-align:center;color:var(--wash);font-size:15px;letter-spacing:.1em;padding:0 0 60px}
+.card{display:block;text-decoration:none;border-top:1px solid var(--rule);padding:22px 0}
+.card h2{margin:6px 0 8px;font-size:26px}
+.card p{color:var(--ink-soft);margin:0}
+@media (max-width:560px){body{font-size:19px}.lede{font-size:21px}thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border-bottom:1px solid var(--rule);padding:10px 0}td{border:0;padding:3px 0}td:first-child{font-size:20px;white-space:normal}td:not(:first-child)::before{content:attr(data-label);display:block;font-family:var(--brush);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--wash)}}
+h3{font-family:var(--brush);font-weight:800;font-size:21px;line-height:1.3;margin:30px 0 10px}
+</style><style>.note{border:1px solid var(--rule);padding:14px 18px;font-size:17px;line-height:1.5;color:var(--ink-soft);margin:0 0 28px}.cs-src{font-size:16px;color:var(--wash);margin:-6px 0 12px}.take{border-left:2px solid var(--ink);padding-left:14px}</style><style>
+.tool{border:1px solid var(--rule);padding:22px 22px 8px;margin:10px 0 30px}
+.tool label{display:block;font-family:var(--brush);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+.tool input,.tool select,.tool textarea{width:100%;font:inherit;font-size:18px;padding:9px 10px;border:1px solid var(--rule);background:#fbf9f4;color:var(--ink);margin:0 0 16px;border-radius:2px}
+.tool .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.tool button{font-family:var(--brush);font-size:13px;letter-spacing:.3em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;padding:12px 26px;cursor:pointer;border-radius:2px;margin:0 0 16px}
+.out{background:#fbf9f4;border-left:2px solid var(--ink);padding:14px 18px;margin:0 0 18px}
+.out p{margin:0 0 8px}.out ol{margin:0 0 8px 20px}.msg{font-size:17px;color:var(--ink-soft)}
+@media (max-width:560px){.tool .row{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.thelgrowth.com/#org",
+   "name": "Thel LLC",
+   "url": "https://www.thelgrowth.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.thelgrowth.com/logo-square.png"
+   }
+  },
+  {
+   "@type": "Article",
+   "@id": "https://www.thelgrowth.com/guides/what-would-kant-think-of-ai/#main",
+   "headline": "What Would Kant Think of AI? Autonomy, Ethics and the Categorical Imperative",
+   "description": "What Immanuel Kant's philosophy says about AI: whether machines can think or be moral agents, the categorical imperative and AI alignment, and how to use AI without treating people as mere means.",
+   "url": "https://www.thelgrowth.com/guides/what-would-kant-think-of-ai/",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "author": {
+    "@type": "Person",
+    "name": "Jonathan",
+    "worksFor": {
+     "@id": "https://www.thelgrowth.com/#org"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.thelgrowth.com/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.thelgrowth.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://www.thelgrowth.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "What Would Kant Think of AI?",
+     "item": "https://www.thelgrowth.com/guides/what-would-kant-think-of-ai/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What would Kant say about AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "He would likely say current AI doesn't think or choose in his sense, because it follows rules and patterns it didn't give itself. So it can't be a moral agent. His main concern would be whether people use AI in ways that treat others merely as a means, through data use without consent, deception or exploiting attention and labor."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Could AI ever be a moral agent according to Kant?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not as AI works today. Kant ties moral worth to autonomy: a rational being giving itself the moral law and acting from duty. A system following rules set by its developers is heteronomous. Kant doesn't say a machine with real autonomy is impossible, but scholars generally agree today's systems don't have it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can the categorical imperative be used to align AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Some researchers propose it: write an AI's rules as maxims and test whether each could hold as a universal law. Critics say Kant's rules are too rigid for messy situations. Even supporters concede the AI isn't being moral itself. It's following a Kantian rulebook its builders chose."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Kant AI a company?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, Kant AI is also the name of a software company. This guide is about the philosopher Immanuel Kant and what his ideas mean for artificial intelligence."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who wrote Kant and Artificial Intelligence?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's an essay collection edited by Hyeongjoo Kim and Dieter Sch\u00f6necker, published by De Gruyter in 2022 and free to read on OAPEN."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top"><a class="mark" href="/">Thel</a><nav class="nav"><a href="/case-studies/">Case studies</a><a href="/guides/">Guides</a><a href="https://calendly.com/thelagency">Book a call</a></nav></header>
+
+<main>
+<p class="kicker">Guides · Philosophy and AI</p>
+<h1>What Would Kant Think of AI?</h1>
+<p class="meta">By Jonathan, Thel &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
+<p class="meta disclosure">Researched and drafted with Claude, Anthropic's AI assistant, with sources linked throughout.</p>
+<p class="lede">Kant's answer, drawn from his own books and the philosophers applying them to AI today.</p>
+
+<div class="out"><p><strong>Short answer:</strong> Kant would likely say today's AI doesn't think or choose in his sense, so it can't be a moral agent or be blamed. He'd care most about how people use it: whether it treats anyone merely as a means, as data, attention or labor for someone else. He probably wouldn't fear it taking over, because on his view rule-following, however complex, isn't the same as the free, self-directed reason that makes a person a person.</p></div>
+
+<p>Immanuel Kant (1724-1804) never saw a computer, but two of his big questions sit right under today's AI debates: what it takes to know and think, and what it takes to act morally. This page goes deeper on Kant than the short section in our <a href="/guides/what-would-socrates-think-of-ai/">What Would Socrates Think of AI?</a> guide, using his own books and the philosophers applying them to AI now.</p>
+
+<h2>Could AI think? Kant's theory of knowledge</h2>
+<p>In the <em>Critique of Pure Reason</em> (1781), Kant argued that knowledge needs two things working together: raw input from the senses and concepts the mind actively applies to it. In the 1855 Meiklejohn translation: "Thoughts without content are void; intuitions without conceptions, blind." The mind isn't a passive container. It organizes experience through its own activity, which Kant called spontaneity.</p>
+<p>A large language model has a kind of content, billions of words, and a kind of structure, the patterns it learned. But it has no senses, no experience of the world and, on Kant's account, none of the self-directed activity that turns input into understanding. Writing in Time, Johns Hopkins philosopher William Egginton argues that Kant doesn't rule out machines with those abilities, but says they won't get there just by following ever more complex instructions or crunching more data. An AI picking the most likely next word isn't choosing, Egginton writes, and can't feel regret (<a href="https://time.com/6309281/immanuel-kant-ai-essay/" target="_blank" rel="noopener">Time, 2023</a>).</p>
+<p>Not every Kant scholar draws the line in the same place. In the essay collection <em>Kant and Artificial Intelligence</em>, edited by Hyeongjoo Kim and Dieter Schönecker, one chapter notes that neuroscientists and cognitive scientists have borrowed Kant's idea of spontaneity to describe how brains generate their own activity, and asks whether something similar could ever be built (<a href="https://library.oapen.org/bitstream/handle/20.500.12657/57223/9783110706611.pdf?sequence=1" target="_blank" rel="noopener">De Gruyter, 2022, free on OAPEN</a>).</p>
+
+<h2>Could AI be a moral agent? Autonomy</h2>
+<p>For Kant, an action has moral worth only when a rational being gives itself the moral law and acts from duty. He called this autonomy. Acting on rules handed down by someone else, or on desires and rewards, is heteronomy, and it carries no moral worth even when the outcome is good.</p>
+<p>That's a hard test for AI. A model trained to follow its developers' rules, and rewarded for answers people rate well, is close to the textbook case of heteronomy. A 2025 University of Kansas study by philosopher Sanwoolu concedes that AI systems are nonmoral agents in Kant's sense, but argues they can still be built to behave in line with Kantian principles: AI can imitate morality without having it (<a href="https://philosophy.ku.edu/news/article/ai-can-imitate-morality-without-actually-possessing-it-new-philosophy-study-finds" target="_blank" rel="noopener">University of Kansas, 2025</a>). The practical upshot: when an AI does something wrong, Kant would hold the people who built and deployed it responsible, not the system.</p>
+
+<h2>Can AI follow the categorical imperative?</h2>
+<p>Kant's best-known test for a rule of action is the formula of universal law. In the 1873 Abbott translation of the <em>Groundwork of the Metaphysics of Morals</em>: "Act only on that maxim whereby thou canst at the same time will that it should become a universal law." If everyone acting on your rule would make the rule self-defeating, like lying when it suits you, the rule fails.</p>
+<p>Some researchers see this as a usable framework for alignment: write an AI system's rules as maxims and test whether they could hold as universal laws (<a href="https://philosophy.ku.edu/news/article/ai-can-imitate-morality-without-actually-possessing-it-new-philosophy-study-finds" target="_blank" rel="noopener">University of Kansas</a>). Others use Kantian ethics to ground fairness rules for algorithms (<a href="https://arxiv.org/pdf/2311.05227" target="_blank" rel="noopener">Kantian Deontology Meets AI Alignment, arXiv</a>). Critics answer that Kant's rules are too rigid and ignore context. Sanwoolu's reply is that Kant leaves room for practical judgment in applying them. The catch, for Kant, is that a machine can apply a maxim without ever willing it, which is the part that makes an action moral.</p>
+
+<h2>How Kant would judge the way we use AI</h2>
+<p>The formula of humanity is where Kant speaks most directly to AI today. In Abbott's translation: "So act as to treat humanity, whether in thine own person or in that of any other, in every case as an end withal, never as means only." Things have a price; persons have dignity.</p>
+<p>Applied to AI, that raises questions Kant would likely ask of any company using it:</p>
+<ul>
+<li><strong>Data.</strong> Were people's writing, photos or records used to train or run the system with their informed consent, or just taken?</li>
+<li><strong>Deception.</strong> Does the customer know they're talking to a chatbot? Persuading someone with a fake human, or a fake review, uses them merely as a means.</li>
+<li><strong>Attention.</strong> Is the system built to serve the user, or to keep them scrolling for someone else's benefit?</li>
+<li><strong>Labor.</strong> Are the people labeling data, moderating content or being replaced treated as ends, or as costs?</li>
+<li><strong>Your own use.</strong> Kant applied the formula to yourself too. Handing your judgment, or your own thinking, to a tool may treat your own reason as a mere means.</li>
+</ul>
+<p>Philosophers are already applying the formula of humanity to how people use chatbots (<a href="https://research-information.bris.ac.uk/en/publications/the-formula-of-humanity-and-ai-use/" target="_blank" rel="noopener">University of Bristol</a>).</p>
+
+<h2>Would Kant fear AI?</h2>
+<p>Probably not in the science-fiction sense. Egginton argues that from a Kantian view, the fear of machines deciding for themselves comes from assuming there's no real difference between humans and machines (<a href="https://time.com/6309281/immanuel-kant-ai-essay/" target="_blank" rel="noopener">Time</a>). If thinking and choosing need something rule-following can't supply, a faster rule-follower isn't a rival mind.</p>
+<p>What Kant might worry about instead is people giving up their own reason. His 1784 essay "What Is Enlightenment?" calls enlightenment humanity's way out of a self-imposed immaturity: the habit of letting someone else, a book, a pastor, a doctor, do your thinking. An AI that answers every question may be the most convenient guardian yet.</p>
+
+<h2>What this means if you use AI at work</h2>
+<ul>
+<li>Keep the moral decision with a person. AI can draft, sort and suggest, but someone has to own the call and the consequences.</li>
+<li>Tell people when they're dealing with AI, and don't use AI to fake people, voices or reviews.</li>
+<li>Treat customer data as something people trusted you with, not raw material.</li>
+<li>Use AI to support thinking, not to replace it, including your own.</li>
+</ul>
+
+<h2>Further reading</h2>
+<ul>
+<li>Hyeongjoo Kim and Dieter Schönecker, eds., <em>Kant and Artificial Intelligence</em> (De Gruyter, 2022). Free to read on <a href="https://library.oapen.org/bitstream/handle/20.500.12657/57223/9783110706611.pdf?sequence=1" target="_blank" rel="noopener">OAPEN</a>.</li>
+<li><em><a href="https://mitpressbookstore.mit.edu/book/9781350563209" target="_blank" rel="noopener">Kant Machine: Critical Philosophy After AI</a></em>, on what Kant's critique of rationalism and empiricism means for intelligent machines.</li>
+<li>William Egginton, <a href="https://time.com/6309281/immanuel-kant-ai-essay/" target="_blank" rel="noopener">Why Kant Wouldn't Fear AI</a>, Time.</li>
+<li>Maureen Dowd, <a href="https://www.nytimes.com/2026/05/16/opinion/ai-liberal-arts.html" target="_blank" rel="noopener">What A.I. Kant Do</a>, New York Times, May 2026, on AI and the liberal arts.</li>
+<li>Kant's own <em><a href="https://www.gutenberg.org/ebooks/5682" target="_blank" rel="noopener">Fundamental Principles of the Metaphysic of Morals</a></em> (the Groundwork) and <em><a href="https://www.gutenberg.org/ebooks/4280" target="_blank" rel="noopener">Critique of Pure Reason</a></em>, free on Project Gutenberg.</li>
+</ul>
+<p>For 10 other thinkers, from Socrates to Turing, see <a href="/guides/what-would-socrates-think-of-ai/">What Would Socrates Think of AI?</a> and <a href="/guides/philosophers-on-ai/">what today's philosophers say about AI</a>.</p>
+<h2>Frequently asked questions</h2>
+<details class="faq"><summary>What would Kant say about AI?</summary><p>He would likely say current AI doesn&#x27;t think or choose in his sense, because it follows rules and patterns it didn&#x27;t give itself. So it can&#x27;t be a moral agent. His main concern would be whether people use AI in ways that treat others merely as a means, through data use without consent, deception or exploiting attention and labor.</p></details>
+<details class="faq"><summary>Could AI ever be a moral agent according to Kant?</summary><p>Not as AI works today. Kant ties moral worth to autonomy: a rational being giving itself the moral law and acting from duty. A system following rules set by its developers is heteronomous. Kant doesn&#x27;t say a machine with real autonomy is impossible, but scholars generally agree today&#x27;s systems don&#x27;t have it.</p></details>
+<details class="faq"><summary>Can the categorical imperative be used to align AI?</summary><p>Some researchers propose it: write an AI&#x27;s rules as maxims and test whether each could hold as a universal law. Critics say Kant&#x27;s rules are too rigid for messy situations. Even supporters concede the AI isn&#x27;t being moral itself. It&#x27;s following a Kantian rulebook its builders chose.</p></details>
+<details class="faq"><summary>Is Kant AI a company?</summary><p>Yes, Kant AI is also the name of a software company. This guide is about the philosopher Immanuel Kant and what his ideas mean for artificial intelligence.</p></details>
+<details class="faq"><summary>Who wrote Kant and Artificial Intelligence?</summary><p>It&#x27;s an essay collection edited by Hyeongjoo Kim and Dieter Schönecker, published by De Gruyter in 2022 and free to read on OAPEN.</p></details>
+<h2>Sources</h2>
+<ul class="sources"><li><a href="https://time.com/6309281/immanuel-kant-ai-essay/" rel="nofollow noopener" target="_blank">William Egginton, Why Kant Wouldn&#x27;t Fear AI, Time (2023)</a></li><li><a href="https://philosophy.ku.edu/news/article/ai-can-imitate-morality-without-actually-possessing-it-new-philosophy-study-finds" rel="nofollow noopener" target="_blank">University of Kansas: philosophy study on AI and Kantian morality (2025)</a></li><li><a href="https://library.oapen.org/bitstream/handle/20.500.12657/57223/9783110706611.pdf?sequence=1" rel="nofollow noopener" target="_blank">Kim and Schönecker, eds., Kant and Artificial Intelligence (De Gruyter, 2022), OAPEN</a></li><li><a href="https://arxiv.org/pdf/2311.05227" rel="nofollow noopener" target="_blank">Kantian Deontology Meets AI Alignment (arXiv)</a></li><li><a href="https://research-information.bris.ac.uk/en/publications/the-formula-of-humanity-and-ai-use/" rel="nofollow noopener" target="_blank">University of Bristol: The formula of humanity and AI use</a></li><li><a href="https://mitpressbookstore.mit.edu/book/9781350563209" rel="nofollow noopener" target="_blank">Kant Machine: Critical Philosophy After AI</a></li><li><a href="https://www.nytimes.com/2026/05/16/opinion/ai-liberal-arts.html" rel="nofollow noopener" target="_blank">Maureen Dowd, What A.I. Kant Do, New York Times (2026)</a></li><li><a href="https://www.gutenberg.org/ebooks/5682" rel="nofollow noopener" target="_blank">Kant, Fundamental Principles of the Metaphysic of Morals (Groundwork), trans. Abbott (Project Gutenberg)</a></li><li><a href="https://www.gutenberg.org/ebooks/4280" rel="nofollow noopener" target="_blank">Kant, Critique of Pure Reason, trans. Meiklejohn (Project Gutenberg)</a></li></ul>
+
+<div class="cta"><a class="call" href="/#contact">Get in touch</a></div>
+</main>
+<footer>Thel LLC &middot; Chapel Hill, North Carolina &middot; <a href="mailto:hello@thelgrowth.com">hello@thelgrowth.com</a></footer>
+</body>
+</html>
