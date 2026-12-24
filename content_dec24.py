@@ -92,35 +92,93 @@ BILLING_GUIDE = {
     ],
 }
 
+REVV_COUNT = "https://www.autobodynews.com/news/preventing-common-adas-failures-can-save-shops-millions-in-liability-costs-analyst-says"
+RDN_COOPER = "https://www.repairerdrivennews.com/2025/08/20/litigation-from-missed-or-improper-calibrations-rising-nationwide/"
+GEICO_RICO = "https://collisionweek.com/tag/recalibration/page/7/"
+CBC_ASH = "https://www.cbc.ca/lite/story/1.4715817"
+IIHS_SURVEY = "https://www.aftermarketnews.com/?p=222031"
+RDN_GLASS = "https://www.repairerdrivennews.com/2020/02/03/some-shops-relying-on-glass-industry-for-adas-alerts-agsc-safelite-share-perspective/"
+REPAIRIFY = "https://www.premiermountaininsurance.com/auto-repair-shop-insurance-littleton/"
+ODP_INS = "https://www.odpequipment.com/blog/optimized-distribution-partners-blog-1/is-adas-calibration-right-for-your-shop-8"
+FL_INS = "https://coveredbyguzman.com/industries/mobile-mechanics/"
+NAIC_CO = "https://www.wickedfile.com/blogs/auto-repair-shop-insurance"
+
 LIABILITY_GUIDE = {
     "slug": "adas-calibration-liability",
     "kw": "adas calibration liability",
-    "title": "ADAS Calibration Liability: Who's Responsible When a Calibration Is Skipped or Done Wrong",
-    "desc": "What the John Eagle verdict means for ADAS calibration, why the repairing shop may stay responsible even when it sublets, what to do when a customer declines, and the records that protect your shop.",
+    "title": "ADAS Calibration Liability and Lawsuits: Who's Responsible When a Calibration Goes Wrong",
+    "desc": "Who may be liable when an ADAS calibration is skipped or done wrong: the lawsuits so far, what it means for body shops, glass shops and calibration businesses, what car owners can do, and what insurance a calibration business carries.",
     "body": f"""
-<div class="callout"><p><strong>Short answer:</strong> The vehicle maker's repair procedure has become the standard a repair is judged against. If a procedure calls for calibration and it's skipped or done wrong, the shop that repaired the car may carry the risk, even if it sublet the calibration. Good records are the best protection: proof the calibration was required, that the OEM procedure was followed and that it passed.</p></div>
+<div class="callout"><p><strong>Short answer:</strong> Lawsuits over missed or bad ADAS calibrations are rising, though most appear to settle out of public view. The vehicle maker's repair procedure has become the yardstick: if it called for calibration and the calibration was skipped or done wrong, the shop that repaired the car may be held responsible, even if it sent the calibration to someone else. The calibration provider may share that responsibility, and the driver's own attention still matters. Good records are the best protection for any business, and asking for those records is the best step for any car owner.</p></div>
 
-<h2>The case that changed how shops think about liability</h2>
-<p>The case most often cited is Seebachan v. John Eagle Collision Center in Dallas. It wasn't about ADAS. In 2012 the shop repaired hail damage on a 2010 Honda Fit and bonded the replacement roof with adhesive instead of the welds Honda's procedure called for. The Seebachans later bought the car used and were badly hurt in a crash. {_a(PANEL_JE, "PanelDesk")} In 2017 a Texas jury awarded the couple $42 million, finding the shop's incorrect repair responsible for much of the severity of the crash. {_a(RDN_STUDY, "Repairer Driven News")} The shop's share was about $31.5 million, the other driver was found 25% responsible, and the shop later settled for an undisclosed amount. {_a(PANEL_JE, "PanelDesk")}</p>
-<p>During the trial, according to the plaintiffs' attorney, a John Eagle representative acknowledged the shop considered Honda's body repair manual its "safety bible." {_a(BERLIS, "Berlis Body")} The lesson the industry took: if the maker's procedure says to do it, a court may expect it done.</p>
-
-<h2>Why ADAS raises the same question</h2>
-<p>Calibration is in the maker's procedures too. A 2025 white paper from Ascential Technologies tested factory, uncalibrated, poorly calibrated and properly calibrated vehicles. The uncalibrated vehicle didn't brake at all and hit the target in every test. The paper pointed to the John Eagle verdict as a warning for shops that skip or botch calibrations. {_a(CRM_STUDY, "Collision Repair Magazine")}</p>
-
-<h2>Does subletting move the liability?</h2>
-<p>Not necessarily. Repairer Driven News's coverage of a 2025 University of North Florida survey, which found a majority of collision shops sublet calibrations, quotes Cooper saying collision shops are still liable even if they sublet the calibration work. {_a(RDN_SURVEY, "Repairer Driven News")} The calibration provider may share responsibility for its own work, but the shop that returns the car to the customer is the one the customer dealt with. That's why the sublet vendor you pick, and the records they give you, matter.</p>
-
-<h2>What if the customer declines the calibration?</h2>
-<p>A customer saying no may not remove the shop's duty to identify the requirement and document the recommendation. {_a(REVV_JE, "Revv")} If a customer declines, many shops:</p>
+<h2>Are there lawsuits over ADAS calibration?</h2>
+<p>Yes, and the number is growing. A director at Revv, which sells ADAS calibration software, said calibration-related lawsuits grew from three in 2018 to 61 in 2024, and that a missed calibration may cost a shop more than $1 million in legal bills or settlements. {_a(REVV_COUNT, "Autobody News")} Revv has a reason to stress the risk, but it's the only count we found.</p>
+<p>A few cases have been described in public:</p>
 <ul>
-<li>Show the OEM procedure that calls for calibration.</li>
-<li>Explain in plain words which systems may not work as designed.</li>
-<li>Get a signed, dated decline that names the systems and the procedure.</li>
-<li>Keep a copy in the file and note it on the invoice.</li>
+<li><strong>A dealer repair and a paralyzed driver.</strong> Product liability attorney Rebekah Cooper said her first ADAS case involved a Nissan repaired at an authorized dealer after a minor collision. Its forward collision warning needed recalibration, the warning didn't work in a later crash, and a woman was left quadriplegic. Her firm found in discovery that Nissan's documentation required calibration. Cooper says these lawsuits are increasing nationwide. {_a(RDN_COOPER, "Repairer Driven News")}</li>
+<li><strong>Billing for calibrations that weren't done.</strong> In 2019 GEICO filed a racketeering lawsuit against an Arizona glass shop, alleging it forged customer signatures and charged for ADAS recalibrations it didn't perform. {_a(GEICO_RICO, "CollisionWeek")}</li>
+<li><strong>A camera steering toward traffic.</strong> In 2018 a Newfoundland driver told CBC his car steered toward oncoming traffic after a windshield replacement, and an automotive expert said the camera hadn't been recalibrated. {_a(CBC_ASH, "CBC News")} That was a complaint, not a court ruling, but it shows the kind of failure lawsuits are built on.</li>
 </ul>
-<p>Whether a signed decline fully protects a shop depends on your state and the facts, so ask your own attorney and insurer how to word it.</p>
+<p>We found no landmark public jury verdict over a calibration alone. The case the industry cites most, below, was about a roof.</p>
 
-<h2>The records that protect your shop</h2>
+<h2>The John Eagle case: why repair procedures became the standard</h2>
+<p>In 2012 John Eagle Collision Center in Dallas repaired hail damage on a 2010 Honda Fit and bonded the new roof with adhesive instead of the welds Honda's procedure called for. The couple who later bought the car were badly hurt in a crash. {_a(PANEL_JE, "PanelDesk")} In 2017 a Texas jury awarded them $42 million and found the shop's repair responsible for much of the severity of the crash. {_a(RDN_STUDY, "Repairer Driven News")} The shop's share was about $31.5 million, the other driver was found 25% responsible, and the shop later settled. {_a(PANEL_JE, "PanelDesk")}</p>
+<p>Calibration is part of the maker's procedures too. A 2025 study by Ascential Technologies found an uncalibrated vehicle didn't brake at all and hit the target in every test, and it pointed to John Eagle as a warning for shops that skip calibrations. {_a(CRM_STUDY, "Collision Repair Magazine")}</p>
+
+<h2>Who may be liable?</h2>
+<table><thead><tr><th>Who</th><th>When they may be responsible</th></tr></thead><tbody>
+<tr><td>Body shop</td><td>It repaired the car and returned it to the customer, so it's often treated as the general contractor, even when it sublets the glass or calibration. {_a(RDN_GLASS, "Repairer Driven News")}</td></tr>
+<tr><td>Glass shop</td><td>It replaced the windshield and didn't calibrate, didn't tell the customer, or calibrated it wrong. Auto Glass Safety Council members must tell the customer when calibration may be required. {_a(RDN_GLASS, "Repairer Driven News")}</td></tr>
+<tr><td>Calibration business or mobile tech</td><td>It did the calibration and didn't follow the procedure, worked in the wrong conditions, or reported a pass that wasn't real.</td></tr>
+<tr><td>Dealer</td><td>Same as any repairer. The Cooper case above involved an authorized dealer.</td></tr>
+<tr><td>Vehicle maker</td><td>Usually only when the system itself is defective, not when a repair was done wrong.</td></tr>
+<tr><td>Driver</td><td>These systems assist the driver, so the driver's own attention and choices are still part of who's at fault in a crash.</td></tr>
+</tbody></table>
+<p>Who pays in a real case depends on the facts, the contracts between the businesses and your state's law.</p>
+
+<h2>For car owners</h2>
+<h3>How do I know my car was calibrated?</h3>
+<p>Ask the shop for the calibration report. It should list your VIN, the date, the system (for example, front camera), whether it was static or dynamic, and a pass result. A clean dashboard isn't proof: many systems don't warn you when they're slightly misaimed. Our <a href="/calibration-checker/">calibration checker</a> shows which repairs usually need calibration.</p>
+<h3>What if my safety features act strangely after a repair?</h3>
+<p>You're not alone. In an IIHS survey, about two-thirds of owners whose repairs involved a windshield replacement, and nearly three-quarters of those with crash repairs, said they had issues with the technology afterward. {_a(IIHS_SURVEY, "Aftermarket News")} If lane keeping pulls, braking alerts come too early or late, or a warning light appears:</p>
+<ul>
+<li>Stop relying on the system and drive as if it's off.</li>
+<li>Go back to the shop that did the work and ask for the calibration report.</li>
+<li>Get a second opinion from a calibration technician or dealer if the shop can't show one.</li>
+<li>Keep every invoice, report, photo and message.</li>
+</ul>
+<h3>Can I sue if a calibration was skipped?</h3>
+<p>People have. Whether you have a claim depends on what was done, what went wrong, whether you were hurt or had a loss, and your state's law. If you were in a crash and think a missed or bad calibration played a part, talk to a lawyer and keep the car and all repair paperwork before anything is changed.</p>
+
+<h2>For body shops</h2>
+<h3>Does subletting the calibration protect me?</h3>
+<p>Not necessarily. Repair industry voices say subletting doesn't move the responsibility: Repairify's CEO said in 2026 that the sublet concept doesn't absolve shops. {_a(REPAIRIFY, "Premier Mountain Insurance, citing a trade interview")} Pick calibration partners who follow the maker's procedure and give you a report for every job.</p>
+<h3>What if the customer declines calibration?</h3>
+<p>A customer saying no may not remove your duty to identify the requirement and document the recommendation. {_a(REVV_JE, "Revv")} Show the procedure, explain which systems may not work as designed, and get a signed, dated decline that names them. Ask your attorney and insurer how to word it for your state.</p>
+<p>For the day-to-day process, see our <a href="/guides/mso-adas-calibration-workflow/">calibration workflow guide</a>.</p>
+
+<h2>For calibration businesses</h2>
+<h3>What insurance does a calibration business need?</h3>
+<p>Most mobile techs and calibration centers look at a mix of these:</p>
+<ul>
+<li><strong>General or garage liability with products-completed operations.</strong> Completed operations covers injury or damage from work after you've finished it, which is the core calibration risk. {_a(NAIC_CO, "WickedFile, citing the NAIC")}</li>
+<li><strong>Garagekeepers</strong> for customers' cars in your care, including during a dynamic calibration drive.</li>
+<li><strong>Commercial auto</strong> for your van.</li>
+<li><strong>Tools and equipment coverage</strong> (inland marine) for your frame, targets and scan tools.</li>
+<li><strong>An umbrella policy</strong> if body shops or fleets ask for higher limits.</li>
+</ul>
+<h3>How much does it cost?</h3>
+<p>Very roughly, many calibration businesses may pay in the neighborhood of $5,000 a year for the extra coverage calibration work brings, but quotes vary widely. One equipment supplier puts the added insurance for calibration at about $2,000 to $8,000 a year, depending on limits and claims history. {_a(ODP_INS, "ODP")} One Florida agency has quoted garage liability for mobile mechanics at $900 to $9,500 a year. {_a(FL_INS, "Covered by Guzman")} Your services, limits, driving record and state decide where you land, so get quotes from agents who write auto service businesses.</p>
+<h3>What protects a calibration business most?</h3>
+<ul>
+<li>Follow the maker's procedure for the VIN every time, including alignment, ride height and floor or target setup.</li>
+<li>Never report a pass that the tool didn't give you.</li>
+<li>Say no, or send the car to a dealer, when you can't meet the procedure's conditions.</li>
+<li>Give the shop a report for every job, and keep your own copy.</li>
+<li>Keep training records. See <a href="/guides/adas-calibration-training-certification/">ADAS calibration training and certification</a>.</li>
+</ul>
+
+<h2>The records that protect everyone</h2>
 <table><thead><tr><th>Record</th><th>Why it matters</th></tr></thead><tbody>
 <tr><td>OEM procedure or position statement</td><td>Shows the calibration was required for this repair on this VIN</td></tr>
 <tr><td>Pre-repair scan</td><td>Shows the condition of the systems before work started</td></tr>
@@ -130,23 +188,17 @@ LIABILITY_GUIDE = {
 <tr><td>Sublet invoice and vendor's report</td><td>Shows who did the work and what they did</td></tr>
 <tr><td>Signed decline, if any</td><td>Shows the customer was told and chose not to proceed</td></tr>
 </tbody></table>
-<p>See also <a href="/guides/pre-post-repair-scans/">pre- and post-repair scans</a> and the <a href="/guides/insurance-documentation-checklist/">documentation checklist</a>.</p>
-
-<h2>Choosing a calibration partner with liability in mind</h2>
-<ul>
-<li>Do they follow the OEM procedure for each VIN, not a generic one?</li>
-<li>Do they give you a calibration report with a pass result every time?</li>
-<li>Do they carry their own insurance and can they send a certificate?</li>
-<li>Will they tell you when a car needs a dealer or a different setup, instead of forcing a calibration?</li>
-</ul>
-<p>Our partner technicians provide a report and a certificate of insurance on request. See <a href="/insurance/">insurance and documentation</a>.</p>
+<p>More: <a href="/guides/pre-post-repair-scans/">pre- and post-repair scans</a>, the <a href="/guides/insurance-documentation-checklist/">documentation checklist</a> and <a href="/guides/adas-calibration-billing-insurance-reimbursement/">billing and reimbursement</a>. Our partner technicians provide a report with every job and a certificate of insurance on request. See <a href="/insurance/">insurance and documentation</a>.</p>
 """,
     "faq": [
-        ("Who is liable if an ADAS calibration is skipped?", "The shop that repaired the car may carry the risk if the vehicle maker's procedure called for calibration and it wasn't done. Outcomes depend on the facts and your state's law, so check with your attorney and insurer."),
-        ("Is a body shop still liable if it sublets ADAS calibration?", "It may be. Coverage of a 2025 University of North Florida survey quoted the view that collision shops are still liable even if they sublet calibration work. The calibration provider may also be responsible for its own work."),
-        ("What was the John Eagle case?", "Seebachan v. John Eagle Collision Center. A Dallas shop bonded a 2010 Honda Fit's roof with adhesive instead of the welds Honda called for. In 2017 a jury awarded $42 million, with the shop's share about $31.5 million, and the shop later settled. It made OEM procedures the standard repairs are measured against."),
-        ("What if a customer refuses ADAS calibration?", "Document it. Show the OEM procedure, explain which systems may not work as designed, and get a signed, dated decline. Ask your attorney whether that protects your shop in your state."),
-        ("What records protect a shop from calibration liability?", "The OEM procedure, pre- and post-repair scans, the calibration report with a pass result, any required setup records, the sublet invoice and the vendor's report, and a signed decline if the customer said no."),
+        ("Are there lawsuits over ADAS calibration?", "Yes. One industry count put calibration-related lawsuits at 61 in 2024, up from three in 2018, and attorneys say they're increasing. Most appear to settle, so few details are public."),
+        ("Who is liable if an ADAS calibration is skipped?", "The shop that repaired the car may be held responsible if the vehicle maker's procedure called for calibration and it wasn't done. A glass shop, calibration provider or dealer may share responsibility for its own work. It depends on the facts and your state's law."),
+        ("Is a body shop still liable if it sublets ADAS calibration?", "It may be. Industry voices say subletting doesn't remove the repairing shop's responsibility, since the body shop is often treated as the general contractor on the repair."),
+        ("Can I sue if my car's safety features didn't work after a windshield replacement?", "People have filed such claims. Whether you have one depends on what happened, your losses and your state's law. Keep the car and all paperwork and talk to a lawyer."),
+        ("How do I know if my car was calibrated after a repair?", "Ask the shop for the calibration report. It should show your VIN, the date, the system, the method and a pass result. No warning light doesn't prove the system is aimed correctly."),
+        ("What insurance does an ADAS calibration business need?", "Usually general or garage liability with products-completed operations, garagekeepers for customers' cars, commercial auto, tools and equipment coverage, and sometimes an umbrella."),
+        ("How much does insurance cost for an ADAS calibration business?", "Quotes vary widely. Very roughly, many may pay around $5,000 a year for the coverage calibration adds. One equipment supplier puts it at about $2,000 to $8,000 a year depending on limits and claims history."),
+        ("What was the John Eagle case?", "Seebachan v. John Eagle Collision Center. A Dallas shop bonded a Honda Fit's roof with adhesive instead of the welds Honda called for. In 2017 a jury awarded $42 million, with the shop's share about $31.5 million, and the shop later settled. It made OEM procedures the standard repairs are measured against."),
     ],
 }
 
