@@ -423,3 +423,27 @@ for _g in GUIDES:
         _g["body"] = _g["body"].replace("<p>Shops and insurers increasingly ask who trained your techs, so keep the certificates.</p>", '<p>Shops and insurers increasingly ask who trained your techs, so keep the certificates. Compare the options in our <a href="/guides/adas-calibration-training-certification/">ADAS calibration training and certification guide</a>.</p>', 1)
 
 from content_national import NATIONAL_CITIES, NATIONAL_PRICE_NOTE, LISTINGS_AS_OF
+
+# ---- Dec 24: billing, liability, scans, MSO guides; FMVSS test section; PCS FAQs; disclaimer
+from content_dec24 import NEW_GUIDES_DEC24, FMVSS_TEST, FMVSS_FAQ_ADD, PCS_FAQ_ADD, GUIDE_DISCLAIMER
+GUIDES.extend(NEW_GUIDES_DEC24)
+for _g in GUIDES:
+    if _g["slug"] == "fmvss-127-explained":
+        _g["body"] = _g["body"].replace("<h2>What it means for repairs</h2>", FMVSS_TEST + "<h2>What it means for repairs</h2>") if "<h2>What it means for repairs</h2>" in _g["body"] else _g["body"] + FMVSS_TEST
+        _g["faq"] = list(_g["faq"]) + FMVSS_FAQ_ADD
+for _w in WARNINGS:
+    if _w["slug"] == "pre-collision-system-malfunction":
+        _w["faq"] = list(_w["faq"]) + PCS_FAQ_ADD
+for _s in ["adas-calibration-billing-insurance-reimbursement", "adas-calibration-liability", "pre-post-repair-scans", "mso-adas-calibration-workflow", "fmvss-127-explained"]:
+    GUIDE_UPDATED[_s] = "2026-12-24"
+_LINKS = {
+    "sublet-calibration-guide": '<p>More for shops: <a href="/guides/adas-calibration-billing-insurance-reimbursement/">billing and insurance reimbursement</a>, <a href="/guides/mso-adas-calibration-workflow/">a standard calibration workflow for MSOs</a> and <a href="/guides/adas-calibration-liability/">who is liable when a calibration is skipped</a>.</p>',
+    "insurance-documentation-checklist": '<p>See also <a href="/guides/adas-calibration-billing-insurance-reimbursement/">how to bill calibration and handle short pays</a> and <a href="/guides/pre-post-repair-scans/">what OEMs require for pre- and post-repair scans</a>.</p>',
+    "start-adas-calibration-business": '<p>Selling to body shops? Learn how they think about <a href="/guides/mso-adas-calibration-workflow/">calibration workflow</a>, <a href="/guides/adas-calibration-billing-insurance-reimbursement/">billing</a> and <a href="/guides/adas-calibration-liability/">liability</a>.</p>',
+}
+for _g in GUIDES:
+    if _g["slug"] in _LINKS:
+        _g["body"] = _g["body"] + _LINKS[_g["slug"]]
+for _s in SERVICES if "SERVICES" in globals() else []:
+    if _s.get("slug") == "pre-post-scans":
+        _s["extra"] = _s.get("extra", "") + '<p>For what Ford, GM and Honda require, see our <a href="/guides/pre-post-repair-scans/">pre- and post-repair scans guide</a>.</p>'

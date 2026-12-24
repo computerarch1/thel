@@ -1,6 +1,7 @@
 """Static site generator for adasecho.com. Run: python3 build.py [GA_ID]"""
 import json, os, shutil, sys, html
 from content import *
+from content_dec24 import GUIDE_DISCLAIMER
 from shops import SHOPS, AS_OF
 from news import NEWS
 from email.utils import format_datetime
@@ -823,7 +824,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
          trail=[("Warning lights", "/warning-lights/")], priority="0.6")
     for w in WARNINGS:
         wfaq = faq_block(w["faq"]) if w.get("faq") else ("", None)
-        page(f"/warning-lights/{w['slug']}/", w["title"], w["desc"], wrap(f"<div class='content'><h1>{w.get('h1', w['title'])}</h1><p class='lead'>{w['desc']}</p><p class='note'>Updated {nice_date(WARNING_UPDATED)}</p>{w['body']}{wfaq[0]}<p>Not sure? <a href='/book/'>Send the vehicle details</a> and we'll connect you with a technician who can confirm what it needs.</p><p class='note'>Message wording varies by model and year. Confirm with your owner's manual or a technician.</p></div>{BOOK_CTA}"),
+        page(f"/warning-lights/{w['slug']}/", w["title"], w["desc"], wrap(f"<div class='content'><h1>{w.get('h1', w['title'])}</h1><p class='lead'>{w['desc']}</p><p class='note'>Updated {nice_date(WARNING_UPDATED)}</p>{w['body']}{wfaq[0]}{GUIDE_DISCLAIMER}<p>Not sure? <a href='/book/'>Send the vehicle details</a> and we'll connect you with a technician who can confirm what it needs.</p><p class='note'>Message wording varies by model and year. Confirm with your owner's manual or a technician.</p></div>{BOOK_CTA}"),
              trail=[("Warning lights", "/warning-lights/"), (w["title"], f"/warning-lights/{w['slug']}/")], extra_schema=[wfaq[1]] if wfaq[1] else None, priority="0.8")
 
     # ---------- makes
@@ -854,11 +855,11 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
          trail=[("Guides", "/guides/")], priority="0.7")
     for g in GUIDES:
         fh, fs = faq_block(g["faq"])
-        gpub = GUIDE_UPDATED.get(g["slug"], TODAY) if g["slug"] in ("adas-statistics", "adas-recalls-2026", "tesla-approved-body-shops", "fmvss-127-explained", "ultrasonic-sensors-adas", "dynamic-adas-calibration", "static-adas-calibration", "adas-dtc-codes", "adas-calibration-training-certification") else TODAY
+        gpub = GUIDE_UPDATED.get(g["slug"], TODAY) if g["slug"] in ("adas-statistics", "adas-recalls-2026", "tesla-approved-body-shops", "fmvss-127-explained", "ultrasonic-sensors-adas", "dynamic-adas-calibration", "static-adas-calibration", "adas-dtc-codes", "adas-calibration-training-certification", "adas-calibration-billing-insurance-reimbursement", "adas-calibration-liability", "pre-post-repair-scans", "mso-adas-calibration-workflow") else TODAY
         gmod = GUIDE_UPDATED.get(g["slug"], TODAY)
         art = {"@type": "Article", "headline": g["title"], "description": g["desc"], "datePublished": gpub, "dateModified": gmod,
                "author": {"@type": "Organization", "name": SITE["name"], "url": U + "/"}, "publisher": {"@id": U + "/#business"}, "mainEntityOfPage": U + f"/guides/{g['slug']}/"}
-        page(f"/guides/{g['slug']}/", g["title"], g["desc"], wrap(f"<div class='content'><h1>{g['title']}</h1><p class='lead'>{g['desc']}</p><p class='note'>Updated {nice_date(gmod)}</p>{g['body']}{fh}</div>{BOOK_CTA}"),
+        page(f"/guides/{g['slug']}/", g["title"], g["desc"], wrap(f"<div class='content'><h1>{g['title']}</h1><p class='lead'>{g['desc']}</p><p class='note'>Updated {nice_date(gmod)}</p>{g['body']}{fh}{GUIDE_DISCLAIMER}</div>{BOOK_CTA}"),
              trail=[("Guides", "/guides/"), (g["title"], f"/guides/{g['slug']}/")], extra_schema=[art, fs], priority="0.7")
 
     # ---------- glass partners
@@ -911,6 +912,7 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
 <p class="lead">{html.escape(p['desc'])}</p>
 {p['body']}
 <h2>Sources</h2><ol class="sources">{src}</ol>
+{GUIDE_DISCLAIMER}
 <p class="note">Spotted an error or an update? Email <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p></article>
 <h2>More news</h2>{cards([(f"/news/{o['slug']}/", o['title'], o['desc']) for o in posts if o is not p][:3])}{BOOK_CTA}""")
         art = {"@type": "NewsArticle", "headline": p["title"][:110], "description": p["desc"], "datePublished": p["date"] + "T09:00:00-05:00",
