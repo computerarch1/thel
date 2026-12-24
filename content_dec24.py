@@ -81,7 +81,7 @@ BILLING_GUIDE = {
 <p>When there's no claim, the same documentation still helps. It shows the customer what was done, supports your price and protects your shop if the vehicle has a problem later. See <a href="/guides/adas-calibration-liability/">who's liable if a calibration is skipped or done wrong</a>.</p>
 
 <h2>Where ADAS Echo fits</h2>
-<p>If you sublet calibration, our partner technicians provide an itemized invoice and a calibration report you can attach to the file. See <a href="/guides/sublet-calibration-guide/">how subletting works</a> or <a href="/body-shops/">set up calibration for your shop</a>.</p>
+<p>If you sublet calibration, independent technicians in our network provide an itemized invoice and a calibration report you can attach to the file. See <a href="/guides/sublet-calibration-guide/">how subletting works</a> or <a href="/body-shops/">set up calibration for your shop</a>.</p>
 """,
     "faq": [
         ("Is there a billing code for ADAS calibration?", "There's no universal code. Calibration is billed as an operation line in the estimating system, such as CCC, Mitchell or Audatex. In CCC, the standard diagnostic lines come from the MOTOR database, written as labor when your shop does the work and as a sublet when a third party does."),
@@ -188,7 +188,7 @@ LIABILITY_GUIDE = {
 <tr><td>Sublet invoice and vendor's report</td><td>Shows who did the work and what they did</td></tr>
 <tr><td>Signed decline, if any</td><td>Shows the customer was told and chose not to proceed</td></tr>
 </tbody></table>
-<p>More: <a href="/guides/pre-post-repair-scans/">pre- and post-repair scans</a>, the <a href="/guides/insurance-documentation-checklist/">documentation checklist</a> and <a href="/guides/adas-calibration-billing-insurance-reimbursement/">billing and reimbursement</a>. Our partner technicians provide a report with every job and a certificate of insurance on request. See <a href="/insurance/">insurance and documentation</a>.</p>
+<p>More: <a href="/guides/pre-post-repair-scans/">pre- and post-repair scans</a>, the <a href="/guides/insurance-documentation-checklist/">documentation checklist</a> and <a href="/guides/adas-calibration-billing-insurance-reimbursement/">billing and reimbursement</a>. Independent technicians in our network provide a report with every job and a certificate of insurance on request. See <a href="/insurance/">insurance and documentation</a>.</p>
 """,
     "faq": [
         ("Are there lawsuits over ADAS calibration?", "Yes. One industry count put calibration-related lawsuits at 61 in 2024, up from three in 2018, and attorneys say they're increasing. Most appear to settle, so few details are public."),

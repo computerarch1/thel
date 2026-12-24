@@ -294,3 +294,23 @@ TECH_PAGES = [
 
 def render(path, body, srcs):
     return body.replace("STAGENAV", stage_nav(path)).replace("TOOLNOTE", TOOL_NOTE).replace("SOURCES", sources(srcs) if srcs else "")
+
+# ---- Dec 24: grow hub, deeper marketing guide, new pages, growth form at the top of every business page
+import re as _re
+import content_grow as _cg
+_over = {"/technicians/": _cg.HUB, "/technicians/marketing/": _cg.MARKETING}
+TECH_PAGES = [(p, ("Grow Your ADAS Calibration Business: Marketing, Shop Accounts and Tools" if p == "/technicians/" else
+                   "ADAS Calibration Marketing: How to Get More Shop Accounts and Calls" if p == "/technicians/marketing/" else t),
+               ("Marketing help, guides and tools for ADAS calibration businesses: shop and MSO accounts, Google Business Profile, websites, SEO, AI search, ads, pricing and selling the business." if p == "/technicians/" else
+                "A practical marketing plan for ADAS calibration businesses: who buys calibration, Google Business Profile rules, websites, SEO, AI search, Google Ads and shop outreach." if p == "/technicians/marketing/" else d),
+               _over.get(p, b), s, pr, (("Grow your business") if p == "/technicians/" else c)) for p, t, d, b, s, pr, c in TECH_PAGES]
+TECH_PAGES[5:5] = _cg.GROW_PAGES
+_render_old = render
+
+
+def render(path, body, srcs):
+    body = _render_old(path, body.replace(TECH_CTA, _cg.TECH_CTA), srcs)
+    m = _re.search(r'<p class="lead">.*?</p>', body, _re.S)
+    form = _cg.grow_form("g")
+    body = body[:m.end()] + form + body[m.end():] if m else form + body
+    return body + _cg.GROW_JS

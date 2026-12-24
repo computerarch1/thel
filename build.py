@@ -83,7 +83,7 @@ footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180p
 footer.site h4{margin:0 0 8px;color:var(--ink);font-size:15px}footer.site a{color:var(--muted);text-decoration:none;display:block;margin:4px 0}footer.site a:hover{color:var(--accent)}
 """
 
-NAV = [("/technicians/", "For technicians"), ("/body-shops/", "For body shops"), ("/services/", "Services"), ("/locations/", "Areas"), ("/guides/", "Guides"), ("/pricing/", "Pricing")]
+NAV = [("/technicians/", "Grow your business"), ("/body-shops/", "For body shops"), ("/services/", "Services"), ("/locations/", "Areas"), ("/guides/", "Guides"), ("/pricing/", "Pricing")]
 
 
 def ga_tag():
@@ -157,7 +157,7 @@ def page(path, title, desc, body, trail=None, extra_schema=None, priority="0.6",
 <div><a class="brand" href="/" style="margin-bottom:8px">{LOGO}<span>ADAS Echo</span></a><p>ADAS Echo helps calibration businesses start and grow, and helps drivers and shops find them.</p><a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
 <div><h4>Services</h4>{''.join(f'<a href="/services/{s["slug"]}/">{s["title"]}</a>' for s in SERVICES)}</div>
 <div><h4>Areas</h4>{''.join(f'<a href="/{c["slug"]}/">ADAS calibration {c["name"]}, {c["state"]}</a>' for c in NATIONAL_CITIES)}<a href="/locations/">North Carolina and all cities</a></div>
-<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/calibration-checker/">Calibration checker</a><a href="/guides/adas-statistics/">ADAS statistics</a><a href="/mobile-adas-calibration/">Mobile ADAS calibration</a><a href="/used-adas-equipment/">Used ADAS equipment</a><a href="/sell-adas-equipment/">Sell ADAS equipment</a><a href="/technicians/">For technicians</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+<div><h4>Resources</h4><a href="/body-shops/">For body shops</a><a href="/glass-partners/">Glass shop partners</a><a href="/insurance/">Insurance and documentation</a><a href="/guides/">Guides</a><a href="/news/">News and recalls</a><a href="/warning-lights/">Warning lights</a><a href="/makes/">By make</a><a href="/shops/">Body shop directory</a><a href="/calibration-checker/">Calibration checker</a><a href="/guides/adas-statistics/">ADAS statistics</a><a href="/mobile-adas-calibration/">Mobile ADAS calibration</a><a href="/used-adas-equipment/">Used ADAS equipment</a><a href="/sell-adas-equipment/">Sell ADAS equipment</a><a href="/technicians/">Grow your calibration business</a><a href="/advertise/">Partner with ADAS Echo</a><a href="/partners/">Become a partner technician</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div><div class="wrap note" style="margin-top:20px">&copy; 2026 ADAS Echo. ADAS Echo connects drivers and shops with independent calibration technicians and is not affiliated with, authorized by or endorsed by any vehicle manufacturer. Vehicle, system and company names are trademarks of their respective owners and are used only to describe the vehicles and systems we work on. ADAS Echo may receive a referral fee from calibration partners when we connect you with them. It doesn't change what you pay. Information on this site is general and may contain mistakes or be out of date. Always confirm with your owner's manual, the automaker or a qualified technician. ADAS Echo isn't responsible for errors or for decisions made based on this site.</div></footer>
 </body></html>"""
     d = os.path.join(OUT, path.strip("/"))
@@ -212,11 +212,12 @@ def build():
 <h1>Find ADAS calibration near you</h1>
 <p class="lead">ADAS Echo connects drivers, body shops and glass shops with independent calibration technicians, and explains what your car needs, what it costs and why.</p>
 <div class="actions"><a class="btn" href="/book/">Find a technician</a><a class="btn ghost" href="/calibration-checker/">Does my car need calibration?</a></div>
+<p class="growbar" style="margin-top:16px;padding:12px 16px;border-radius:8px;background:#fff;border:2px solid var(--accent);max-width:760px"><strong>Run a calibration business?</strong> We help calibration businesses get more shop accounts and calls with Google, SEO, AI search and ads. <a class="btn" style="margin-left:8px" href="/technicians/#get-help">Grow your business</a></p>
 </div></section>
 {wrap(f'''
 <section><h2>How can we help?</h2>
 <div class="grid">
-<a class="card" href="/technicians/"><h3>I run a calibration business</h3><p>Get calibration requests, buy equipment, grow your business and plan your exit.</p></a>
+<a class="card" href="/technicians/"><h3>I run a calibration business</h3><p>Get marketing help to win more shop accounts and calls, plus guides on pricing, equipment, insurance and selling.</p></a>
 <a class="card" href="/calibration-checker/"><h3>I'm a driver</h3><p>A warning light, a new windshield or a recent repair? Check what your car needs, then get connected with a technician near you.</p></a>
 <a class="card" href="/body-shops/"><h3>I run a body or glass shop</h3><p>Sublet calibrations to a mobile technician who works in your bay and leaves the OEM procedure, scans and report for the invoice.</p></a>
 <a class="card" href="/used-adas-equipment/"><h3>I'm buying or selling equipment</h3><p>Find used calibration frames, targets and scan tools, or sell what you've outgrown.</p></a>
@@ -227,7 +228,7 @@ def build():
 <li><strong>We connect you with a technician nearby,</strong> either a network partner or a highly rated local provider we contact on your behalf, usually within one business day.</li>
 <li><strong>The technician calibrates to the automaker's procedure</strong> and provides the OEM procedure, scans and calibration report.</li>
 <li><strong>You pay the technician directly.</strong> ADAS Echo may receive a referral fee. It doesn't change what you pay.</li></ol></section>
-<section class="cta"><h2>Run a calibration business?</h2><p>Get calibration requests in your area, with the first few free, plus startup and pricing guides, used equipment and help growing your business.</p><a class="btn" href="/technicians/">For technicians</a></section>
+<section class="cta"><h2>Run a calibration business?</h2><p>Marketing help for calibration businesses: shop and MSO accounts, Google Business Profile, websites, SEO, AI search and Google Ads, plus guides on pricing, insurance and growth.</p><a class="btn" href="/technicians/#get-help">Grow your business</a> <a class="btn ghost" href="/advertise/">Equipment or software company?</a></section>
 <section><h2>Find calibration by city</h2>
 {city_cards}
 </section>
@@ -639,9 +640,12 @@ if(window.gtag)gtag('event','generate_lead',{{method:'partner_form'}});f.reset()
     page("/partners/", "Become an ADAS Echo Partner Technician", "Calibration technicians, glass shops and mobile mechanics: get ADAS calibration requests in your area, with the first few free. No fee to join.", body, trail=[("Partner technicians", "/partners/")], priority="0.6")
 
     # ---------- technician section
+    import content_grow as _cgp
+    page("/advertise/", "Partner With ADAS Echo: Sponsorship and Marketing for ADAS Companies", "For ADAS equipment makers, software companies and training providers: sponsored guides, featured listings, buyer referrals and growth marketing aimed at calibration businesses and shops.",
+         wrap(_cgp.ADVERTISE + _cgp.GROW_JS), trail=[("Partner with ADAS Echo", "/advertise/")], priority="0.7")
     from content_tech import TECH_PAGES, render as tech_render
     for tp, tt, td, tb, ts, tpr, tcrumb in TECH_PAGES:
-        trail = [("For technicians", "/technicians/")] + ([] if tp == "/technicians/" else [(tcrumb, tp)])
+        trail = [("Grow your business", "/technicians/")] + ([] if tp == "/technicians/" else [(tcrumb, tp)])
         page(tp, tt, td, wrap(tech_render(tp, tb, ts)), trail=trail, priority=tpr)
 
     # ---------- pricing
