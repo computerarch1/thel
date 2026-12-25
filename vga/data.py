@@ -90,5 +90,7 @@ def rows():
     out=[]
     for line in RAW.strip().splitlines():
         st,co,wk,lv,cities=line.split("|")
-        out.append(dict(state=st,county=co,week="2026-"+wk,L=[None if c=="x" else int(c) for c in lv],cities=cities))
+        sy,sm=int(SNAP_WEEK[:4]),SNAP_WEEK[5:7]
+        y=sy-1 if (wk[:2]=="12" and sm=="01") else sy
+        out.append(dict(state=st,county=co,week=f"{y}-"+wk,L=[None if c=="x" else int(c) for c in lv],cities=cities))
     return out

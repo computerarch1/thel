@@ -345,6 +345,7 @@ def static():
     open(os.path.join(OUT, "favicon.svg"), "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b6e73"/><circle cx="32" cy="32" r="12" fill="none" stroke="#fff" stroke-width="5"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/></g></svg>')
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     open(os.path.join(OUT, "404.html"), "w").write(head(f"Page not found | {BRAND}", "Page not found.", "/404.html") + '<h1>Page not found</h1><p><a href="/">See what\'s going around near you</a>.</p>' + FOOT + "</body></html>")
+    open(os.path.join(OUT, "rows.json"), "w").write(json.dumps([[r["state"], r["county"]] for r in ROWS]))
     sm = "".join(f"<url><loc>{DOMAIN}{u}</loc><lastmod>{UPDATED}</lastmod></url>" for u in urls)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
 
