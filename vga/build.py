@@ -71,10 +71,10 @@ body.embed{background:#fff}body.embed .top,body.embed footer,body.embed .noembed
 
 def head(title, desc, path, extra=""):
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="msvalidate.01" content="5A1E47EEA06EA72D12C96F2F3EBBB049">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{DOMAIN}{path}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}">
-<meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">{extra}
+<meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W4LQSC86"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());</script>{extra}
 </head><body><header class="top"><div class="in"><a class="logo" href="/">What's <span>Going Around</span></a>
 <nav class="nav"><a href="/#places">Places</a><a href="/how-long-contagious/">How long contagious</a><a href="/stomach-bug/">Stomach bug</a><a href="/about/">About the data</a></nav></div></header><main>"""
 
@@ -325,7 +325,7 @@ def privacy():
     path = "/privacy/"
     body = f"""<h1>Privacy</h1><p>Updated {fmtdate(UPDATED)}.</p>
 <p>{BRAND} doesn't ask for your name, email, location or health information, and has no accounts. The state and county you pick stay in your browser and in the page address.</p>
-<p>Your browser loads data directly from data.cdc.gov, so CDC's servers see a standard web request. Our host, Cloudflare, keeps standard server logs for security and performance. We may add privacy-friendly traffic statistics to see which pages are useful.</p>
+<p>Your browser loads data directly from data.cdc.gov, so CDC's servers see a standard web request. Our host, Cloudflare, keeps standard server logs for security and performance. We use Google Analytics to count visits and see which pages are useful. It uses cookies and collects information such as pages viewed, device type and approximate location. See <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"nofollow\">how Google uses this data</a>.</p>
 <p>We may update this page. Changes take effect when posted.</p>"""
     write(path, head(f"Privacy | {BRAND}", f"Privacy policy for {BRAND}.", path) + body + FOOT + "</body></html>")
 

@@ -65,6 +65,6 @@ $('co').onchange=async()=>{curCo=$('co').value;try{render(curSt,curCo,await load
 pick(st0,co0);
 const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1800)};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(shareUrl());flash($('copyBtn'),'Copied')}catch(e){prompt('Copy this link',shareUrl())}};
-$('shareBtn').onclick=async()=>{const u=shareUrl(),t=$('summary').textContent;if(navigator.share){try{await navigator.share({title:"What's going around",text:t,url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(t+' '+u);flash($('shareBtn'),'Link copied')}catch(e){}}};
-$('embedBtn').onclick=()=>{const pre=$('embedcode');const u=shareUrl();pre.textContent=`<iframe src="${u}${u.includes('?')?'&':'?'}embed=1" width="100%" height="430" style="border:0" loading="lazy" title="What's going around: local virus levels"></iframe>`;pre.hidden=!pre.hidden};
+$('shareBtn').onclick=async()=>{if(window.gtag)gtag('event','share',{method:'button',content_type:'county',item_id:curSt+'|'+curCo});const u=shareUrl(),t=$('summary').textContent;if(navigator.share){try{await navigator.share({title:"What's going around",text:t,url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(t+' '+u);flash($('shareBtn'),'Link copied')}catch(e){}}};
+$('embedBtn').onclick=()=>{if(window.gtag)gtag('event','embed_click',{item_id:curSt+'|'+curCo});const pre=$('embedcode');const u=shareUrl();pre.textContent=`<iframe src="${u}${u.includes('?')?'&':'?'}embed=1" width="100%" height="430" style="border:0" loading="lazy" title="What's going around: local virus levels"></iframe>`;pre.hidden=!pre.hidden};
 })();
