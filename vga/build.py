@@ -79,7 +79,7 @@ def head(title, desc, path, extra=""):
 <nav class="nav"><a href="/#places">Places</a><a href="/how-long-contagious/">How long contagious</a><a href="/stomach-bug/">Stomach bug</a><a href="/about/">About the data</a></nav></div></header><main>"""
 
 FOOT = f"""</main><footer><div class="in"><p>{BRAND} shows community virus trends compiled from CDC National Wastewater Surveillance System data. It isn't medical advice and can't tell you whether you or anyone else is sick. Talk to a doctor or your state health department about symptoms. In an emergency, call 911.</p>
-<p><a href="/about/">About the data</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap.xml">Sitemap</a></p><p>Updated {fmtdate(UPDATED)}.</p></div></footer>"""
+<p><a href="/about/">About the data</a><a href="/about/#contact">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap.xml">Sitemap</a></p><p>Updated {fmtdate(UPDATED)}.</p></div></footer>"""
 
 def ld(obj):
     return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
@@ -318,8 +318,13 @@ def about():
 <p>Wastewater is a community signal, not a diagnosis. Results can shift with rainfall, lab changes and which plants report in a given week. Counties without a reporting plant don't appear. Levels are relative to each plant's own history, so High in one place isn't the same number of virus copies as High somewhere else. The data doesn't cover strep, norovirus, colds or other illnesses.</p>
 <h2>Which places have pages</h2>
 <p>We started with the metro areas where Google searches for "virus going around" are highest relative to population, plus the largest US metros. The tool on every page works for any county with a reporting plant.</p>
+<h2 id="contact">Contact</h2>
+<p>Questions, corrections or ideas: <a href="mailto:hello@virusgoingaround.org">hello@virusgoingaround.org</a></p>
+<p>Media and press: <a href="mailto:press@virusgoingaround.org">press@virusgoingaround.org</a></p>
+<p class="sub">We can't give medical advice. Talk to a doctor or your state health department about symptoms.</p>
 <p class="sub">Compiled from third-party sources. {BRAND} isn't affiliated with CDC.</p>"""
-    write(path, head(f"About the Data | {BRAND}", "How What's Going Around turns CDC wastewater surveillance data into weekly county flu, COVID-19 and RSV levels, and the limits of the data.", path) + body + FOOT + "</body></html>")
+    org = ld({"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "url": DOMAIN + "/", "email": "hello@virusgoingaround.org", "contactPoint": [{"@type": "ContactPoint", "contactType": "media relations", "email": "press@virusgoingaround.org"}, {"@type": "ContactPoint", "contactType": "customer support", "email": "hello@virusgoingaround.org"}]})
+    write(path, head(f"About the Data | {BRAND}", "How What's Going Around turns CDC wastewater surveillance data into weekly county flu, COVID-19 and RSV levels, and the limits of the data.", path, org) + body + FOOT + "</body></html>")
 
 def privacy():
     path = "/privacy/"
