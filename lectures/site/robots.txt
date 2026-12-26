@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://publiclectures.net/sitemap.xml
