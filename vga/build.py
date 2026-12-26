@@ -70,12 +70,16 @@ body.embed{background:#fff}body.embed .top,body.embed footer,body.embed .noembed
 .credit{display:none;font-size:13px;margin-top:10px}body.embed .credit{display:block}
 """
 
+import hashlib
+CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]
+
+
 def head(title, desc, path, extra=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="msvalidate.01" content="5A1E47EEA06EA72D12C96F2F3EBBB049">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{DOMAIN}{path}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}">
-<meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W4LQSC86"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());</script>{extra}
+<meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v={CSSV}"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W4LQSC86"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());</script>{extra}
 </head><body><header class="top"><div class="in"><a class="logo" href="/">What's <span>Going Around</span></a>
 <nav class="nav"><a href="/#places">Places</a><a href="/how-long-contagious/">How long contagious</a><a href="/stomach-bug/">Stomach bug</a><a href="/about/">About the data</a></nav></div></header><main>"""
 
