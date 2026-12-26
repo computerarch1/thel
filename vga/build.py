@@ -153,7 +153,7 @@ def tool_block(st, co, snap):
     else:
         cards, summ, sub = "", "Loading this week's levels...", ""
     return f"""<section class="tool" id="tool" data-state="{E(st)}" data-county="{E(co)}">
-<div class="pick noembed"><select id="st" aria-label="State"></select><select id="co" aria-label="County"></select></div>
+<div class="pick"><select id="st" aria-label="State"></select><select id="co" aria-label="County"></select></div>
 <div class="summary" id="summary">{E(summ)}</div><div class="sub" id="sub">{E(sub)}</div>
 <div class="cards" id="cards">{cards}</div>
 <div class="share noembed"><button class="btn p" id="shareBtn" type="button">Share this</button><button class="btn" id="copyBtn" type="button">Copy link</button><button class="btn" id="embedBtn" type="button">Embed on your site</button></div>
