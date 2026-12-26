@@ -1,6 +1,9 @@
 # Snapshot from CDC NWSS (data.cdc.gov atcp-73re), levels 0-4 for flu A, SARS-CoV-2, RSV. x = no data.
 # Selected: metros with the highest Google search interest for "virus going around" (past 12 months),
 # plus the largest US metros. Week = latest sample week for that county.
+STATE_NOTES = {
+    "North Carolina": {"text": "North Carolina's state wastewater lab is paused for the holidays. The newest NC samples are from the week ending Dec. 12, and the state expects to post new data after Jan. 13, 2027.", "until": "2027-01-20"},
+}
 SNAP_WEEK = "2026-12-12"
 RAW = """
 West Virginia|Ohio|12-12|141|Wheeling

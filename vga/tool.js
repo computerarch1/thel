@@ -40,11 +40,12 @@ function render(st,co,rows){
     const bar=CATS.map((c,i)=>`<span class="${i<=L?'b'+L:''}"></span>`).join('');
     return `<div class="card"><h3>${LONG[p]}</h3><div class="level lv${L}">${CATS[L]}</div><div class="bar">${bar}</div><div class="trend">${t}</div></div>`;
   }).join('');
-  $('summary').textContent=hi.length?`${hi.join(' and ')} ${hi.length>1?'are':'is'} high in ${where} this week.`:`Virus levels are low to moderate in ${where} this week.`;
+  const age=(Date.now()-new Date(w+'T12:00').getTime())/864e5,stale=age>10,when=stale?'in the latest samples':'this week';
+  $('summary').textContent=hi.length?`${hi.join(' and ')} ${hi.length>1?'are':'is'} high in ${where} ${when}.`:`Virus levels are low to moderate in ${where} ${when}.`;
   const wk=new Date(w+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const page=PAGES[st+'|'+co];
   const link=page&&page!==location.pathname?` · <a href="${page}" target="_top">${h(where)} page</a>`:'';
-  $('sub').innerHTML=`${h(where)}, ${h(st)} · ${seen.size} treatment plant${seen.size>1?'s':''} serving about ${pop.toLocaleString()} people · Samples through ${wk}${link}`;
+  $('sub').innerHTML=`${h(where)}, ${h(st)} · ${seen.size} treatment plant${seen.size>1?'s':''} serving about ${pop.toLocaleString()} people · Samples through ${wk}${stale?' · Older data: newest samples available':''}${link}`;
 }
 let curSt=box.dataset.state,curCo=box.dataset.county;
 function shareUrl(){const page=PAGES[curSt+'|'+curCo];return page?location.origin+page:location.origin+'/?state='+encodeURIComponent(curSt)+'&county='+encodeURIComponent(curCo)}

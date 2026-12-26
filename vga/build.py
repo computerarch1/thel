@@ -6,7 +6,7 @@ import data
 
 DOMAIN = "https://virusgoingaround.org"
 BRAND = "What's Going Around"
-UPDATED = "2026-12-25"
+UPDATED = "2026-12-26"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 CATS = ["Very Low", "Low", "Moderate", "High", "Very High"]
 NAMES = ["Flu", "COVID-19", "RSV"]
@@ -136,6 +136,18 @@ def level_sentence(L):
 
 TOOL_JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tool.js")).read()
 
+STALE_DAYS = 10
+
+def is_stale(week):
+    y, m, d = map(int, week.split("-")); u = date(*map(int, UPDATED.split("-")))
+    return (u - date(y, m, d)).days > STALE_DAYS
+
+def state_note(st):
+    n = getattr(data, "STATE_NOTES", {}).get(st)
+    if n and UPDATED <= n["until"]:
+        return f'<div class="note stalenote">{E(n["text"])}</div>'
+    return ""
+
 def tool_block(st, co, snap):
     """Interactive widget. snap = baked levels for no-JS / fallback."""
     if snap:
@@ -147,8 +159,9 @@ def tool_block(st, co, snap):
             else:
                 bar = "".join(f'<span class="{"b%d" % a if i <= a else ""}"></span>' for i in range(5))
                 cards.append(f'<div class="card"><h3>{LONG[k]}</h3><div class="level lv{a}">{CATS[a]}</div><div class="bar">{bar}</div><div class="trend">Wastewater level</div></div>')
-        summ = summary_text(unit(st, co), snap["L"]).replace(" in ", " this week in ", 1) if False else summary_text(unit(st, co) + " this week", snap["L"])
-        sub = f"{short(st, co)} · Samples through {fmtdate(snap['week'])}"
+        stale = is_stale(snap["week"])
+        summ = summary_text(unit(st, co) + (" in the latest samples" if stale else " this week"), snap["L"])
+        sub = f"{short(st, co)} · Samples through {fmtdate(snap['week'])}" + (" · Older data: newest samples available" if stale else "")
         cards = "".join(cards)
     else:
         cards, summ, sub = "", "Loading this week's levels...", ""
@@ -220,7 +233,7 @@ def county_page(r):
     body = f"""<div class="crumbs noembed"><a href="/">Home</a> › <a href="{st_path}">{E(st)}</a> › {E(u)}</div>
 <h1 class="noembed">What's going around in {E(s)} this week</h1>
 <p class="lead noembed">Flu, COVID-19 and RSV levels in wastewater from treatment plants serving {E(r['cities'])} and the rest of {E(u)}. New CDC data usually posts on Fridays.</p>
-{tool_block(st, co, r)}
+{state_note(st)}{tool_block(st, co, r)}
 <div class="noembed">
 <div class="note">Wastewater shows what a whole community is shedding, including people with no symptoms. It doesn't say whether you are sick. Talk to a doctor or your state health department about symptoms.</div>
 <h2>What the levels mean</h2>
@@ -247,7 +260,7 @@ def state_page(st, lst):
     body = f"""<div class="crumbs"><a href="/">Home</a> › {E(st)}</div>
 <h1>What's going around in {E(st)} this week</h1>
 <p class="lead">Pick a county below for its page, or use the tool for any county with a reporting treatment plant in {E(st)}.</p>
-{tool_block(st, lst[0]['county'], None)}
+{state_note(st)}{tool_block(st, lst[0]['county'], None)}
 <h2>County pages</h2><p class="sub">Tags show any virus at High or above in the week ending {fmtdate(data.SNAP_WEEK)}.</p>
 <ul class="grid">{''.join(items)}</ul>
 <div class="note">Wastewater data covers flu A, COVID-19 and RSV. It doesn't cover strep, norovirus or colds. Talk to a doctor or your state health department about symptoms.</div>
