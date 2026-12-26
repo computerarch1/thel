@@ -66,6 +66,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}th,td{b
 pre{white-space:pre-wrap;word-break:break-all;background:#f1f3f5;border-radius:8px;padding:10px;font-size:13px}
 footer{border-top:1px solid #e3e6ea;background:#fff;font-size:14px;color:#5a6472}footer .in{max-width:1040px;margin:0 auto;padding:22px 20px}footer a{color:#5a6472;margin-right:14px}
 body.embed{background:#fff}body.embed .top,body.embed footer,body.embed .noembed{display:none}body.embed main{padding:8px}body.embed main>:not(#tool){display:none}body.embed .tool{margin:0;border:0;box-shadow:none;padding:6px}
+.req{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:20px;margin:28px 0}.req h2{margin-top:0}.req form{display:grid;gap:10px;max-width:560px}.req label{font-size:14px;font-weight:600;color:#3d4756}.req input,.req select,.req textarea{font:inherit;font-size:16px;padding:9px 12px;border:1px solid #c9ced6;border-radius:8px;width:100%;background:#fff}.req .ok{font-weight:600;color:#0b6e73}
 .credit{display:none;font-size:13px;margin-top:10px}body.embed .credit{display:block}
 """
 
@@ -162,6 +163,27 @@ PAGEMAP_JS = "const PAGES=" + json.dumps({f"{st}|{co}": p for p, (st, co) in PAG
 def script():
     return f"<script>{PAGEMAP_JS}\n{TOOL_JS}</script>"
 
+US_STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"]
+FORM = "https://formsubmit.co/ajax/hello@virusgoingaround.org"
+
+def request_form(st=None):
+    opts = "".join(f'<option{" selected" if x == st else ""}>{E(x)}</option>' for x in US_STATES)
+    if not st: opts = '<option value="" selected disabled>Pick a state</option>' + opts
+    return f"""<section class="req noembed" id="request"><h2>Don't see your county? Request it</h2>
+<p class="sub">We add pages for the places people ask for. Please don't include any health details.</p>
+<form onsubmit="return vgaReq(event,this)">
+<label for="rq-st">State</label><select id="rq-st" name="state" required>{opts}</select>
+<label for="rq-co">County or city</label><input id="rq-co" name="county" required maxlength="80" placeholder="e.g. Alamance County">
+<label for="rq-em">Email (optional, to hear when it's live)</label><input id="rq-em" name="email" type="email" maxlength="120" placeholder="you@example.com">
+<label for="rq-nt">Anything else? (optional)</label><textarea id="rq-nt" name="note" rows="3" maxlength="400" placeholder="Suggestions for the site"></textarea>
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<button class="btn p" type="submit" style="justify-self:start">Send request</button>
+<p class="sub" style="margin:0">By sending, you agree to our <a href="/privacy/">Privacy Policy</a>. We only use your email to tell you about the page you asked for.</p>
+<p class="ok" hidden></p></form>
+<script>async function vgaReq(e,f){{e.preventDefault();const o=f.querySelector('.ok'),d=Object.fromEntries(new FormData(f));if(d._honey)return false;const b=f.querySelector('button');b.disabled=true;
+try{{const r=await fetch('{FORM}',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify({{state:d.state,county:d.county,email:d.email||'',note:d.note||'',page:location.pathname,_subject:'County request: '+d.county+', '+d.state,_template:'table',_captcha:'false'}})}});if(!r.ok)throw 0;
+o.textContent='Thanks, we got your request.';f.reset();if(window.gtag)gtag('event','county_request',{{state:d.state}})}}catch(x){{o.textContent="Sorry, that didn't go through. Please try again, or email hello@virusgoingaround.org."}}o.hidden=false;b.disabled=false;return false}}</script></section>"""
+
 def county_faqs(st, co, r):
     u = unit(st, co)
     return [
@@ -204,6 +226,7 @@ def county_page(r):
 <h2>How long is it contagious?</h2>
 <p>Quick answers for <a href="/how-long-contagious/#flu">flu</a>, <a href="/how-long-contagious/#covid">COVID-19</a>, <a href="/how-long-contagious/#rsv">RSV</a>, <a href="/how-long-contagious/#norovirus">norovirus</a>, <a href="/how-long-contagious/#strep">strep</a> and <a href="/how-long-contagious/#cold">colds</a>.</p>
 {"<h2>Other places in " + E(st) + "</h2><ul class='grid'>" + near + "</ul>" if near else ""}
+<p>Don't see your county? <a href="{st_path}#request">Request it</a>.</p>
 <p class="sub">Source: <a href="https://data.cdc.gov/d/atcp-73re" rel="nofollow">CDC National Wastewater Surveillance System</a>. Compiled from third-party sources. See <a href="/about/">about the data</a>.</p>
 </div>"""
     write(path, head(title, desc, path, crumbs([("Home", "/"), (st, st_path), (u, path)]) + faq_ld(faqs) + ds) + body + FOOT + script() + "</body></html>")
@@ -223,7 +246,8 @@ def state_page(st, lst):
 {tool_block(st, lst[0]['county'], None)}
 <h2>County pages</h2><p class="sub">Tags show any virus at High or above in the week ending {fmtdate(data.SNAP_WEEK)}.</p>
 <ul class="grid">{''.join(items)}</ul>
-<div class="note">Wastewater data covers flu A, COVID-19 and RSV. It doesn't cover strep, norovirus or colds. Talk to a doctor or your state health department about symptoms.</div>"""
+<div class="note">Wastewater data covers flu A, COVID-19 and RSV. It doesn't cover strep, norovirus or colds. Talk to a doctor or your state health department about symptoms.</div>
+{request_form(st)}"""
     write(path, head(title, desc, path, crumbs([("Home", "/"), (st, path)])) + body + FOOT + script() + "</body></html>")
 
 def home():
@@ -246,7 +270,8 @@ def home():
 <h2>Where levels are highest</h2><p class="sub">Places we track with a virus at High or above, week ending {fmtdate(data.SNAP_WEEK)}.</p>
 <ul class="grid">{hot_items}</ul>
 <h2 id="places">Browse by state</h2><ul class="grid">{states}</ul>
-<h2>Common questions</h2>{faq_html(faqs)}"""
+<h2>Common questions</h2>{faq_html(faqs)}
+{request_form()}"""
     write("/", head(title, desc, "/", site_ld + faq_ld(faqs)) + body + FOOT + script() + "</body></html>")
 
 CDC = {
@@ -329,7 +354,7 @@ def about():
 def privacy():
     path = "/privacy/"
     body = f"""<h1>Privacy</h1><p>Updated {fmtdate(UPDATED)}.</p>
-<p>{BRAND} doesn't ask for your name, email, location or health information, and has no accounts. The state and county you pick stay in your browser and in the page address.</p>
+<p>{BRAND} has no accounts and doesn't ask for health information. If you use the county request form, we receive the state and county you enter, plus your email and note if you add them. The form is delivered to us by FormSubmit. We use your email only to tell you about the page you asked for, and we don't sell it. The state and county you pick in the lookup tool stay in your browser and in the page address.</p>
 <p>Your browser loads data directly from data.cdc.gov, so CDC's servers see a standard web request. Our host, Cloudflare, keeps standard server logs for security and performance. We use Google Analytics to count visits and see which pages are useful. It uses cookies and collects information such as pages viewed, device type and approximate location. See <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"nofollow\">how Google uses this data</a>.</p>
 <p>We may update this page. Changes take effect when posted.</p>"""
     write(path, head(f"Privacy | {BRAND}", f"Privacy policy for {BRAND}.", path) + body + FOOT + "</body></html>")
